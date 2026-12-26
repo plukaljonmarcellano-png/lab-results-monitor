@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0E5450">
+<meta name="theme-color" content="#FFFFFF">
 <script>
 (function(){
   try{
     var t=localStorage.getItem("labmon-theme");
-    if(t==="light"||t==="dark") document.documentElement.setAttribute("data-theme",t);
-  }catch(e){}                                  // private mode / blocked storage: fall back to system
+    if(t!=="system") document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");
+  }catch(e){ document.documentElement.setAttribute("data-theme","light"); }
 })();
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,14 +22,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root{
-  --ink:#0A1214; --panel:#111E22; --panel-2:#16272C; --line:rgba(255,255,255,.075);
-  --line-2:rgba(255,255,255,.14);
-  --fg:#EAF4F3; --fg-2:#8AA3A5; --fg-3:#5D7477;
-  --cy:#2ED3C6; --cy-d:#0E8F86; --cy-glow:rgba(46,211,198,.18);
+  --ink:#0A171E; --panel:#0F2029; --panel-2:#162C37; --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.17);
+  --fg:#EAF4F8; --fg-2:#9DB5BF; --fg-3:#7C96A1;
+  --cy:#3CC0D8; --cy-d:#0E7F9C; --cy-glow:rgba(60,192,216,.16); --tint:#143541;
+  --fill:#0E7F9C; --fill-2:#0A5F78; --care:#A8324A; --shade:none;
   --ok:#34D399; --ok-bg:rgba(52,211,153,.13);
-  --hi:#FF5C7A; --hi-bg:rgba(255,92,122,.13);
+  --hi:#FF7189; --hi-bg:rgba(255,92,122,.13);
   --lo:#F0B429; --lo-bg:rgba(240,180,41,.13);
-  --mag:#E0489B;
+  --mag:#C94B63;
   /* severity ramp - hue encodes HOW FAR out of range, not which direction */
   --s0:#34D399; --s0-bg:rgba(52,211,153,.13);
   --s1:#F7CE3E; --s1-bg:rgba(247,206,62,.13);
@@ -43,13 +44,14 @@
   --r:18px; --r-sm:12px;
 }
 :root[data-theme="light"]{
-    --ink:#F2F6F6; --panel:#FFFFFF; --panel-2:#F7FAFA; --line:rgba(10,30,32,.09); --line-2:rgba(10,30,32,.16);
-    --fg:#0C1A1C; --fg-2:#57706F; --fg-3:#8AA0A0;
-    --cy:#0E8F86; --cy-d:#0B6F68; --cy-glow:rgba(14,143,134,.12);
+    --ink:#F3F8FA; --panel:#FFFFFF; --panel-2:#F1F7F9; --line:rgba(12,60,78,.10); --line-2:rgba(12,60,78,.20);
+    --fg:#10303C; --fg-2:#4C6A76; --fg-3:#678391;
+    --cy:#0B7A98; --cy-d:#0B7A98; --cy-glow:rgba(11,122,152,.14); --tint:#E3F3F7;
+    --fill:#0B7A98; --fill-2:#075A74; --care:#A8324A; --shade:0 2px 10px rgba(12,60,78,.07);
     --ok:#12855C; --ok-bg:rgba(18,133,92,.10);
-    --hi:#D62B54; --hi-bg:rgba(214,43,84,.10);
-    --lo:#A5720B; --lo-bg:rgba(165,114,11,.12);
-    --mag:#C0247D;
+    --hi:#C62348; --hi-bg:rgba(214,43,84,.10);
+    --lo:#8A5F04; --lo-bg:rgba(165,114,11,.12);
+    --mag:#A8324A;
     --s0:#12855C; --s0-bg:rgba(18,133,92,.10);
     --s1:#8A6B00; --s1-bg:rgba(214,168,0,.20);
     --s2:#C2410C; --s2-bg:rgba(234,88,12,.17);
@@ -58,13 +60,14 @@
 }
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
-    --ink:#F2F6F6; --panel:#FFFFFF; --panel-2:#F7FAFA; --line:rgba(10,30,32,.09); --line-2:rgba(10,30,32,.16);
-    --fg:#0C1A1C; --fg-2:#57706F; --fg-3:#8AA0A0;
-    --cy:#0E8F86; --cy-d:#0B6F68; --cy-glow:rgba(14,143,134,.12);
+    --ink:#F3F8FA; --panel:#FFFFFF; --panel-2:#F1F7F9; --line:rgba(12,60,78,.10); --line-2:rgba(12,60,78,.20);
+    --fg:#10303C; --fg-2:#4C6A76; --fg-3:#678391;
+    --cy:#0B7A98; --cy-d:#0B7A98; --cy-glow:rgba(11,122,152,.14); --tint:#E3F3F7;
+    --fill:#0B7A98; --fill-2:#075A74; --care:#A8324A; --shade:0 2px 10px rgba(12,60,78,.07);
     --ok:#12855C; --ok-bg:rgba(18,133,92,.10);
-    --hi:#D62B54; --hi-bg:rgba(214,43,84,.10);
-    --lo:#A5720B; --lo-bg:rgba(165,114,11,.12);
-    --mag:#C0247D;
+    --hi:#C62348; --hi-bg:rgba(214,43,84,.10);
+    --lo:#8A5F04; --lo-bg:rgba(165,114,11,.12);
+    --mag:#A8324A;
     --s0:#12855C; --s0-bg:rgba(18,133,92,.10);
     --s1:#8A6B00; --s1-bg:rgba(214,168,0,.20);
     --s2:#C2410C; --s2-bg:rgba(234,88,12,.17);
@@ -82,62 +85,134 @@ body{
 
 /* ---------- header ---------- */
 header{
-  padding:22px 18px 18px; position:relative; overflow:hidden;
-  background:
-    radial-gradient(120% 100% at 88% -30%, var(--cy-glow), transparent 62%),
-    linear-gradient(180deg,var(--panel) 0%, var(--ink) 100%);
-  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:11px;
+  padding:calc(12px + env(safe-area-inset-top)) max(16px,calc(50vw - 364px)) 11px;background:var(--panel);border-bottom:1px solid var(--line);
 }
-header h1{font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:none;color:var(--cy);opacity:.9}
-#themeBtn{
-  position:absolute;top:18px;right:16px;z-index:2;
-  width:38px;height:38px;border-radius:50%;cursor:pointer;
-  background:var(--panel-2);border:1px solid var(--line-2);color:var(--fg-2);
-  font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;
-  font-family:inherit;-webkit-tap-highlight-color:transparent;
-}
-#themeBtn:active{transform:scale(.93)}
+header .htext{flex:1;min-width:0}
+header h1{font-size:19px;font-weight:800;letter-spacing:-.015em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--tint);color:var(--cy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:none}
+.hbtn{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--fg-2);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.hbtn[hidden],.avatar[hidden]{display:none}
+.hbtn:active{background:var(--panel-2)}
+.svgi{width:24px;height:24px;display:block;flex:none}
+:focus-visible{outline:2.5px solid var(--cy);outline-offset:2px}
 #themeToast{
-  position:fixed;left:50%;bottom:110px;transform:translateX(-50%);
-  background:var(--panel-2);border:1px solid var(--line-2);color:var(--fg);
-  padding:9px 16px;border-radius:99px;font-size:13px;font-weight:700;
-  z-index:60;opacity:0;pointer-events:none;transition:opacity .18s ease;
+  position:fixed;left:50%;bottom:116px;transform:translateX(-50%);
+  background:var(--fg);color:var(--panel);padding:10px 17px;border-radius:99px;font-size:14px;font-weight:700;
+  z-index:120;opacity:0;pointer-events:none;transition:opacity .18s ease;white-space:nowrap;
 }
 #themeToast.on{opacity:1}
-header .sub{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px;line-height:1.15}
-.syncnote{
-  font-size:11px;font-weight:600;margin-top:10px;display:inline-flex;align-items:center;gap:6px;
-  padding:4px 10px 4px 8px;border-radius:99px;background:var(--panel-2);border:1px solid var(--line);color:var(--fg-2);
-}
-.syncnote:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy)}
-.syncnote.err{color:var(--hi)} .syncnote.err:before{background:var(--hi);box-shadow:0 0 8px var(--hi)}
+.syncnote{font-size:13px;font-weight:500;color:var(--fg-2);line-height:1.35}
+.syncnote.err{color:var(--hi);font-weight:700}
 
-.wrap{max-width:760px;margin:0 auto;padding:14px}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
 
 /* ---------- panels ---------- */
 .card{
   background:var(--panel); border:1px solid var(--line); border-radius:var(--r);
-  padding:16px; margin-bottom:12px; position:relative;
+  padding:16px; margin-bottom:14px; position:relative; box-shadow:var(--shade);
 }
 .card h2{
-  font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--fg);
-  margin-bottom:12px;text-transform:none;display:flex;align-items:center;gap:8px;
+  font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--fg);
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;
 }
-.card h2:before{content:"";width:3px;height:14px;border-radius:2px;background:var(--cy);flex:none}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 2px 11px}
+.sech h2{font-size:19px;font-weight:800;letter-spacing:-.015em}
+.sech button,.linkb{background:none;border:0;color:var(--cy);font-weight:700;font-size:14px;line-height:1.2;font-family:inherit;cursor:pointer;padding:12px 0;margin:-12px 0}
 
-/* ---------- stat trio ---------- */
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.kpi{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);
-  padding:14px 10px;text-align:center;position:relative;overflow:hidden;
+/* ---------- home summary ---------- */
+.hero{background:var(--fill-2);background:linear-gradient(135deg,var(--fill-2),var(--fill));color:#fff;border-radius:22px;padding:19px 18px 16px;margin-bottom:12px}
+.hero .t{font-size:14.5px;font-weight:600;opacity:.92}
+.hero .big{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:3px 0 14px}
+.hero .bar{display:flex;gap:3px;height:9px;border-radius:99px;overflow:hidden}
+.hero .bar i{display:block}
+.hero .bar .b0{background:#6FE3B4} .hero .bar .b1{background:#FFD866} .hero .bar .b2{background:#FF9A8A}
+.hcounts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px -6px 0}
+.hcounts button{background:none;border:0;color:#fff;font-family:inherit;text-align:left;padding:7px 6px;border-radius:12px;cursor:pointer;min-height:52px}
+.hcounts button:active{background:rgba(255,255,255,.14)}
+.hcounts b{display:flex;align-items:center;gap:7px;font-size:20px;font-weight:800;line-height:1.2}
+.hcounts b:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.hcounts span{font-size:13.5px;font-weight:500;opacity:.95}
+.herolast{display:flex;align-items:center;gap:10px;width:100%;margin-top:11px;padding:12px 0 0;border:0;border-top:1px solid rgba(255,255,255,.26);background:none;color:#fff;font-weight:600;font-size:14px;line-height:1.4;font-family:inherit;text-align:left;cursor:pointer}
+.herolast>span{flex:1}
+.wide{
+  display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:11px 16px;margin-bottom:10px;border:0;border-radius:15px;
+  background:var(--care);color:#fff;font-weight:700;font-size:16px;line-height:1.3;font-family:inherit;text-align:left;cursor:pointer;
 }
-.kpi .n{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.kpi .l{font-size:11.5px;color:var(--fg-2);margin-top:6px;font-weight:600}
-.kpi.ok .n{color:var(--ok)} .kpi.hi .n{color:var(--hi)} .kpi.lo .n{color:var(--lo)}
-.kpi.s0 .n{color:var(--s0)} .kpi.s1 .n{color:var(--s1)} .kpi.s3 .n{color:var(--s3)}
-.kpi:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;opacity:.55}
-.kpi.ok:after{background:var(--ok)} .kpi.hi:after{background:var(--hi)} .kpi.lo:after{background:var(--lo)}
-.kpi.s0:after{background:var(--s0)} .kpi.s1:after{background:var(--s1)} .kpi.s3:after{background:var(--s3)}
+.wide>span{flex:1} .wide:active,.tile:active,.rec:active{transform:scale(.985)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{
+  display:flex;flex-direction:column;align-items:center;gap:7px;padding:15px 5px 12px;min-width:0;min-height:122px;
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shade);
+  color:var(--fg);font-family:inherit;cursor:pointer;text-align:center;
+}
+.tile .svgi{width:30px;height:30px;color:var(--cy)}
+.tile b{font-size:14px;font-weight:700;line-height:1.22;flex:1;display:flex;align-items:center}
+.tile small{font-size:12.5px;font-weight:600;color:var(--fg-2)}
+.tile small.s0{color:var(--s0)} .tile small.s1{color:var(--s1)} .tile small.s2{color:var(--s2)} .tile small.s3{color:var(--s3)}
+@media (min-width:600px){ .tiles{grid-template-columns:repeat(4,1fr)} }
+
+/* ---------- segmented control ---------- */
+.segctl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--tint);border-radius:15px;padding:4px;margin-bottom:6px}
+.segctl button{min-height:44px;border:0;border-radius:12px;background:none;color:var(--fg);font-weight:700;font-size:14px;line-height:1.2;font-family:inherit;cursor:pointer;padding:6px 8px}
+.segctl button.on{background:var(--fill);color:#fff}
+
+/* ---------- area filter ---------- */
+.areas{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;margin:0 -16px 4px;scrollbar-width:none}
+.areas::-webkit-scrollbar{display:none}
+.areas button{
+  flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:88px;min-height:78px;padding:9px 5px;
+  border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--fg);box-shadow:var(--shade);
+  font-weight:700;font-size:12.5px;line-height:1.18;font-family:inherit;cursor:pointer;
+}
+.areas .svgi{color:var(--cy)}
+.areas button.on{background:var(--fill);border-color:var(--fill);color:#fff} .areas button.on .svgi{color:#fff}
+@media (pointer:fine),(min-width:600px){ .areas{flex-wrap:wrap;overflow:visible} }
+.areahd{display:flex;align-items:center;gap:10px;margin:8px 2px 13px}
+.areahd h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.areahd p{font-size:14.5px;color:var(--fg-2)}
+.areahd>div{flex:1;min-width:0}
+.areahd .star{font-size:25px;padding:9px;min-width:44px;min-height:44px}
+
+/* ---------- records ---------- */
+.mon{font-size:14.5px;font-weight:800;color:var(--fg-2);margin:20px 2px 9px}
+.rec{display:grid;grid-template-columns:44px 1fr auto;gap:3px 12px;align-items:center;width:100%;text-align:left;
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shade);padding:14px;margin-bottom:10px;color:var(--fg);font-family:inherit;cursor:pointer}
+.rec .ico,.medc .ico,.acc .ico{width:44px;height:44px;border-radius:13px;background:var(--tint);color:var(--cy);display:flex;align-items:center;justify-content:center;flex:none}
+.rec b{font-size:16px;font-weight:800;display:block}
+.rec em{font-style:normal;font-size:14px;color:var(--fg-2);display:block;line-height:1.35}
+.rec .what{grid-column:1/-1;font-size:14px;color:var(--fg-2);border-top:1px solid var(--line);padding-top:10px;margin-top:8px;line-height:1.45}
+.homeline{display:flex;justify-content:space-between;gap:12px;width:100%;padding:13px 2px;min-height:46px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font-weight:600;font-size:15px;line-height:1.35;font-family:inherit;text-align:left;cursor:pointer}
+.homeline:last-child{border-bottom:0}
+.homeline span:first-child{color:var(--fg-2);font-weight:500;white-space:nowrap}
+.homeline span:last-child{text-align:right}
+
+/* ---------- expandable sections (Add, Account) ---------- */
+.acc{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shade);margin-bottom:10px;overflow:hidden}
+.acc>summary{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:68px;cursor:pointer;list-style:none;font-size:16px;font-weight:700}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary .lbl{flex:1;min-width:0}
+.acc>summary small{display:block;font-size:13.5px;font-weight:500;color:var(--fg-2)}
+.acc>summary>.svgi{color:var(--fg-3);transition:transform .16s}
+.acc[open]>summary>.svgi{transform:rotate(90deg)}
+.acc .in{padding:2px 16px 17px}
+.fld{display:grid;grid-template-columns:1fr 128px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.fld:last-child{border-bottom:0}
+.fld label{margin:0;font-size:15px;font-weight:700;color:var(--fg);line-height:1.3}
+.fld label small{display:block;font-size:13px;font-weight:500;color:var(--fg-2)}
+.fld input,.fld select{text-align:right;font-size:17px;font-weight:700}
+.fld select{text-align:left;font-size:14px}
+.savebar{position:sticky;bottom:calc(98px + env(safe-area-inset-bottom));z-index:20;padding-top:6px}
+.savebar .btn{box-shadow:0 6px 22px rgba(4,40,54,.30)}
+
+/* ---------- medicines ---------- */
+.medc{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:start}
+.medc b{font-size:17px;font-weight:800;display:block;line-height:1.3}
+.medc .for{font-size:14.5px;font-weight:700;color:var(--cy)}
+.medc p{font-size:14px;color:var(--fg-2);line-height:1.45;margin-top:3px}
+.medc .acts{grid-column:1/-1;display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.medc .acts .mini-btn{flex:1;min-height:44px}
+.medc.past .ico{background:var(--panel-2);color:var(--fg-3)}
 
 /* ---------- critical banner ---------- */
 .critbar{
@@ -154,67 +229,30 @@ header .sub{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px;
 @keyframes cpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
 @media (prefers-reduced-motion:reduce){.critbar .dot{animation:none}}
 
-/* ---------- severity legend ---------- */
-.legend{
-  display:flex;flex-wrap:wrap;gap:6px 14px;padding:11px 13px;margin-bottom:12px;
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);
-}
-.legend .lg{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--fg-2)}
-.legend .sw{width:9px;height:9px;border-radius:3px;flex:none}
-.legend .lg.l0 .sw{background:var(--f0)} .legend .lg.l1 .sw{background:var(--f1)}
-.legend .lg.l2 .sw{background:var(--f2)} .legend .lg.l3 .sw{background:var(--f3)}
-.legend .lg.l4 .sw{background:var(--f4)}
-.legend .note{flex-basis:100%;font-size:11px;color:var(--fg-3);line-height:1.45;margin-top:2px}
-
 /* ---------- result row + signature gauge ---------- */
 .row{
-  display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;
-  padding:14px 2px;border-bottom:1px solid var(--line);cursor:pointer;
+  display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;
 }
 .row:last-child{border-bottom:none}
-.row .nm b{font-size:15px;font-weight:700;display:block;letter-spacing:-.01em}
-.row .nm span{font-size:12px;color:var(--fg-3);font-weight:500}
-.row .nm .stale{
-  display:inline-block;margin-left:7px;padding:1px 6px;border-radius:99px;
-  background:var(--panel-2);border:1px solid var(--line);color:var(--fg-3);
-  font-size:10.5px;font-weight:700;
-}
-.row .val{text-align:right;display:flex;align-items:baseline;gap:8px;justify-content:flex-end}
-.row .val b{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.row .val span{font-size:11.5px;color:var(--fg-2);font-weight:600}
-.row .gauge{grid-column:1 / -1;margin-top:2px}
-.row .nm b .q{
-  display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;
-  border-radius:50%;background:var(--panel-2);border:1px solid var(--line);
-  color:var(--fg-3);font-size:9.5px;font-weight:700;margin-left:6px;vertical-align:1px;
-}
+.row .nm{flex:1;min-width:0}
+.row .nm b{font-size:16px;font-weight:700;display:block;letter-spacing:-.01em;line-height:1.3}
+.row .nm span{font-size:13px;color:var(--fg-3);font-weight:500}
+.row .val{text-align:right;flex:none}
+.row .val b{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.row .val small{font-size:12.5px;color:var(--fg-2);font-weight:600;margin-left:3px}
+.row .val .chip{display:table;margin:5px 0 0 auto}
 
-.gauge{position:relative;height:6px;border-radius:99px;background:var(--panel-2);overflow:visible}
-.gauge .band{position:absolute;top:0;bottom:0;background:var(--cy);opacity:.32;border-radius:99px}
-.gauge .pin{position:absolute;top:-3px;width:3px;height:12px;border-radius:2px;transform:translateX(-1.5px)}
-.gauge.ok .pin{background:var(--ok);box-shadow:0 0 10px var(--ok-bg)}
-.gauge.hi .pin{background:var(--hi);box-shadow:0 0 10px rgba(255,92,122,.5)}
-.gauge.lo .pin{background:var(--lo);box-shadow:0 0 10px rgba(240,180,41,.5)}
-.gauge.s0 .pin{background:var(--s0);box-shadow:0 0 10px var(--s0-bg)}
-.gauge.s1 .pin{background:var(--s1);box-shadow:0 0 10px rgba(240,180,41,.55)}
-.gauge.s2 .pin{background:var(--s2);box-shadow:0 0 10px rgba(255,138,43,.6)}
-.gauge.s2 .pin,.gauge.s3 .pin{width:4px;transform:translateX(-2px)}
-.gauge.s3 .pin{background:var(--s3);box-shadow:0 0 10px rgba(255,92,122,.55)}
-.gauge.s4 .pin{background:var(--s4-solid);width:5px;height:15px;top:-4.5px;transform:translateX(-2.5px);box-shadow:0 0 12px rgba(225,29,72,.85)}
-.gauge .edge{position:absolute;top:-1px;bottom:-1px;width:1px;background:var(--line-2)}
-
-.chip{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:99px;white-space:nowrap;letter-spacing:.01em}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
 .chip.ok{background:var(--ok-bg);color:var(--ok)}
 .chip.hi{background:var(--hi-bg);color:var(--hi)}
 .chip.lo{background:var(--lo-bg);color:var(--lo)}
 .chip.s0{background:var(--s0-bg);color:var(--s0)}
 .chip.s1{background:var(--s1-bg);color:var(--s1)}
-.chip.s2{background:var(--s2-bg);color:var(--s2);box-shadow:inset 0 0 0 1px var(--s2)}
-.chip.s3{background:var(--s3-bg);color:var(--s3);box-shadow:inset 0 0 0 1.5px var(--s3)}
+.chip.s2{background:var(--s2-bg);color:var(--s2)}
+.chip.s3{background:var(--s3-bg);color:var(--s3)}
 .chip.s4{background:var(--s4-solid);color:var(--s4-fg);box-shadow:0 0 0 3px rgba(225,29,72,.20)}
 .chip.na{background:var(--panel-2);color:var(--fg-3)}
 .row .val{flex-wrap:wrap}
-@media (max-width:360px){ .chip{font-size:10px;padding:3px 7px} }
 
 /* ---------- zone bar: the track itself carries the severity scale ---------- */
 .zbar{position:relative;height:8px;margin-top:4px}
@@ -247,8 +285,8 @@ header .sub{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px;
 .zcaret.s0{border-top:6px solid var(--b0)} .zcaret.s1{border-top:6px solid var(--b1)}
 .zcaret.s2{border-top:6px solid var(--b2)} .zcaret.s3{border-top:6px solid var(--b3)}
 .zcaret.s4{border-top:6px solid var(--b4)}
-.zticks{position:relative;height:15px;margin-top:5px}
-.zticks span{position:absolute;transform:translateX(-50%);font-size:10.5px;color:var(--fg-3);font-weight:700;white-space:nowrap}
+.zticks{position:relative;height:19px;margin-top:5px}
+.zticks span{position:absolute;transform:translateX(-50%);font-size:12.5px;color:var(--fg-3);font-weight:700;white-space:nowrap}
 .zticks span.u{color:var(--fg-3);font-weight:600}
 
 .spark{width:0;height:0;display:none}   /* replaced by the gauge */
@@ -270,14 +308,14 @@ select{-webkit-appearance:none;appearance:none;
   background-size:5px 5px, 5px 5px; background-repeat:no-repeat; padding-right:34px;
 }
 input:focus,select:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px var(--cy-glow)}
-label{font-size:12px;font-weight:700;color:var(--fg-2);display:block;margin:12px 0 5px;letter-spacing:.01em}
+label{font-size:14px;font-weight:700;color:var(--fg-2);display:block;margin:12px 0 5px;letter-spacing:.01em}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid2>*{min-width:0}                     /* without this a wide control overflows its column */
 @media (max-width:359px){ .grid2{grid-template-columns:1fr} }
 
 .btn{
   display:block;width:100%;padding:14px;border:none;border-radius:14px;
-  background:linear-gradient(180deg,var(--cy),var(--cy-d));color:#04201E;
+  background:var(--fill);color:#fff;
   font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:14px;letter-spacing:-.01em;
 }
 .btn:active{transform:translateY(1px)}
@@ -286,21 +324,21 @@ label{font-size:12px;font-weight:700;color:var(--fg-2);display:block;margin:12px
 
 /* ---------- bottom dock ---------- */
 .tabs{
-  position:fixed;bottom:0;left:0;right:0;display:flex;z-index:50;
-  background:color-mix(in srgb, var(--panel) 88%, transparent);
-  backdrop-filter:saturate(1.4) blur(18px); -webkit-backdrop-filter:saturate(1.4) blur(18px);
-  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);
+  position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;z-index:50;
+  background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(12,60,78,.07);
+  padding-bottom:env(safe-area-inset-bottom);
 }
 .tabs button{
-  flex:1;padding:11px 2px 10px;background:none;border:none;color:var(--fg-3);
-  font-size:10.5px;font-weight:700;font-family:inherit;cursor:pointer;position:relative;
+  flex:1;max-width:152px;padding:9px 2px 9px;min-height:62px;background:none;border:none;color:var(--fg-2);
+  font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;
 }
-.tabs button .ic{display:block;font-size:17px;margin-bottom:3px;line-height:1}
-.tabs button.active{color:var(--cy)}
-.tabs button.active:before{
-  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
-  width:22px;height:2px;border-radius:0 0 3px 3px;background:var(--cy);box-shadow:0 0 10px var(--cy);
+.tabs .ic{display:flex;justify-content:center;margin-bottom:3px}
+.tabs button.active{color:var(--cy);font-weight:800}
+.tabs .plus .ic{
+  width:56px;height:56px;margin:-30px auto 2px;border-radius:50% 50% 50% 16px;align-items:center;
+  background:var(--fill);color:#fff;border:4px solid var(--panel);box-shadow:0 4px 14px rgba(11,90,116,.32);
 }
+.tabs .plus .svgi{width:27px;height:27px}
 
 /* ---------- sheet ---------- */
 .modal{position:fixed;inset:0;background:rgba(2,8,9,.66);display:none;align-items:flex-end;justify-content:center;z-index:100;backdrop-filter:blur(3px)}
@@ -311,18 +349,50 @@ label{font-size:12px;font-weight:700;color:var(--fg-2);display:block;margin:12px
   border-top:1px solid var(--line-2);
 }
 .sheet h3{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:3px}
-.sheet .rng{font-size:12.5px;color:var(--fg-2);margin-bottom:16px;font-weight:600}
+.sheet .rng{font-size:14.5px;color:var(--fg-2);margin-bottom:16px;font-weight:600}
 .sheet .about{background:var(--panel-2);border-radius:14px;padding:13px 15px;margin-bottom:16px;border:1px solid var(--line)}
 .sheet .about p{font-size:14px;line-height:1.55}
 .sheet .about p.hint{margin-top:8px;color:var(--fg-2);font-size:12.5px}
 
-.chartbox{overflow-x:auto;margin:0 -4px}
+.chartbox{margin:12px -4px 0}
+.tcard h2{justify-content:space-between}
+.tcard h2:before{display:none}
+.tcard h2{align-items:flex-start}
+.tname{font-size:17px;font-weight:800}
+.tname small{display:block;font-size:14px;font-weight:600;color:var(--fg-2);letter-spacing:0;margin-top:1px}
+.tcard h2 .chip{margin-top:2px}
+.row .nm .nick{display:block;font-style:normal;font-size:13px;font-weight:500;color:var(--fg-2);margin:1px 0}
+.ibtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:7px;
+  border-radius:50%;border:1.5px solid var(--cy);background:none;color:var(--cy);font-weight:700;font-size:12px;line-height:1;font-family:inherit;padding:0;cursor:pointer;vertical-align:2px}
+.ibtn:after{content:"";position:absolute;inset:-12px}
+.ibtn[aria-expanded=true]{background:var(--cy);color:var(--panel)}
+.infopop{position:fixed;z-index:160;width:min(340px,calc(100vw - 24px));max-height:70vh;overflow:auto;display:none;
+  background:var(--panel-2);color:var(--fg);border:1px solid var(--line-2);border-radius:16px;padding:15px 16px;box-shadow:0 12px 40px rgba(2,8,9,.45)}
+.infopop.on{display:block}
+.infopop h4{font-size:17px;font-weight:800;line-height:1.3}
+.infopop .tech{font-size:13px;color:var(--fg-2);margin:2px 0 4px}
+.xp dt{font-size:13px;font-weight:700;color:var(--cy);margin-top:9px}
+.xp dd{font-size:15px;line-height:1.45;margin:1px 0 0}
+.sheet .about .xp dt:first-child{margin-top:0}
+.tnow{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.tnow b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.tnow .u{font-size:14px;font-weight:600;color:var(--fg-2)}
+.tdate{font-size:13px;color:var(--fg-2);margin-left:auto}
+.tsay{font-size:15px;line-height:1.45;color:var(--fg-2);margin-top:4px}
+.tsay b{font-weight:700}
+.tsay b.s0{color:var(--s0)} .tsay b.s1{color:var(--s1)} .tsay b.s2{color:var(--s2)}
+.tsay b.s3{color:var(--s3)} .tsay b.s4{color:var(--s4)}
+.tmore{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);
+  margin-top:12px;padding:13px 0 0;min-height:44px;color:var(--cy);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.qlist{margin-top:10px}
+.qlist div{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:var(--fg-2)}
+.scalecap{font-size:13px;font-weight:700;color:var(--fg-2);margin:16px 0 2px}
 .hist{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
-.hist th{text-align:left;font-size:11px;color:var(--fg-3);padding:8px 6px;border-bottom:1px solid var(--line);font-weight:700}
+.hist th{text-align:left;font-size:13px;color:var(--fg-3);padding:8px 6px;border-bottom:1px solid var(--line);font-weight:700}
 .hist td{padding:10px 6px;border-bottom:1px solid var(--line)}
 .hist tr:nth-child(even) td{background:var(--panel-2)}
 
-.note{font-size:12.5px;color:var(--fg-2);margin-top:10px;line-height:1.5}
+.note{font-size:14px;color:var(--fg-2);margin-top:10px;line-height:1.5}
 .banner{background:var(--lo-bg);color:var(--lo);border-radius:var(--r-sm);padding:10px 13px;font-size:12.5px;font-weight:700;margin-bottom:12px;display:none}
 .banner.show{display:block}
 
@@ -341,70 +411,33 @@ label{font-size:12px;font-weight:700;color:var(--fg-2);display:block;margin:12px
   .chiprow::-webkit-scrollbar{display:none}
 }
 .chiprow button{
-  flex:none;padding:8px 15px;border-radius:99px;border:1px solid var(--line-2);
-  background:var(--panel);color:var(--fg-2);font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;
+  flex:none;min-height:44px;padding:8px 17px;border-radius:99px;border:1px solid var(--line-2);
+  background:var(--panel);color:var(--fg);font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;
 }
-.chiprow button.on{background:var(--cy);border-color:var(--cy);color:#04201E}
+.chiprow button.on{background:var(--fill);border-color:var(--fill);color:#fff}
 
 .dategrid label{margin-top:0}
 .empty{text-align:center;color:var(--fg-3);padding:30px 0;font-size:14px}
 
 /* ---------- doctor flags ---------- */
-.flag{background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--cy);border-radius:14px;padding:14px;margin-bottom:10px}
-.flag.p1{border-left-color:var(--hi)} .flag.p2{border-left-color:var(--lo)} .flag.p3{border-left-color:var(--cy)}
+.flag{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shade);padding:16px;margin-bottom:10px}
 .flag .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.flag h4{font-size:15.5px;font-weight:700;letter-spacing:-.01em}
-.flag .val{font-size:15px;font-weight:800;white-space:nowrap}
+.flag h4{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.flag .val{font-size:16px;font-weight:800;white-space:nowrap}
 .flag.p1 .val{color:var(--hi)} .flag.p2 .val{color:var(--lo)} .flag.p3 .val{color:var(--cy)}
-.flag .why{font-size:13px;color:var(--fg-2);margin-top:6px;line-height:1.5}
-.flag .ask{font-size:13.5px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.flag .why{font-size:15px;color:var(--fg-2);margin-top:6px;line-height:1.5}
+.flag .ask{font-size:15px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .flag .ask b{color:var(--cy)}
-.sect{font-size:12.5px;font-weight:700;color:var(--fg-2);margin:18px 0 10px}
+.sect{font-size:19px;font-weight:800;letter-spacing:-.015em;margin:24px 2px 11px}
 .kpi[data-kpi]{cursor:pointer;transition:transform .12s}
 .kpi[data-kpi]:active{transform:scale(.97)}
 .flag.tappable{cursor:pointer}
-.flag .seeall{font-size:12.5px;font-weight:700;color:var(--cy);margin-top:9px}
+.flag .seeall{font-size:14px;font-weight:700;color:var(--cy);margin-top:9px}
 .card h2.taph{cursor:pointer;justify-content:space-between}
 .card h2.taph .go{font-size:12px;font-weight:700;color:var(--cy);letter-spacing:0}
 
-/* ---------- collapsible category cards ---------- */
-.card.cat{padding:14px 16px}
-.card.cat h2{margin-bottom:0;cursor:pointer;gap:9px}
-.card.cat.open h2{margin-bottom:10px}
-.card.cat .cname{flex:1;min-width:0}
-.card.cat .cmeta{font-size:11.5px;font-weight:700;color:var(--fg-3);white-space:nowrap;letter-spacing:0}
-.card.cat .cmeta b{color:var(--s3)}
-.card.cat .cmeta i{color:var(--s1);font-style:normal}
-.card.cat .chev{
-  color:var(--fg-3);font-size:15px;font-weight:800;flex:none;line-height:1;
-  transform:rotate(90deg);transition:transform .16s ease;
-}
-.card.cat.open .chev{transform:rotate(-90deg)}
-.card.cat .catbody{display:none}
-.card.cat.open .catbody{display:block}
-.gotrend{
-  display:block;width:100%;text-align:right;background:none;border:0;
-  color:var(--cy);font-weight:700;font-size:12.5px;padding:11px 2px 0;cursor:pointer;font-family:inherit;
-}
-.catall{
-  display:flex;gap:8px;margin:-2px 0 12px;
-}
-.grouphd{
-  display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
-  font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--fg-2);margin:18px 2px 9px;
-}
-.grouphd span{
-  font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg-3);
-}
-.catall button{
-  flex:1;background:var(--panel);border:1px solid var(--line);color:var(--fg-2);
-  border-radius:var(--r-sm);padding:9px 10px;font-size:12px;font-weight:700;
-  font-family:inherit;cursor:pointer;
-}
-@media (prefers-reduced-motion:reduce){ .card.cat .chev{transition:none} }
 .datecard[data-report]{cursor:pointer}
-.disc{font-size:12px;color:var(--fg-3);background:var(--panel-2);border-radius:14px;padding:13px 15px;margin-top:16px;line-height:1.55}
+.disc{font-size:13.5px;color:var(--fg-3);background:var(--panel-2);border-radius:14px;padding:13px 15px;margin-top:16px;line-height:1.55}
 
 .datecard{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;border-bottom:1px solid var(--line);gap:10px}
 .datecard>div:first-child{flex:1 1 auto;min-width:0}
@@ -417,9 +450,9 @@ label{font-size:12px;font-weight:700;color:var(--fg-2);display:block;margin:12px
   font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
 }
 .datecard span{font-size:12px;color:var(--fg-3);display:block;margin-top:2px}
-.mini-btn{padding:8px 13px;border-radius:10px;border:1px solid var(--line-2);background:none;color:var(--fg);font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;flex:none}
+.mini-btn{padding:8px 13px;border-radius:10px;border:1px solid var(--line-2);background:none;color:var(--fg);font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;flex:none}
 @media (max-width:380px){ .mini-btn{padding:8px 10px;font-size:12px} }
-.mini-btn.del{border-color:var(--hi);color:var(--hi)}
+.mini-btn.del{color:var(--hi)}
 
 .pick .cat{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
 .pick .item{display:flex;align-items:center;gap:10px;padding:9px 2px 9px 28px;border-bottom:1px solid var(--line);font-size:14px}
@@ -428,7 +461,7 @@ label{font-size:12px;font-weight:700;color:var(--fg-2);display:block;margin:12px
 .pickbar{display:flex;gap:8px;margin:6px 0 12px}
 .pickbar button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line-2);background:none;color:var(--fg);font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
 
-footer{padding:18px;text-align:center;font-size:11.5px;color:var(--fg-3);line-height:1.6}
+footer{padding:18px 26px;text-align:center;font-size:13px;color:var(--fg-3);line-height:1.6}
 
 @media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important} }
 
@@ -439,6 +472,7 @@ footer{padding:18px;text-align:center;font-size:11.5px;color:var(--fg-3);line-he
     --fg:#111;--fg-2:#555;--fg-3:#777;--panel:#fff;--panel-2:#f4f7f7;--line:#c9d4d4;
     --cy:#0E8F86;--cy-d:#0B6F68;--mag:#C0247D;--hi:#C22348;--lo:#8a5f04;--ok:#12855C;
     --hi-bg:#fdeef1;--lo-bg:#fdf5e4;--ok-bg:#e9f6f0;
+    --s0:#12855C;--s1:#8a5f04;--s2:#B85C09;--s3:#C22348;--s4:#B00D33;
     color:#111;background:#fff;font-size:11pt;font-family:Manrope,sans-serif}
   @page{margin:14mm}
   #printview h1{font-size:19pt;font-weight:800;letter-spacing:-.02em;color:#0B6F68;margin-bottom:3px}
@@ -532,18 +566,17 @@ svg[data-pts]{touch-action:pan-y}
   padding:10px 12px;background:var(--panel-2);
 }
 .tgtcat{
-  font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--fg-3);margin:10px 0 5px;
+  font-size:14px;font-weight:800;color:var(--fg-2);margin:12px 0 6px;
 }
 .tgtcat:first-child{margin-top:0}
 .tgtcat.sel{color:var(--cy)}
 .tgt{
   display:inline-block;margin:0 5px 5px 0;padding:5px 11px;border-radius:99px;
   border:1px solid var(--line-2);background:var(--panel);color:var(--fg-2);
-  font-size:12px;font-weight:700;cursor:pointer;user-select:none;
+  font-size:14px;font-weight:700;cursor:pointer;user-select:none;
 }
 .tgt input{position:absolute;opacity:0;width:0;height:0}
-.tgt.on{background:var(--cy);border-color:var(--cy);color:#04201E}
+.tgt.on{background:var(--fill);border-color:var(--fill);color:#fff}
 
 .star, .nm .star{
   background:none;border:none;padding:0 7px 0 0;margin:0;cursor:pointer;font-family:inherit;
@@ -554,22 +587,10 @@ svg[data-pts]{touch-action:pan-y}
 .star.on, .nm .star.on{color:#e0a92a}
 .star.on:hover, .nm .star.on:hover{color:#c9941c}
 span.star{cursor:default}                 /* read-only marker, not a control */
-h3 .star{font-size:19px;padding-right:9px}
+h3 .star{font-size:23px;padding:8px 9px 8px 0;min-height:44px}
 .cat h2 .star{font-size:15px;padding-right:8px;flex:none}
 
-.watchcard{border-left:3px solid #e0a92a}
-.watchcard h2{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
-.watchcard .wstar{color:#e0a92a;font-size:15px}
-.watchcard .wmeta{
-  margin-left:auto;font-size:12px;font-weight:700;color:var(--fg-3);
-  letter-spacing:0;text-transform:none;
-}
-.watchcard .wmeta b{font-weight:800}
-.watchcard .wmeta .bad{color:var(--s3)}
-.watchcard .wmeta .good{color:var(--s0)}
-
-.trtools{display:flex;align-items:center;gap:12px;margin:2px 0 12px;flex-wrap:wrap}
-.trtools .btn{flex:1 1 180px;margin:0}
+.trtools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 2px 14px;flex-wrap:wrap}
 .tog{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none;flex:0 0 auto}
 .tog input{position:absolute;opacity:0;width:0;height:0}
 .tog .sw{
@@ -583,7 +604,7 @@ h3 .star{font-size:19px;padding-right:9px}
 .tog input:checked + .sw{background:var(--cy)}
 .tog input:checked + .sw:after{transform:translateX(17px)}
 .tog input:focus-visible + .sw{box-shadow:0 0 0 3px rgba(0,168,158,.28)}
-.tog .tl{font-size:13px;font-weight:700;color:var(--fg-2)}
+.tog .tl{font-size:14.5px;font-weight:700;color:var(--fg-2)}
 .alsohd{
   font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
   color:var(--fg-3);margin:16px 0 2px;padding-top:11px;border-top:1px solid var(--line);
@@ -606,22 +627,21 @@ h3 .star{font-size:19px;padding-right:9px}
 </div>
 
 <header>
-  <button id="themeBtn" type="button" aria-label="Change appearance" title="Appearance"></button>
-  <h1>Latest results</h1>
-  <div class="sub" id="hdrSub">&mdash;</div>
-  <div class="syncnote" id="syncNote">Loading&hellip;</div>
+  <button id="backBtn" class="hbtn" type="button" aria-label="Back to Home" hidden></button>
+  <span class="avatar" id="avatar" aria-hidden="true"></span>
+  <div class="htext"><h1 id="hdrTitle">Welcome back</h1><div class="syncnote" id="syncNote" role="status">Loading&hellip;</div></div>
+  <button id="themeBtn" class="hbtn" type="button" aria-label="Change appearance" title="Appearance"></button>
 </header>
 
 <div class="wrap"><div id="root"></div></div>
 
-<div class="tabs">
-  <button data-tab="dash" class="active"><span class="ic">&#9703;</span>Home</button>
-  <button data-tab="trends"><span class="ic">&#8961;</span>Trends</button>
-  <button data-tab="doc"><span class="ic">&#65311;</span>Ask</button>
-  <button data-tab="add"><span class="ic">&#65291;</span>Add</button>
-  <button data-tab="meds"><span class="ic">&#8478;</span>Meds</button>
-  <button data-tab="data"><span class="ic">&#9881;</span>Settings</button>
-</div>
+<nav class="tabs" aria-label="Main">
+  <button data-tab="dash" class="active"><span class="ic" data-ic="home"></span>Home</button>
+  <button data-tab="records"><span class="ic" data-ic="file"></span>Records</button>
+  <button data-tab="add" class="plus"><span class="ic" data-ic="plus"></span>Add</button>
+  <button data-tab="trends"><span class="ic" data-ic="chart"></span>Trends</button>
+  <button data-tab="data"><span class="ic" data-ic="user"></span>Account</button>
+</nav>
 
 <div id="printview"></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
@@ -632,7 +652,7 @@ h3 .star{font-size:19px;padding-right:9px}
 var SUPABASE_URL = "https://mpdzvmzlsbxgtuilihlx.supabase.co";
 var SUPABASE_KEY = "sb_publishable_ZmHevYIdUQyhJVjDQQ8aLw_dllQ_3Xe";
 
-var DEFAULT_ANALYTES = [{"id":"wt","name":"Weight","cat":"Body Composition","unit":"kg","lo":null,"hi":null,"desc":"Your body weight. Weight change is often the main driver behind improvements in liver fat, blood sugar and triglycerides.","hint":"Log it any day — no lab visit needed. Weigh at the same time of day for consistency."},{"id":"sys","name":"Blood Pressure (systolic)","cat":"Vitals","unit":"mmHg","lo":null,"hi":130,"lowerBetter":true,"desc":"The upper blood pressure number — pressure while your heart beats. This is what blood-pressure medication targets.","hint":"Commonly targeted under 130. Sit quietly 5 minutes before measuring."},{"id":"dia","name":"Blood Pressure (diastolic)","cat":"Vitals","unit":"mmHg","lo":null,"hi":80,"lowerBetter":true,"desc":"The lower blood pressure number — pressure while your heart rests between beats.","hint":"Commonly targeted under 80."},{"id":"wbc","name":"WBC","cat":"Hematology (CBC)","unit":"×10³/µL","lo":3.9,"hi":10.2,"desc":"White blood cells — your infection-fighting cells.","hint":"Rises with infection or inflammation."},{"id":"rbc","name":"RBC","cat":"Hematology (CBC)","unit":"×10⁶/µL","lo":4.3,"hi":5.75,"desc":"Red blood cells — they carry oxygen around your body.","hint":"Low can mean anemia."},{"id":"hct","name":"Hematocrit (HCT)","cat":"Hematology (CBC)","unit":"%","lo":39.5,"hi":50.5,"desc":"The percentage of your blood made up of red cells.","hint":"Low suggests anemia."},{"id":"hgb","name":"Hemoglobin (HGB)","cat":"Hematology (CBC)","unit":"g/dL","lo":13.5,"hi":17.2,"desc":"Hemoglobin — the protein in red cells that actually holds the oxygen.","hint":"Low means anemia; this is the key anemia number."},{"id":"mcv","name":"MCV","cat":"Hematology (CBC)","unit":"fL","lo":80,"hi":99,"desc":"Average size of your red blood cells.","hint":"Helps identify what type of anemia, if any."},{"id":"mch","name":"MCH","cat":"Hematology (CBC)","unit":"pg","lo":27,"hi":33.5,"desc":"Average amount of hemoglobin inside each red cell.","hint":"Read alongside MCV."},{"id":"mchc","name":"MCHC","cat":"Hematology (CBC)","unit":"g/dL","lo":31.5,"hi":36,"desc":"How concentrated the hemoglobin is inside your red cells.","hint":"Read alongside MCV and MCH."},{"id":"rdw","name":"RDW","cat":"Hematology (CBC)","unit":"%","lo":11.8,"hi":14.5,"desc":"How much your red cells vary in size.","hint":"High can be an early hint of anemia."},{"id":"plt","name":"Platelets","cat":"Hematology (CBC)","unit":"×10³/µL","lo":150,"hi":450,"desc":"Platelets — the cells that make your blood clot.","hint":"Too low risks bleeding; too high risks clotting."},{"id":"mpv","name":"MPV","cat":"Hematology (CBC)","unit":"fL","lo":9.2,"hi":12.7,"desc":"Average size of your platelets.","hint":"Supporting detail for the platelet count."},{"id":"neut","name":"Neutrophils (abs)","cat":"Differential Count","unit":"×10³/µL","lo":1.5,"hi":7.7,"desc":"Neutrophils — the white cells that fight bacterial infection.","hint":"Rise sharply with bacterial infection."},{"id":"lymph","name":"Lymphocytes (abs)","cat":"Differential Count","unit":"×10³/µL","lo":1.1,"hi":4.5,"desc":"Lymphocytes — the white cells that fight viruses.","hint":"Rise with viral infection."},{"id":"mono","name":"Monocytes (abs)","cat":"Differential Count","unit":"×10³/µL","lo":0.1,"hi":0.9,"desc":"Monocytes — white cells that clean up damaged tissue.","hint":"Mildly high is common and often not significant."},{"id":"eos","name":"Eosinophils (abs)","cat":"Differential Count","unit":"×10³/µL","lo":0.02,"hi":0.5,"desc":"Eosinophils — white cells linked to allergy and parasites.","hint":"High suggests allergy or parasitic infection."},{"id":"baso","name":"Basophils (abs)","cat":"Differential Count","unit":"×10³/µL","lo":0,"hi":0.2,"desc":"Basophils — the rarest white cells, involved in allergic reactions.","hint":"Rarely significant on its own."},{"id":"tc","name":"Total Cholesterol","cat":"Lipid Profile","unit":"mg/dL","lo":null,"hi":200,"lowerBetter":true,"desc":"Total cholesterol — all the cholesterol in your blood added together.","hint":"Lower is better."},{"id":"tg","name":"Triglycerides","cat":"Lipid Profile","unit":"mg/dL","lo":null,"hi":150,"lowerBetter":true,"desc":"Triglycerides — fat circulating in your blood, strongly affected by diet, alcohol and blood sugar.","hint":"Lower is better."},{"id":"hdl","name":"HDL Cholesterol","cat":"Lipid Profile","unit":"mg/dL","lo":60,"hi":null,"higherBetter":true,"desc":"HDL — the 'good' cholesterol that clears fat out of your arteries.","hint":"Higher is better."},{"id":"ldl","name":"LDL Cholesterol","cat":"Lipid Profile","unit":"mg/dL","lo":null,"hi":100,"lowerBetter":true,"desc":"LDL — the 'bad' cholesterol that builds up in artery walls.","hint":"Lower is better."},{"id":"alt","name":"SGPT (ALT)","cat":"Liver","unit":"U/L","lo":0,"hi":55,"lowerBetter":true,"desc":"ALT — an enzyme inside liver cells. It leaks into the blood when liver cells are irritated or damaged.","hint":"Lower is better; this is a main liver marker."},{"id":"ast","name":"SGOT (AST)","cat":"Liver","unit":"U/L","lo":0,"hi":40,"lowerBetter":true,"desc":"AST — another liver-cell enzyme, also found in muscle.","hint":"Lower is better; read together with ALT."},{"id":"alp","name":"Alkaline Phosphatase","cat":"Liver","unit":"U/L","lo":40,"hi":129,"desc":"Alkaline phosphatase — an enzyme from the liver's bile ducts and from bone.","hint":"High can point to bile-duct or bone issues."},{"id":"ggt","name":"GGT","cat":"Liver","unit":"U/L","lo":0,"hi":55,"lowerBetter":true,"desc":"GGT — a liver enzyme that is especially sensitive to alcohol and bile-duct problems.","hint":"Lower is better."},{"id":"crea","name":"Creatinine","cat":"Renal","unit":"mg/dL","lo":0.6,"hi":1.2,"desc":"Creatinine — muscle waste that healthy kidneys filter out.","hint":"High suggests the kidneys aren't filtering well."},{"id":"gfr","name":"GFR (est.)","cat":"Renal","unit":"mL/min","lo":60,"hi":null,"higherBetter":true,"desc":"GFR — an estimate of how much blood your kidneys filter per minute. The overall kidney score.","hint":"Higher is better; above 60 is normal."},{"id":"ua","name":"Uric Acid","cat":"Renal","unit":"mg/dL","lo":3.7,"hi":7.7,"desc":"Uric acid — waste from breaking down purines in food.","hint":"High can cause gout."},{"id":"crp","name":"CRP","cat":"Inflammation & Other","unit":"mg/dL","lo":0,"hi":0.5,"lowerBetter":true,"desc":"C-reactive protein — a general marker of inflammation anywhere in the body.","hint":"Lower is better."},{"id":"cas","name":"Calcium (Serum)","cat":"Inflammation & Other","unit":"mg/dL","lo":8.6,"hi":10,"desc":"Total calcium in your blood — important for bones, nerves, muscles and heart rhythm.","hint":"Tracked separately from Corrected Calcium, which is adjusted for protein levels."},{"id":"ca","name":"Corrected Calcium","cat":"Inflammation & Other","unit":"mg/dL","lo":8.5,"hi":10.5,"desc":"Corrected calcium — calcium in your blood, adjusted for protein levels.","hint":"Matters for bones, nerves and heart rhythm."},{"id":"ferr","name":"Ferritin","cat":"Iron Studies","unit":"ng/mL","lo":21.8,"hi":274.6,"desc":"Ferritin — your stored iron. It also rises with inflammation or liver irritation, so a high value isn't always about iron.","hint":"High needs a cause identified."},{"id":"tsh","name":"TSH","cat":"Hormones & Vitamins","unit":"µIU/mL","lo":0.3,"hi":4.2,"desc":"TSH — the hormone that tells your thyroid how hard to work. The main thyroid screening test.","hint":"High suggests underactive thyroid, low suggests overactive."},{"id":"b12","name":"Vitamin B12","cat":"Hormones & Vitamins","unit":"pg/mL","lo":187,"hi":883,"desc":"Vitamin B12 — needed for nerves and for making red blood cells.","hint":"Low causes fatigue and nerve symptoms."},{"id":"vitd","name":"Vitamin D (25-OH)","cat":"Hormones & Vitamins","unit":"ng/mL","lo":30,"hi":100,"desc":"Vitamin D — needed for bone health and immune function.","hint":"Low is very common; below 30 is deficient."},{"id":"bun","name":"Blood Urea Nitrogen (BUN)","cat":"Renal","unit":"mg/dL","lo":8.9,"hi":20.6,"desc":"Blood urea nitrogen — protein waste the kidneys clear.","hint":"Read together with creatinine."},{"id":"na","name":"Sodium (Na)","cat":"Electrolytes","unit":"mmol/L","lo":136,"hi":145,"desc":"Sodium — a salt that controls fluid balance in your body.","hint":"Kept in a tight range by the kidneys."},{"id":"k","name":"Potassium (K)","cat":"Electrolytes","unit":"mmol/L","lo":3.5,"hi":5.1,"desc":"Potassium — a salt essential for heart rhythm and muscle function.","hint":"Both high and low are dangerous for the heart."},{"id":"cl","name":"Chloride (Cl)","cat":"Electrolytes","unit":"mmol/L","lo":98,"hi":107,"desc":"Chloride — a salt that works alongside sodium.","hint":"Read with the other electrolytes."},{"id":"trop","name":"Troponin HS","cat":"Cardiac","unit":"pg/mL","lo":null,"hi":34.2,"lowerBetter":true,"desc":"Troponin — a protein released when heart muscle is damaged. Used to rule out a heart attack.","hint":"Should be low; a normal result is reassuring."},{"id":"ddimer","name":"D-Dimer (Quant.)","cat":"Cardiac","unit":"µg/mL","lo":null,"hi":0.5,"lowerBetter":true,"desc":"D-dimer — a fragment left behind when a blood clot dissolves. Used to rule out clots in the legs or lungs.","hint":"A normal result largely rules out a clot."},{"id":"hba1c","name":"HbA1c","cat":"Glycemic Control","unit":"%","lo":null,"hi":5.7,"lowerBetter":true,"desc":"HbA1c — your average blood sugar over roughly the past 3 months, in one number.","hint":"Under 5.7 is normal, 5.7–6.4 is prediabetes, 6.5+ is diabetes."},{"id":"eag","name":"Estimated Avg. Glucose (eAG)","cat":"Glycemic Control","unit":"mg/dL","lo":null,"hi":117,"lowerBetter":true,"desc":"Estimated average glucose — the same HbA1c result expressed as a daily blood-sugar number.","hint":"Lower is better."},{"id":"homair","name":"HOMA-IR","cat":"Glycemic Control","unit":"index","lo":null,"hi":1.9,"lowerBetter":true,"desc":"HOMA-IR — how hard your body has to work to keep blood sugar under control (insulin resistance).","hint":"Under 1.0 is insulin-sensitive; above 2.9 is significant resistance."},{"id":"acr","name":"Albumin/Creatinine Ratio","cat":"Renal","unit":"mg/g","lo":null,"hi":30,"lowerBetter":true,"desc":"Albumin/creatinine ratio — measures protein leaking into your urine, which shouldn't normally happen.","hint":"Lower is better; an early kidney-damage warning."},{"id":"bmi","name":"BMI","cat":"Body Composition","unit":"","lo":18.5,"hi":25,"lowerBetter":true,"desc":"Body mass index — your weight scaled to your height, in one number.","hint":"A rough screen, not a verdict: it cannot tell muscle from fat."},{"id":"bf","name":"Body Fat","cat":"Body Composition","unit":"%","lo":null,"hi":25,"lowerBetter":true,"desc":"The share of your body weight that is fat, estimated by the scale passing a small current through you.","hint":"A bioimpedance estimate, not a measurement — it shifts with hydration, so trust the trend over any single reading."},{"id":"mm","name":"Muscle Mass","cat":"Body Composition","unit":"kg","lo":null,"hi":null,"higherBetter":true,"desc":"Estimated weight of muscle in your body.","hint":"Worth watching while losing weight — the aim is to lose fat and keep this steady."},{"id":"fe","name":"Iron (Serum)","cat":"Iron Studies","unit":"µmol/L","lo":5.8,"hi":34.5,"desc":"Iron circulating in your blood at the moment of the draw. It swings widely through the day and with meals, so it means little on its own — it is read together with TIBC and ferritin.","hint":"Never interpreted alone; it feeds the transferrin saturation."},{"id":"tibc","name":"TIBC","cat":"Iron Studies","unit":"µmol/L","lo":41,"hi":77,"desc":"Total iron binding capacity — how much iron your blood could carry if every carrier protein were full. It rises when iron is short and falls when iron is plentiful.","hint":"Paired with serum iron to calculate transferrin saturation."},{"id":"tsat","name":"Transferrin Saturation","cat":"Iron Studies","unit":"%","lo":20,"hi":50,"desc":"The share of your iron-carrying capacity actually carrying iron — serum iron divided by TIBC. This is the number that separates true iron overload from a ferritin raised by something else. Calculated from the iron and TIBC on the same report; it was not printed by the lab.","hint":"Above roughly 45% raises the question of iron overload. A normal value alongside a high ferritin points away from it."},{"id":"hbsag","name":"Hepatitis B Surface Antigen","cat":"Viral Serology","unit":"","lo":null,"hi":null,"qualRef":"Non-reactive expected","qual":{"0":{"label":"NON-REACTIVE","lvl":0,"note":"No active hepatitis B infection detected"},"1":{"label":"REACTIVE","lvl":4,"note":"Reactive - requires urgent medical review"}},"desc":"Screens for active hepatitis B infection. A non-reactive result means you are not currently carrying the virus.","hint":"This one test does not cover past exposure or immunity — those need core antibody and surface antibody."},{"id":"hcv","name":"Hepatitis C Antibody","cat":"Viral Serology","unit":"","lo":null,"hi":null,"qualRef":"Non-reactive expected","qual":{"0":{"label":"NON-REACTIVE","lvl":0,"note":"No hepatitis C antibodies detected"},"1":{"label":"REACTIVE","lvl":4,"note":"Reactive - requires urgent medical review"}},"desc":"Screens for hepatitis C. A non-reactive result means no antibodies were found, so you have almost certainly never been infected.","hint":"Antibodies persist for life after infection, so a negative result is a strong exclusion."},{"id":"lsm","name":"Liver Stiffness (FibroScan)","cat":"Liver","unit":"kPa","lo":null,"hi":8,"lowerBetter":true,"desc":"Transient elastography measures how stiff the liver is, which is the closest thing to a scarring (fibrosis) score without a biopsy. Unlike ALT and GGT, which say whether the liver is irritated today, this speaks to lasting structural change.","hint":"Readings are pushed UP by active inflammation, a high BMI, and eating beforehand — so a result taken while liver enzymes were high overstates the true fibrosis. Compare like with like."},{"id":"usliver","name":"Liver on Ultrasound","cat":"Imaging","unit":"","lo":null,"hi":null,"qualRef":"Normal echotexture expected","qual":{"0":{"label":"NORMAL ECHOTEXTURE","lvl":0,"note":"No fatty change seen"},"1":{"label":"BRIGHT / FATTY","lvl":2,"note":"Fatty change visible on ultrasound"},"2":{"label":"COARSE / NODULAR","lvl":3,"note":"Coarse texture — discuss with your doctor"}},"desc":"How the liver looks on ultrasound. A bright liver means enough fat to be visible on the scan.","hint":"Ultrasound only detects fat above roughly 20–30%, and cannot grade it. A FibroScan CAP score measures the same thing on a scale."},{"id":"gbpoly","name":"Gallbladder Polyp (largest)","cat":"Imaging","unit":"mm","lo":null,"hi":6,"lowerBetter":true,"desc":"The largest gallbladder polyp measured on ultrasound. Size is what determines whether a polyp needs watching or removing; multiple small polyps are usually harmless cholesterol deposits.","hint":"Track the largest measurement over time. Growth matters as much as size."},{"id":"spleen","name":"Spleen on Ultrasound","cat":"Imaging","unit":"","lo":null,"hi":null,"qualRef":"Normal size expected","qual":{"0":{"label":"NORMAL SIZE","lvl":0,"note":"No enlargement — a point against portal hypertension"},"1":{"label":"ENLARGED","lvl":3,"note":"Enlarged spleen — discuss with your doctor"}},"desc":"Spleen size on ultrasound. It matters for liver disease because an enlarged spleen is one of the signs of raised pressure in the liver circulation.","hint":"Read together with the platelet count — both move with portal hypertension."},{"id":"livsize","name":"Liver Size on Ultrasound","cat":"Imaging","unit":"","lo":null,"hi":null,"qualRef":"Normal size expected","qual":{"0":{"label":"NORMAL SIZE","lvl":0,"note":"Liver reported as average size"},"1":{"label":"ENLARGED","lvl":2,"note":"Hepatomegaly — an enlarged liver"}},"desc":"Whether the radiologist called the liver enlarged. Fat and inflammation both swell the liver, so this can improve as they resolve.","hint":"A separate finding from how bright the liver looks — size and fat content move independently."},{"id":"bladder","name":"Bladder Wall on Ultrasound","cat":"Imaging","unit":"","lo":null,"hi":null,"qualRef":"Normal wall thickness expected","qual":{"0":{"label":"NORMAL","lvl":0,"note":"Normal bladder wall thickness"},"1":{"label":"WALL THICKENED","lvl":2,"note":"Thickened wall — can suggest inflammation or infection"}},"desc":"Bladder wall thickness on ultrasound. A thickened wall can point to inflammation or infection of the bladder.","hint":"Only assessed when the scan includes the pelvis, not on an abdomen-only study."},{"id":"prost","name":"Prostate Weight","cat":"Imaging","unit":"g","lo":null,"hi":25,"lowerBetter":true,"desc":"Estimated prostate weight on ultrasound. A young adult prostate is typically around 20 g; enlargement is generally described above roughly 30 g.","hint":"Only measured when the scan includes the pelvis. Read alongside any urinary symptoms."}];
+var DEFAULT_ANALYTES = [{"id":"wt","name":"Weight","cat":"Body Composition","unit":"kg","lo":null,"hi":null,"desc":"Your body weight. Weight change is often the main driver behind improvements in liver fat, blood sugar and triglycerides.","hint":"Log it any day — no lab visit needed. Weigh at the same time of day for consistency."},{"id":"sys","name":"Blood Pressure (systolic)","cat":"Vitals","unit":"mmHg","lo":null,"hi":130,"lowerBetter":true,"desc":"The upper blood pressure number — pressure while your heart beats. This is what blood-pressure medication targets.","hint":"Commonly targeted under 130. Sit quietly 5 minutes before measuring."},{"id":"dia","name":"Blood Pressure (diastolic)","cat":"Vitals","unit":"mmHg","lo":null,"hi":80,"lowerBetter":true,"desc":"The lower blood pressure number — pressure while your heart rests between beats.","hint":"Commonly targeted under 80."},{"id":"wbc","name":"WBC","cat":"Hematology (CBC)","unit":"×10³/µL","lo":3.9,"hi":10.2,"desc":"White blood cells — your infection-fighting cells.","hint":"Rises with infection or inflammation."},{"id":"rbc","name":"RBC","cat":"Hematology (CBC)","unit":"×10⁶/µL","lo":4.3,"hi":5.75,"desc":"Red blood cells — they carry oxygen around your body.","hint":"Low can mean anemia."},{"id":"hct","name":"Hematocrit (HCT)","cat":"Hematology (CBC)","unit":"%","lo":39.5,"hi":50.5,"desc":"The percentage of your blood made up of red cells.","hint":"Low suggests anemia."},{"id":"hgb","name":"Hemoglobin (HGB)","cat":"Hematology (CBC)","unit":"g/dL","lo":13.5,"hi":17.2,"desc":"Hemoglobin — the protein in red cells that actually holds the oxygen.","hint":"Low means anemia; this is the key anemia number."},{"id":"mcv","name":"MCV","cat":"Hematology (CBC)","unit":"fL","lo":80,"hi":99,"desc":"Average size of your red blood cells.","hint":"Helps identify what type of anemia, if any."},{"id":"mch","name":"MCH","cat":"Hematology (CBC)","unit":"pg","lo":27,"hi":33.5,"desc":"Average amount of hemoglobin inside each red cell.","hint":"Read alongside MCV."},{"id":"mchc","name":"MCHC","cat":"Hematology (CBC)","unit":"g/dL","lo":31.5,"hi":36,"desc":"How concentrated the hemoglobin is inside your red cells.","hint":"Read alongside MCV and MCH."},{"id":"rdw","name":"RDW","cat":"Hematology (CBC)","unit":"%","lo":11.8,"hi":14.5,"desc":"How much your red cells vary in size.","hint":"High can be an early hint of anemia."},{"id":"plt","name":"Platelets","cat":"Hematology (CBC)","unit":"×10³/µL","lo":150,"hi":450,"desc":"Platelets — the cells that make your blood clot.","hint":"Too low risks bleeding; too high risks clotting."},{"id":"mpv","name":"MPV","cat":"Hematology (CBC)","unit":"fL","lo":9.2,"hi":12.7,"desc":"Average size of your platelets.","hint":"Supporting detail for the platelet count."},{"id":"neut","name":"Neutrophils (abs)","cat":"Differential Count","unit":"×10³/µL","lo":1.5,"hi":7.7,"desc":"Neutrophils — the white cells that fight bacterial infection.","hint":"Rise sharply with bacterial infection."},{"id":"lymph","name":"Lymphocytes (abs)","cat":"Differential Count","unit":"×10³/µL","lo":1.1,"hi":4.5,"desc":"Lymphocytes — the white cells that fight viruses.","hint":"Rise with viral infection."},{"id":"mono","name":"Monocytes (abs)","cat":"Differential Count","unit":"×10³/µL","lo":0.1,"hi":0.9,"desc":"Monocytes — white cells that clean up damaged tissue.","hint":"Mildly high is common and often not significant."},{"id":"eos","name":"Eosinophils (abs)","cat":"Differential Count","unit":"×10³/µL","lo":0.02,"hi":0.5,"desc":"Eosinophils — white cells linked to allergy and parasites.","hint":"High suggests allergy or parasitic infection."},{"id":"baso","name":"Basophils (abs)","cat":"Differential Count","unit":"×10³/µL","lo":0,"hi":0.2,"desc":"Basophils — the rarest white cells, involved in allergic reactions.","hint":"Rarely significant on its own."},{"id":"tc","name":"Total Cholesterol","cat":"Lipid Profile","unit":"mg/dL","lo":null,"hi":200,"lowerBetter":true,"desc":"Total cholesterol — all the cholesterol in your blood added together.","hint":"Lower is better."},{"id":"tg","name":"Triglycerides","cat":"Lipid Profile","unit":"mg/dL","lo":null,"hi":150,"lowerBetter":true,"desc":"Triglycerides — fat circulating in your blood, strongly affected by diet, alcohol and blood sugar.","hint":"Lower is better."},{"id":"hdl","name":"HDL Cholesterol","cat":"Lipid Profile","unit":"mg/dL","lo":60,"hi":null,"higherBetter":true,"desc":"HDL — the 'good' cholesterol that clears fat out of your arteries.","hint":"Higher is better."},{"id":"ldl","name":"LDL Cholesterol","cat":"Lipid Profile","unit":"mg/dL","lo":null,"hi":100,"lowerBetter":true,"desc":"LDL — the 'bad' cholesterol that builds up in artery walls.","hint":"Lower is better."},{"id":"alt","name":"SGPT (ALT)","cat":"Liver","unit":"U/L","lo":0,"hi":55,"lowerBetter":true,"desc":"ALT — an enzyme inside liver cells. It leaks into the blood when liver cells are irritated or damaged.","hint":"Lower is better; this is a main liver marker."},{"id":"ast","name":"SGOT (AST)","cat":"Liver","unit":"U/L","lo":0,"hi":40,"lowerBetter":true,"desc":"AST — another liver-cell enzyme, also found in muscle.","hint":"Lower is better; read together with ALT."},{"id":"alp","name":"Alkaline Phosphatase","cat":"Liver","unit":"U/L","lo":40,"hi":129,"desc":"Alkaline phosphatase — an enzyme from the liver's bile ducts and from bone.","hint":"High can point to bile-duct or bone issues."},{"id":"ggt","name":"GGT","cat":"Liver","unit":"U/L","lo":0,"hi":55,"lowerBetter":true,"desc":"GGT — a liver enzyme that is especially sensitive to alcohol and bile-duct problems.","hint":"Lower is better."},{"id":"crea","name":"Creatinine","cat":"Renal","unit":"mg/dL","lo":0.6,"hi":1.2,"desc":"Creatinine — muscle waste that healthy kidneys filter out.","hint":"High suggests the kidneys aren't filtering well."},{"id":"gfr","name":"GFR (est.)","cat":"Renal","unit":"mL/min","lo":60,"hi":null,"higherBetter":true,"desc":"GFR — an estimate of how much blood your kidneys filter per minute. The overall kidney score.","hint":"Higher is better; above 60 is normal."},{"id":"ua","name":"Uric Acid","cat":"Renal","unit":"mg/dL","lo":3.7,"hi":7.7,"desc":"Uric acid — waste from breaking down purines in food.","hint":"High can cause gout."},{"id":"crp","name":"CRP","cat":"Inflammation & Other","unit":"mg/dL","lo":0,"hi":0.5,"lowerBetter":true,"desc":"C-reactive protein — a general marker of inflammation anywhere in the body.","hint":"Lower is better."},{"id":"cas","name":"Calcium (Serum)","cat":"Inflammation & Other","unit":"mg/dL","lo":8.6,"hi":10,"desc":"Total calcium in your blood — important for bones, nerves, muscles and heart rhythm.","hint":"Tracked separately from Corrected Calcium, which is adjusted for protein levels."},{"id":"ca","name":"Corrected Calcium","cat":"Inflammation & Other","unit":"mg/dL","lo":8.5,"hi":10.5,"desc":"Corrected calcium — calcium in your blood, adjusted for protein levels.","hint":"Matters for bones, nerves and heart rhythm."},{"id":"ferr","name":"Ferritin","cat":"Iron Studies","unit":"ng/mL","lo":21.8,"hi":274.6,"desc":"Ferritin — your stored iron. It also rises with inflammation or liver irritation, so a high value isn't always about iron.","hint":"High needs a cause identified."},{"id":"tsh","name":"TSH","cat":"Hormones & Vitamins","unit":"µIU/mL","lo":0.3,"hi":4.2,"desc":"TSH — the hormone that tells your thyroid how hard to work. The main thyroid screening test.","hint":"High suggests underactive thyroid, low suggests overactive."},{"id":"b12","name":"Vitamin B12","cat":"Hormones & Vitamins","unit":"pg/mL","lo":187,"hi":883,"desc":"Vitamin B12 — needed for nerves and for making red blood cells.","hint":"Low causes fatigue and nerve symptoms."},{"id":"vitd","name":"Vitamin D (25-OH)","cat":"Hormones & Vitamins","unit":"ng/mL","lo":30,"hi":100,"desc":"Vitamin D — needed for bone health and immune function.","hint":"Low is very common; below 30 is deficient."},{"id":"bun","name":"Blood Urea Nitrogen (BUN)","cat":"Renal","unit":"mg/dL","lo":8.9,"hi":20.6,"desc":"Blood urea nitrogen — protein waste the kidneys clear.","hint":"Read together with creatinine."},{"id":"na","name":"Sodium (Na)","cat":"Electrolytes","unit":"mmol/L","lo":136,"hi":145,"desc":"Sodium — a salt that controls fluid balance in your body.","hint":"Kept in a tight range by the kidneys."},{"id":"k","name":"Potassium (K)","cat":"Electrolytes","unit":"mmol/L","lo":3.5,"hi":5.1,"desc":"Potassium — a salt essential for heart rhythm and muscle function.","hint":"Both high and low are dangerous for the heart."},{"id":"cl","name":"Chloride (Cl)","cat":"Electrolytes","unit":"mmol/L","lo":98,"hi":107,"desc":"Chloride — a salt that works alongside sodium.","hint":"Read with the other electrolytes."},{"id":"trop","name":"Troponin HS","cat":"Cardiac","unit":"pg/mL","lo":null,"hi":34.2,"lowerBetter":true,"desc":"Troponin — a protein released when heart muscle is damaged. Used to rule out a heart attack.","hint":"Should be low; a normal result is reassuring."},{"id":"ddimer","name":"D-Dimer (Quant.)","cat":"Cardiac","unit":"µg/mL","lo":null,"hi":0.5,"lowerBetter":true,"desc":"D-dimer — a fragment left behind when a blood clot dissolves. Used to rule out clots in the legs or lungs.","hint":"A normal result largely rules out a clot."},{"id":"hba1c","name":"HbA1c","cat":"Glycemic Control","unit":"%","lo":null,"hi":5.7,"lowerBetter":true,"desc":"HbA1c — your average blood sugar over roughly the past 3 months, in one number.","hint":"Under 5.7 is normal, 5.7–6.4 is prediabetes, 6.5+ is diabetes."},{"id":"eag","name":"Estimated Avg. Glucose (eAG)","cat":"Glycemic Control","unit":"mg/dL","lo":null,"hi":117,"lowerBetter":true,"desc":"Estimated average glucose — the same HbA1c result expressed as a daily blood-sugar number.","hint":"Lower is better."},{"id":"homair","name":"HOMA-IR","cat":"Glycemic Control","unit":"index","lo":null,"hi":1.9,"lowerBetter":true,"desc":"HOMA-IR — how hard your body has to work to keep blood sugar under control (insulin resistance).","hint":"Under 1.0 is insulin-sensitive; above 2.9 is significant resistance."},{"id":"acr","name":"Albumin/Creatinine Ratio","cat":"Renal","unit":"mg/g","lo":null,"hi":30,"lowerBetter":true,"desc":"Albumin/creatinine ratio — measures protein leaking into your urine, which shouldn't normally happen.","hint":"Lower is better; an early kidney-damage warning."},{"id":"bmi","name":"BMI","cat":"Body Composition","unit":"","lo":18.5,"hi":25,"lowerBetter":true,"desc":"Body mass index — your weight scaled to your height, in one number.","hint":"A rough screen, not a verdict: it cannot tell muscle from fat."},{"id":"bf","name":"Body Fat","cat":"Body Composition","unit":"%","lo":null,"hi":25,"lowerBetter":true,"desc":"The share of your body weight that is fat, estimated by the scale passing a small current through you.","hint":"A bioimpedance estimate, not a measurement — it shifts with hydration, so trust the trend over any single reading."},{"id":"mm","name":"Muscle Mass","cat":"Body Composition","unit":"kg","lo":null,"hi":null,"higherBetter":true,"desc":"Estimated weight of muscle in your body.","hint":"Worth watching while losing weight — the aim is to lose fat and keep this steady."},{"id":"fe","name":"Iron (Serum)","cat":"Iron Studies","unit":"µmol/L","lo":5.8,"hi":34.5,"desc":"Iron circulating in your blood at the moment of the draw. It swings widely through the day and with meals, so it means little on its own — it is read together with TIBC and ferritin.","hint":"Never interpreted alone; it feeds the transferrin saturation."},{"id":"tibc","name":"TIBC","cat":"Iron Studies","unit":"µmol/L","lo":41,"hi":77,"desc":"Total iron binding capacity — how much iron your blood could carry if every carrier protein were full. It rises when iron is short and falls when iron is plentiful.","hint":"Paired with serum iron to calculate transferrin saturation."},{"id":"tsat","name":"Transferrin Saturation","cat":"Iron Studies","unit":"%","lo":20,"hi":50,"desc":"The share of your iron-carrying capacity actually carrying iron — serum iron divided by TIBC. This is the number that separates true iron overload from a ferritin raised by something else. Calculated from the iron and TIBC on the same report; it was not printed by the lab.","hint":"Above roughly 45% raises the question of iron overload. A normal value alongside a high ferritin points away from it."},{"id":"hbsag","name":"Hepatitis B Surface Antigen","cat":"Viral Serology","unit":"","lo":null,"hi":null,"qualRef":"Non-reactive expected","qual":{"0":{"label":"NON-REACTIVE","lvl":0,"note":"No active hepatitis B infection detected"},"1":{"label":"REACTIVE","lvl":4,"note":"Reactive - requires urgent medical review"}},"desc":"Screens for active hepatitis B infection. A non-reactive result means you are not currently carrying the virus.","hint":"This one test does not cover past exposure or immunity — those need core antibody and surface antibody."},{"id":"hcv","name":"Hepatitis C Antibody","cat":"Viral Serology","unit":"","lo":null,"hi":null,"qualRef":"Non-reactive expected","qual":{"0":{"label":"NON-REACTIVE","lvl":0,"note":"No hepatitis C antibodies detected"},"1":{"label":"REACTIVE","lvl":4,"note":"Reactive - requires urgent medical review"}},"desc":"Screens for hepatitis C. A non-reactive result means no antibodies were found, so you have almost certainly never been infected.","hint":"Antibodies persist for life after infection, so a negative result is a strong exclusion."},{"id":"lsm","name":"Liver Stiffness (FibroScan)","cat":"Liver","unit":"kPa","lo":null,"hi":8,"lowerBetter":true,"desc":"Transient elastography measures how stiff the liver is, which is the closest thing to a scarring (fibrosis) score without a biopsy. Unlike ALT and GGT, which say whether the liver is irritated today, this speaks to lasting structural change.","hint":"Readings are pushed UP by active inflammation, a high BMI, and eating beforehand — so a result taken while liver enzymes were high overstates the true fibrosis. Compare like with like."},{"id":"usliver","name":"Liver on Ultrasound","cat":"Imaging","unit":"","lo":null,"hi":null,"qualRef":"Normal echotexture expected","qual":{"0":{"label":"NORMAL ECHOTEXTURE","lvl":0,"note":"No fatty change seen"},"1":{"label":"BRIGHT / FATTY","lvl":2,"note":"Fatty change visible on ultrasound"},"2":{"label":"COARSE / NODULAR","lvl":3,"note":"Coarse texture — discuss with your doctor"}},"desc":"How the liver looks on ultrasound. A bright liver means enough fat to be visible on the scan.","hint":"Ultrasound only detects fat above roughly 20–30%, and cannot grade it. A FibroScan CAP score measures the same thing on a scale."},{"id":"gbpoly","name":"Gallbladder Polyp (largest)","cat":"Imaging","unit":"mm","lo":null,"hi":6,"lowerBetter":true,"desc":"The largest gallbladder polyp measured on ultrasound. Size is what determines whether a polyp needs watching or removing; multiple small polyps are usually harmless cholesterol deposits.","hint":"Track the largest measurement over time. Growth matters as much as size."},{"id":"spleen","name":"Spleen on Ultrasound","cat":"Imaging","unit":"","lo":null,"hi":null,"qualRef":"Normal size expected","qual":{"0":{"label":"NORMAL SIZE","lvl":0,"note":"No enlargement — a point against portal hypertension"},"1":{"label":"ENLARGED","lvl":3,"note":"Enlarged spleen — discuss with your doctor"}},"desc":"Spleen size on ultrasound. It matters for liver disease because an enlarged spleen is one of the signs of raised pressure in the liver circulation.","hint":"Read together with the platelet count — both move with portal hypertension."},{"id":"livsize","name":"Liver Size on Ultrasound","cat":"Imaging","unit":"","lo":null,"hi":null,"qualRef":"Normal size expected","qual":{"0":{"label":"NORMAL SIZE","lvl":0,"note":"Liver reported as average size"},"1":{"label":"ENLARGED","lvl":2,"note":"Hepatomegaly — an enlarged liver"}},"desc":"Whether the radiologist called the liver enlarged. Fat and inflammation both swell the liver, so this can improve as they resolve.","hint":"A separate finding from how bright the liver looks — size and fat content move independently."},{"id":"bladder","name":"Bladder Wall on Ultrasound","cat":"Imaging","unit":"","lo":null,"hi":null,"qualRef":"Normal wall thickness expected","qual":{"0":{"label":"NORMAL","lvl":0,"note":"Normal bladder wall thickness"},"1":{"label":"WALL THICKENED","lvl":2,"note":"Thickened wall — can suggest inflammation or infection"}},"desc":"Bladder wall thickness on ultrasound. A thickened wall can point to inflammation or infection of the bladder.","hint":"Only assessed when the scan includes the pelvis, not on an abdomen-only study."},{"id":"prost","name":"Prostate Weight","cat":"Imaging","unit":"g","lo":null,"hi":25,"lowerBetter":true,"desc":"Estimated prostate weight on ultrasound. A young adult prostate is typically around 20 g; enlargement is generally described above roughly 30 g.","hint":"Only measured when the scan includes the pelvis. Read alongside any urinary symptoms."},{"id":"glu","name":"Fasting Glucose","cat":"Glycemic Control","unit":"mg/dL","lo":70,"hi":100,"lowerBetter":true,"desc":"Blood sugar measured after an overnight fast. Where HbA1c is a three-month average, this is a single snapshot taken at one moment, so it moves with last night\u2019s meal, sleep and stress.","hint":"Under 100 is normal, 100\u2013125 is prediabetes, 126 or above on two occasions is diabetes."},{"id":"pt","name":"Prothrombin Time (PT)","cat":"Coagulation","unit":"seconds","lo":11.7,"hi":15.3,"desc":"How long blood takes to clot through one of the two clotting pathways. The liver manufactures most clotting factors, so a prolonged PT is one of the signs of serious liver impairment.","hint":"Read with the INR. A normal result is a point against advanced liver disease."},{"id":"inr","name":"INR","cat":"Coagulation","unit":"","lo":0.86,"hi":1.13,"desc":"The prothrombin time put on a standardised scale so results compare across laboratories. It is also a component of several liver-severity scores.","hint":"Around 1.0 is normal for someone not taking blood thinners."},{"id":"ptt","name":"Partial Thromboplastin Time (PTT)","cat":"Coagulation","unit":"seconds","lo":26,"hi":40,"desc":"Clotting time through the other pathway. It screens for clotting-factor deficiencies and is used to monitor heparin therapy.","hint":"Read alongside the PT and INR rather than on its own."}];
 
 var STATE = { analytes: DEFAULT_ANALYTES, analytesRaw: DEFAULT_ANALYTES, results: [], meds: [],
               profile: {}, watch: { cats:[], ids:[] } };
@@ -694,7 +714,7 @@ var SB = {
       SB.watchDirty = false; SB.profileDirty = false;
       SB.loaded = true;
       busy(false);
-      note(STATE.results.length + " reports \u00b7 synced");
+      note("Up to date, " + STATE.results.length + " records");
     });
   },
 
@@ -752,7 +772,7 @@ var SB = {
         self.saving = false; busy(false);
         self.pendingDeletes = []; self.medsDirty = false;
         self.watchDirty = false; self.profileDirty = false;
-        note(STATE.results.length + " reports \u00b7 synced");
+        note("Up to date, " + STATE.results.length + " records");
         if(self.again){ self.again = false; self.save(); }
       })
       .catch(function(e){
@@ -811,7 +831,7 @@ function boot(){
   (function(){
 
 "use strict";
-var TAB = "dash", TRENDCAT = "All";
+var TAB = "dash", TRENDCAT = null, HOMELIST = "out", HOMEALL = false, MEDFORM = false;
 
 function sortedResults(){ return STATE.results.slice().sort(function(a,b){ return a.date<b.date?-1:1; }); }
 function fmtDate(d){ var p=d.split("-"); var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+p[1]-1]; return p[2]+"-"+m+"-"+p[0]; }
@@ -884,6 +904,11 @@ var STAGED = {
   eag:  {src:"Mirrors the HbA1c stages, converted to average glucose.",
          bands:[{to:117,lvl:0},{to:139,lvl:1,dir:"hi"},{to:183,lvl:2,dir:"hi"},
                 {to:240,lvl:3,dir:"hi"},{to:null,lvl:4,dir:"hi"}]},
+  glu:  {src:"Stages: ADA fasting plasma glucose categories, exactly as printed on your Al Borg report \u2014 under 100 normal, 100-125 prediabetes, 126 and above diabetes. A single fasting value is a snapshot, not a diagnosis: diabetes needs two separate readings or a matching HbA1c.",
+         bands:[{to:54,lvl:4,dir:"lo",label:"SEVERELY LOW"},{to:70,lvl:3,dir:"lo",label:"LOW"},
+                {to:100,lvl:0},{to:126,lvl:2,dir:"hi",label:"PREDIABETES"},
+                {to:250,lvl:3,dir:"hi",label:"DIABETES RANGE"},
+                {to:null,lvl:4,dir:"hi",label:"SEVERELY HIGH"}]},
   acr:  {src:"Stages: KDIGO albuminuria categories \u2014 A1 under 30, A2 30-300 (moderately increased), A3 over 300 (severely increased). These are chronic kidney-risk tiers, not urgent ones, so none is flagged critical.",
          bands:[{to:30,lvl:0},{to:300,lvl:2,dir:"hi",label:"MODERATELY INCREASED"},
                 {to:2000,lvl:3,dir:"hi",label:"SEVERELY INCREASED"},
@@ -998,16 +1023,6 @@ function sevDevText(s){
   if(s.dev==null||s.lvl<2) return "";
   return "out by "+Math.round(s.dev*100)+"% of the range width";
 }
-function legendHTML(){
-  return '<div class="legend">'+
-    '<div class="lg l0"><span class="sw"></span>Normal</div>'+
-    '<div class="lg l1"><span class="sw"></span>Borderline</div>'+
-    '<div class="lg l2"><span class="sw"></span>Out of range</div>'+
-    '<div class="lg l3"><span class="sw"></span>Marked</div>'+
-    '<div class="lg l4"><span class="sw"></span>Critical</div>'+
-    '<div class="note">Colour shows how far a result sits from its reference range, scaled to the width of that range. Open any test to see the full scale. The label carries the direction. Critical thresholds are general adult alert values, not your laboratory\u2019s own list \u2014 always confirm with your doctor.</div>'+
-  '</div>';
-}
 function rangeText(a){ if(isQual(a)) return a.qualRef||"Non-reactive expected";
   if(a.lo!=null&&a.hi!=null&&a.lo!==0) return a.lo+" – "+a.hi+" "+a.unit; if(a.lo!=null&&a.hi!=null) return "≤ "+a.hi+" "+a.unit; if(a.hi!=null) return "< "+a.hi+" "+a.unit; if(a.lo!=null) return "> "+a.lo+" "+a.unit; return a.unit; }
 function series(id){ var out=[]; sortedResults().forEach(function(r){ if(r.values[id]!=null) out.push({date:r.date, v:r.values[id]}); }); return out; }
@@ -1078,7 +1093,10 @@ function zonesOf(a){
 
 function zoneBar(a,v,full){
   var z=zonesOf(a); if(!z) return '';
-  var sv=sevOf(a,v);
+  var sv=sevOf(a,v), sp=z.e-z.s;
+  // a reading beyond either end used to be pinned to the edge, off its own band
+  if(v<z.s+sp*0.06){ z.s=Math.max(0,v-sp*0.10); z.segs[0].a=z.s; }
+  if(v>z.e-sp*0.04){ z.e=v+sp*0.10; z.segs[z.segs.length-1].b=z.e; }
   function P(x){ return Math.max(0, Math.min(100, ((x-z.s)/(z.e-z.s))*100)); }
   var segs=z.segs.map(function(g){
     var l=P(g.a), w=P(g.b)-l;
@@ -1092,207 +1110,375 @@ function zoneBar(a,v,full){
   var bub='<div class="zbubble '+sv.cls+'" style="left:'+bp.toFixed(2)+'%">'+fmtNum(v)+'</div>'+
           '<div class="zcaret '+sv.cls+'" style="left:'+p.toFixed(2)+'%"></div>';
   var ticks='';
-  if(a.lo!=null) ticks+='<span style="left:'+P(a.lo).toFixed(2)+'%">'+fmtNum(a.lo)+'</span>';
-  if(a.hi!=null) ticks+='<span style="left:'+P(a.hi).toFixed(2)+'%">'+fmtNum(a.hi)+'</span>';
-  ticks+='<span class="u" style="left:100%;transform:translateX(-100%)">'+esc(a.unit)+'</span>';
+  var cuts=stagesFor(a) ? z.segs.slice(1).map(function(g){ return g.a; }) : [a.lo,a.hi], prevP=-99;
+  cuts.forEach(function(c){
+    if(c==null) return; var x=P(c);
+    if(x-prevP<9||x>97) return; prevP=x;
+    ticks+='<span style="left:'+x.toFixed(2)+'%">'+fmtNum(c)+'</span>';
+  });
   return '<div class="zwrap"><div class="zbar">'+segs+bub+mk+'</div>'+
          '<div class="zticks">'+ticks+'</div></div>';
 }
-function gaugeHTML(a,v){
-  var f=sevOf(a,v).cls;
-  var lo=a.lo, hi=a.hi, span, st, en;
-  if(lo!=null && hi!=null){ var w=hi-lo; st=lo-w*0.9; en=hi+w*0.9; }
-  else if(hi!=null){ st=0; en=hi*2.2; }
-  else if(lo!=null){ st=0; en=lo*2.2; }
-  else { return ''; }
-  span=en-st; if(span<=0) return '';
-  function pct(x){ return Math.max(0,Math.min(100,((x-st)/span)*100)); }
-  var bs=pct(lo!=null?lo:st), be=pct(hi!=null?hi:en);
-  var edges='';
-  if(lo!=null) edges+='<div class="edge" style="left:'+bs.toFixed(1)+'%"></div>';
-  if(hi!=null) edges+='<div class="edge" style="left:'+be.toFixed(1)+'%"></div>';
-  return '<div class="gauge '+f+'"><div class="band" style="left:'+bs.toFixed(1)+'%;right:'+(100-be).toFixed(1)+'%"></div>'+
-         edges+'<div class="pin" style="left:'+pct(v).toFixed(1)+'%"></div></div>';
-}
 function gaugeFull(a,v){ return zoneBar(a,v,true); }
 
-function sparkSVG(pts,a){
-  if(pts.length<2) return '<svg class="spark"></svg>';
-  var vs=pts.map(function(p){return p.v;});
-  var mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs);
-  if(mn===mx){mn-=1;mx+=1;}
-  var pad=(mx-mn)*0.15; mn-=pad; mx+=pad;
-  var W=64,H=26;
-  var xy=pts.map(function(p,i){ return [(i/(pts.length-1))*(W-6)+3, H-3-((p.v-mn)/(mx-mn))*(H-6)]; });
-  var d=xy.map(function(c,i){return (i?"L":"M")+c[0].toFixed(1)+","+c[1].toFixed(1);}).join(" ");
-  var last=xy[xy.length-1];
-  var f=flag(a,pts[pts.length-1].v);
-  var col=f==="ok"?"var(--teal)":f==="hi"?"var(--hi)":"var(--lo)";
-  return '<svg class="spark" viewBox="0 0 64 26"><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-linecap="round"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="2.4" fill="'+col+'"/></svg>';
-}
+/* ---- line icons, drawn for this app ---- */
+var ICONS={
+  home:'<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
+  file:'<path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4M9 12.5h6M9 16h4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  chart:'<path d="M4 4.5v15h16"/><path d="m7.5 14.5 3.5-4 3 2.5 5-6"/>',
+  user:'<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/>',
+  heart:'<path d="M12 20S4 15.3 4 9.5A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 8 2.2C20 15.3 12 20 12 20z"/>',
+  drop:'<path d="M12 3.5s6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-4.2 6.5-11 6.5-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>',
+  liver:'<path d="M3.5 9.5C4.5 6.5 8 5.5 12 6c3.5.4 6-.3 8.5.5.8 4-2 6-5 7.3-2.2 1-3.2 4.7-6.7 4.7-4 0-6.3-4.5-5.3-9z"/><path d="M13 6.2c-.3 2.3-.2 4.5.8 8"/>',
+  kidney:'<path d="M9.5 4C6 4 4 7.5 4 11.5S6 20 9 20c2 0 2.7-1.5 2.2-3-.5-1.6-1.7-2.2-1.7-4s1.5-2.3 2-4.2C12.2 6 11.5 4 9.5 4z"/><path d="M11 12.5c4 0 6 1 6 7.5M14.5 5.5c3.5.5 5.5 3 5.5 6.5"/>',
+  pulse:'<path d="M3 12.5h4l2.2-6 4.3 12 2.5-6h5"/>',
+  body:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8 10a5.2 5.2 0 0 1 8 0l-2.5 1.7h-3z"/><path d="M12 11.5V9"/>',
+  cells:'<circle cx="8.5" cy="9" r="4.5"/><circle cx="8.5" cy="9" r="1.4"/><circle cx="16.5" cy="15.5" r="4"/><circle cx="16.5" cy="15.5" r="1.2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+  moon:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',
+  auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>',
+  iron:'<path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/>',
+  scan:'<path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5M4 12h16"/>',
+  clot:'<path d="M12 20S4 15.3 4 9.5A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 8 2.2C20 15.3 12 20 12 20z"/><path d="M4.5 12h4l1.5-2.5 2.5 5 1.5-2.5h5.5"/>',
+  shield:'<path d="M12 3.5 5 6v5.5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/>',
+  pill:'<rect x="2.8" y="8.2" width="18.4" height="7.6" rx="3.8" transform="rotate(-45 12 12)"/><path d="m9.3 9.3 5.4 5.4"/>',
+  ask:'<path d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v9.5A1.5 1.5 0 0 1 19 17h-6.5L8 20.5V17H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5z"/><path d="M9.8 9a2.2 2.2 0 1 1 3.2 2c-.7.3-1 .7-1 1.3M12 14.3v.1"/>',
+  go:'<path d="m9.5 6 6 6-6 6"/>',
+  back:'<path d="m14.5 6-6 6 6 6"/>',
+  star:'<path d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.7-5 2.7 1.1-5.5L4 9.7 9.6 9z"/>',
+  grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  print:'<path d="M7 9V4h10v5M7 17H5a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 5 9h14a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 19 17h-2M7 14h10v6H7z"/>',
+  phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+  save:'<path d="M12 4v10.5M8 11l4 4 4-4M5 19.5h14"/>',
+  out:'<path d="M14 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19H14M10.5 12H20M17 8.5l3.5 3.5-3.5 3.5"/>'
+};
+function icon(n){ return '<svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||ICONS.file)+'</svg>'; }
 
-function deltaArrow(a,pts){
-  if(pts.length<2) return "";
-  var prev=pts[pts.length-2].v, cur=pts[pts.length-1].v;
-  if(cur===prev) return '<span class="arrow flat">→</span>';
-  var up=cur>prev;
-  var good = a.lowerBetter ? !up : a.higherBetter ? up : null;
-  var cls = up?"up":"down";
-  if(good===true) cls+=" good"; if(good===false) cls+=" bad";
-  var pct = prev!==0 ? Math.abs((cur-prev)/prev*100) : 0;
-  return '<span class="arrow '+cls+'">'+(up?"▲":"▼")+' '+(pct>=1?Math.round(pct)+"%":"")+'</span>';
+/* ---- health areas: what a person looks for, rather than how a lab files it ---- */
+var AREAS=[
+  {id:"chol",  n:"Cholesterol",        i:"heart",  cats:["Lipid Profile"]},
+  {id:"sugar", n:"Blood sugar",        i:"drop",   cats:["Glycemic Control"]},
+  {id:"liver", n:"Liver",              i:"liver",  cats:["Liver"]},
+  {id:"kidney",n:"Kidneys and salts",  i:"kidney", cats:["Renal","Electrolytes"]},
+  {id:"bp",    n:"Blood pressure",     i:"pulse",  cats:["Vitals"]},
+  {id:"body",  n:"Weight and body",    i:"body",   cats:["Body Composition"]},
+  {id:"blood", n:"Blood cells",        i:"cells",  cats:["Hematology (CBC)","Differential Count"]},
+  {id:"vit",   n:"Vitamins and thyroid",i:"sun",   cats:["Hormones & Vitamins"]},
+  {id:"iron",  n:"Iron",               i:"iron",   cats:["Iron Studies"]},
+  {id:"scan",  n:"Scans",              i:"scan",   cats:["Imaging"]},
+  {id:"heart", n:"Heart and clotting", i:"clot",   cats:["Cardiac","Coagulation"]},
+  {id:"other", n:"Infection and other",i:"shield", cats:["Viral Serology","Inflammation & Other"]}
+];
+function areaById(id){ return AREAS.filter(function(x){ return x.id===id; })[0]; }
+function areaOf(a){            // a category nobody mapped still has to be findable
+  return AREAS.filter(function(x){ return x.cats.indexOf(a.cat)>=0; })[0] || areaById("other");
 }
+function areaTests(ar){ return STATE.analytes.filter(function(a){ return areaOf(a)===ar && series(a.id).length; }); }
+function lastOf(a){ var p=series(a.id); return p[p.length-1]; }
+function lvlOf(a){ return sevOf(a,lastOf(a).v).lvl; }
+function bySeverity(x,y){
+  var a=sevOf(x,lastOf(x).v), b=sevOf(y,lastOf(y).v);
+  return (b.lvl-a.lvl)||((b.dev||0)-(a.dev||0));
+}
+function areaStatus(list){
+  var out=0,bord=0,worst=0;
+  list.forEach(function(a){ var L=lvlOf(a); if(L>=2) out++; else if(L===1) bord++; if(L>worst) worst=L; });
+  return { cls:"s"+Math.min(worst,3), t: out?out+" to check":bord?bord+" borderline":"All good", out:out, bord:bord };
+}
+function plural(n,w){ return n+" "+w+(n===1?"":"s"); }
 
-function bigChartSVG(a){
+var TITLES={records:"Records",add:"Add a result",trends:"Trends",data:"Account",doc:"Questions for your doctor",meds:"Medicines"};
+function paintHeader(){
+  var nm=((STATE.profile||{}).name||"").trim().split(/\s+/)[0], sub=TAB==="doc"||TAB==="meds", home=TAB==="dash";
+  document.getElementById("hdrTitle").textContent = home ? "Welcome back"+(nm?", "+nm:"") : TITLES[TAB];
+  var av=document.getElementById("avatar"); av.hidden=!home;
+  if(nm) av.textContent=nm.charAt(0).toUpperCase(); else av.innerHTML=icon("user");
+  var b=document.getElementById("backBtn"); b.hidden=!sub; b.innerHTML=icon("back");
+}
+function go(tab){ SEARCH=""; TAB=tab; render(); window.scrollTo(0,0); }
+
+/* ---- everyday names and explanations: [name, measures, why, if high, if low] ---- */
+var PLAIN = {
+  wt:["Your body weight", "How heavy you are.", "Losing extra weight often improves blood sugar, liver fat and blood pressure together.", "", ""],
+  sys:["Top blood pressure number", "The push of blood against your artery walls each time your heart beats.", "Pressure that stays high wears out the heart, brain and kidneys, usually without any symptoms.", "Strains the heart and arteries over time.", "Can make you dizzy or faint, especially on blood pressure tablets."],
+  dia:["Bottom blood pressure number", "The pressure in your arteries while the heart rests between beats.", "Read as a pair with the top number.", "The arteries never get a proper rest.", "Can go with dizziness or tiredness."],
+  wbc:["Infection-fighting cells", "The total number of white blood cells in your blood.", "They are your body's defence team, so the count changes when it is fighting something.", "Often an infection, inflammation or stress.", "Your defences may be weaker, often after a virus or from some medicines."],
+  rbc:["Oxygen-carrying cells", "How many red blood cells you have.", "They deliver oxygen from your lungs to the rest of your body.", "Can be dehydration, smoking or low oxygen.", "Can mean anemia, which causes tiredness."],
+  hct:["Share of blood that is red cells", "The percentage of your blood made up of red cells.", "Shows whether your blood is too thin or too thick with cells.", "Often dehydration.", "Can mean anemia."],
+  hgb:["Oxygen carrier in your blood", "The protein in red cells that holds oxygen.", "This is the main test for anemia.", "Can be dehydration, smoking or low oxygen.", "Anemia: tiredness, pale skin, breathlessness."],
+  mcv:["Size of your red cells", "The average size of a red blood cell.", "If you are anemic, the size helps show why.", "Can point to low vitamin B12 or folate, or alcohol.", "Can point to low iron or an inherited blood trait."],
+  mch:["Hemoglobin in each red cell", "How much oxygen-carrying protein each red cell holds.", "Helps find the cause of anemia. Rarely means much alone.", "Often seen with large red cells.", "Often seen with low iron."],
+  mchc:["How packed your red cells are", "How concentrated the hemoglobin is inside red cells.", "Another clue used when looking into anemia.", "Uncommon; sometimes a quirk of the sample.", "Often seen with low iron."],
+  rdw:["How varied your red cell sizes are", "Whether your red cells are all alike or a mix of sizes.", "A mix can be an early sign of a shortage of iron or vitamins.", "Can be early iron, B12 or folate shortage.", "Not usually a concern."],
+  plt:["Blood-clotting cells", "The number of tiny cells that stop bleeding.", "You need enough to seal a cut, but not so many that clots form too easily.", "Can follow inflammation, infection or low iron.", "You may bruise or bleed more easily."],
+  mpv:["Size of your clotting cells", "The average size of your platelets.", "Adds detail to the platelet count. Rarely matters alone.", "Often means newer, larger platelets.", "Often means older, smaller platelets."],
+  neut:["Bacteria fighters", "The white cells that arrive first when bacteria get in.", "Helps show what kind of infection or stress is present.", "Often a bacterial infection, inflammation, stress or steroid medicine.", "You may catch infections more easily."],
+  lymph:["Virus fighters", "White cells that fight viruses and remember past infections.", "Helps tell a viral illness from a bacterial one.", "Often a viral infection.", "Can follow illness, stress or some medicines."],
+  mono:["Clean-up cells", "White cells that clear away germs and damaged tissue.", "Often rises while the body is recovering.", "Often recovery from infection, or inflammation.", "Not usually a concern."],
+  eos:["Allergy cells", "White cells involved in allergies and fighting parasites.", "Can help explain itching, asthma or allergy symptoms.", "Often allergy, asthma or a parasite.", "Normal for most people."],
+  baso:["Rare allergy cells", "The rarest white cells, involved in allergic reactions.", "Seldom important alone.", "Can go with allergy or inflammation.", "Normal for most people."],
+  tc:["All your cholesterol added up", "Good and bad cholesterol together in one number.", "A quick overview. The good and bad numbers below tell you more.", "Raises the chance of clogged arteries, depending on which type is high.", "Usually fine, and expected on cholesterol tablets."],
+  tg:["Fat in your blood", "Fat from food and from your liver that is circulating in your blood.", "Your body stores unused calories this way. It reacts quickly to sugar, starch, alcohol, weight and blood sugar.", "Adds to heart risk and often goes with fatty liver. Very high levels can inflame the pancreas.", "Usually good."],
+  hdl:["Good cholesterol", "Cholesterol being carried away from your arteries, back to the liver.", "Think of it as the clean-up crew. This is one number you want higher.", "Usually good.", "Less protection for your heart. Exercise, not smoking and weight loss can help."],
+  ldl:["Bad cholesterol", "Cholesterol that can stick to your artery walls.", "Build-up here is what leads to heart attacks and strokes. This is the main number cholesterol tablets lower.", "More build-up in the arteries over time.", "Good for your heart."],
+  alt:["Liver irritation", "A substance that leaks out of liver cells when they are irritated.", "One of the best early warnings of liver trouble, including fatty liver.", "The liver is irritated: often fatty liver, alcohol, a virus or a medicine.", "Good."],
+  ast:["Liver and muscle irritation", "A substance that leaks from irritated liver or muscle cells.", "Read together with ALT to see whether the liver is the source.", "Can be the liver, or simply hard exercise.", "Good."],
+  alp:["Bile duct and bone marker", "A substance made mainly in the bile ducts and in bone.", "Helps spot a blocked bile duct or a bone problem.", "Can be a bile duct or bone issue.", "Uncommon; sometimes low zinc or poor nutrition."],
+  ggt:["Bile duct and alcohol marker", "A liver substance that rises easily when the liver or bile ducts are stressed.", "Helps confirm that a problem is coming from the liver.", "Often fatty liver, alcohol, bile duct trouble or a medicine.", "Good."],
+  crea:["Kidney waste", "Waste from your muscles that the kidneys should clear out.", "If the kidneys slow down, it builds up in the blood.", "The kidneys may be struggling, or you were dehydrated or very muscular.", "Often just less muscle."],
+  gfr:["Kidney score", "An estimate of how well your kidneys clean your blood.", "The simplest overall kidney number. Higher is better.", "Usually good.", "The kidneys are filtering less than they should."],
+  ua:["Gout marker", "Waste left over from foods such as red meat, seafood and beer.", "Too much can form sharp crystals in the joints.", "Can lead to gout or kidney stones.", "Not usually a concern."],
+  crp:["Inflammation alarm", "A protein the liver releases when there is inflammation anywhere in the body.", "Shows that something is inflamed, but not where.", "Infection, injury or inflammation.", "Good."],
+  cas:["Calcium in your blood", "All the calcium in your blood.", "Needed for bones, muscles, nerves and a steady heartbeat.", "Slightly high is often dehydration. If it stays high, it needs checking.", "Can cause tingling or cramps. Often low vitamin D or low protein."],
+  ca:["Calcium, adjusted for protein", "Your calcium after correcting for the level of protein in your blood.", "A fairer reading when blood protein is unusually high or low.", "If it stays high, it needs checking.", "Can cause tingling or cramps."],
+  ferr:["Stored iron", "The protein that stores iron in your body.", "It shows iron reserves, but it also rises when the liver is irritated or the body is inflamed.", "Inflammation, fatty liver or, less often, too much iron.", "Your iron stores are running out."],
+  tsh:["Thyroid control signal", "The signal your brain sends to tell the thyroid how hard to work.", "The thyroid sets your body's speed: energy, weight, heartbeat and mood.", "The thyroid may be too slow.", "The thyroid may be too fast."],
+  b12:["Nerve and blood vitamin", "The amount of vitamin B12 in your blood.", "Needed for healthy nerves and for making red blood cells.", "Usually from supplements.", "Tiredness, tingling, memory trouble or anemia."],
+  vitd:["Sunshine vitamin", "Your vitamin D stores.", "Helps your body absorb calcium for strong bones and supports muscles.", "Only from taking too much as a supplement.", "Weaker bones and muscles, and very common."],
+  bun:["Protein waste", "Waste from digesting protein that the kidneys clear out.", "Read with creatinine to check the kidneys.", "Often dehydration or a lot of protein, sometimes the kidneys.", "Often low protein intake."],
+  na:["Salt balance", "The amount of sodium in your blood.", "Controls how much water your body holds.", "Usually not enough water.", "Often too much water, or a side effect of a medicine."],
+  k:["Heart rhythm salt", "The amount of potassium in your blood.", "Keeps your heartbeat and muscles working properly.", "Can disturb the heartbeat. Some blood pressure tablets raise it.", "Can cause weakness, cramps or an uneven heartbeat."],
+  cl:["Fluid balance salt", "The amount of chloride in your blood.", "Works with sodium to balance fluids and acids.", "Often dehydration.", "Can follow vomiting."],
+  trop:["Heart damage test", "A protein released when heart muscle is injured.", "Used in emergencies to check for a heart attack.", "The heart muscle may be injured. Needs urgent medical care.", "Good."],
+  ddimer:["Blood clot check", "Leftover pieces from a clot that has broken down.", "Used to help rule out a clot in the leg or lung.", "A clot is possible, but many harmless things raise it too.", "A clot is unlikely."],
+  hba1c:["3-month average blood sugar", "How much sugar has stuck to your red blood cells over about 3 months.", "The main test for diabetes. One good or bad day does not change it much.", "5.7 to 6.4 is prediabetes. 6.5 or more is the diabetes range.", "Usually fine, unless you have low-sugar spells."],
+  eag:["Average sugar, in daily units", "Your HbA1c turned into the same units as a finger-prick reading.", "The same information as HbA1c, shown another way.", "Your average sugar has been running high.", "Usually fine."],
+  homair:["Insulin resistance score", "How hard your body works to keep blood sugar normal.", "It can rise years before sugar itself does. It is closely tied to belly fat and fatty liver.", "Your body is ignoring insulin, so it has to make more.", "Good. Your body responds well to insulin."],
+  glu:["Blood sugar before eating", "The sugar in your blood after not eating overnight.", "A snapshot of that one morning. HbA1c shows the longer picture.", "100 to 125 is prediabetes. 126 or more, on two tests, is diabetes.", "Under 70 is low sugar: shaky, sweaty, hungry."],
+  acr:["Early kidney warning", "Tiny amounts of protein leaking into your urine.", "Healthy kidneys keep protein in. A leak is one of the first signs of strain from sugar or blood pressure.", "The kidney filters may be under strain.", "Good."],
+  bmi:["Weight for your height", "Your weight compared with your height.", "A quick guide only. It cannot tell muscle from fat.", "More weight than is ideal for your height.", "Less weight than is ideal for your height."],
+  bf:["How much of you is fat", "The share of your weight that is fat, as estimated by your scale.", "Tells you more than weight alone. Watch the trend, because each reading shifts with how much water you have drunk.", "More risk for heart, sugar and liver problems.", "Too little can affect hormones and energy."],
+  mm:["Your muscle", "An estimate of how much muscle you carry.", "Muscle uses up blood sugar and keeps you strong. The aim is to keep it while losing fat.", "Usually good.", "Often from losing weight fast. Protein and strength exercise help."],
+  fe:["Iron in your blood today", "Iron moving through your blood at that moment.", "It changes through the day and after meals, so it is read with the other iron tests.", "Often from supplements or a recent meal.", "Can be low iron, or inflammation."],
+  tibc:["Room to carry iron", "How much iron your blood could carry if it were full.", "When the body is short of iron, it makes more room for it.", "Often means you need iron.", "Can go with inflammation or plenty of iron."],
+  tsat:["How full your iron carriers are", "The percentage of your iron carriers that are actually loaded.", "Helps tell real iron overload from a high ferritin caused by something else.", "Above about 45% raises the question of too much iron.", "Can mean low iron."],
+  hbsag:["Hepatitis B infection check", "Whether hepatitis B virus is in your blood now.", "Hepatitis B can quietly damage the liver.", "", ""],
+  hcv:["Hepatitis C check", "Whether your body has ever met the hepatitis C virus.", "Hepatitis C can damage the liver without symptoms, and it can be cured.", "", ""],
+  lsm:["Liver stiffness (scarring)", "How stiff your liver is, using a painless scan.", "A healthy liver is soft. Scarring makes it stiff. Swelling can also raise the number.", "There may be scarring, or the liver was inflamed that day.", "Good. Serious scarring is unlikely."],
+  usliver:["Fat in your liver", "How bright your liver looks on ultrasound.", "A brighter liver usually means extra fat inside it.", "", ""],
+  gbpoly:["Small growth in the gallbladder", "The size of the largest polyp on ultrasound.", "Most small ones are harmless cholesterol lumps. Doctors watch whether they grow.", "At 10 mm or more, surgery is usually discussed.", "Smaller is better."],
+  spleen:["Size of your spleen", "Whether your spleen is a normal size.", "It can swell when the liver is badly scarred, so a normal size is reassuring.", "", ""],
+  livsize:["Size of your liver", "Whether your liver is larger than normal.", "Fat and inflammation can make it swell, and it can shrink back.", "", ""],
+  bladder:["Thickness of your bladder wall", "Whether the bladder wall looked thicker than normal.", "Can be irritation or infection, or simply that the bladder was not full.", "", ""],
+  prost:["Size of your prostate", "The estimated size of the prostate gland.", "It sits around the urine tube, so growth can make it harder to pee.", "Can cause a weak or frequent flow.", "Not a concern."],
+  pt:["Clotting speed, test 1", "How many seconds your blood takes to clot.", "Your liver makes the clotting proteins, so this also shows how well it is working.", "Blood clots slowly: blood thinners, low vitamin K or a liver problem.", "Not usually a concern."],
+  inr:["Clotting speed, standard score", "The same clotting test on a scale every lab shares.", "About 1.0 is normal if you do not take blood thinners.", "Blood clots more slowly.", "Not usually a concern."],
+  ptt:["Clotting speed, test 2", "Clotting time by a second route in the body.", "Checks clotting proteins the first test can miss.", "Blood clots slowly, often from a blood thinner called heparin.", "Not usually a concern."]
+};
+function nick(a){ var p=PLAIN[a.id]; return p?p[0]:""; }
+/* Tap target for the explainer. Works on rows and cards, on touch and mouse. */
+function infoBtn(a){
+  if(!PLAIN[a.id]) return "";
+  return '<button type="button" class="ibtn" data-info="'+esc(a.id)+'" aria-label="What is '+esc(a.name)+'?">?</button>';
+}
+function explainHTML(a){
+  var p=PLAIN[a.id]; if(!p) return "";
+  function row(k,t){ return t?'<dt>'+k+'</dt><dd>'+esc(t)+'</dd>':''; }
+  return '<dl class="xp">'+row("What it measures",p[1])+row("Why it matters",p[2])+row("If it is high",p[3])+row("If it is low",p[4])+'</dl>';
+}
+var INFO=null, INFOBTN=null, INFOY=0;
+function hideInfo(){ if(INFO) INFO.classList.remove("on"); if(INFOBTN) INFOBTN.setAttribute("aria-expanded","false"); INFOBTN=null; }
+function showInfo(btn){
+  var a=byId[btn.getAttribute("data-info")]; if(!a) return;
+  if(!INFO){ INFO=document.createElement("div"); INFO.className="infopop"; INFO.setAttribute("role","status"); document.body.appendChild(INFO); }
+  INFO.innerHTML='<h4>'+esc(nick(a))+'</h4><div class="tech">'+esc(a.name)+(goalText(a)?' &middot; '+esc(goalText(a))+' '+esc(a.unit):'')+'</div>'+explainHTML(a);
+  INFO.classList.add("on"); INFOBTN=btn; INFOY=window.scrollY; btn.setAttribute("aria-expanded","true");
+  var r=btn.getBoundingClientRect(), w=INFO.offsetWidth, h=INFO.offsetHeight, vw=document.documentElement.clientWidth, vh=window.innerHeight;
+  var left=Math.max(12,Math.min(vw-w-12,r.left+r.width/2-w/2));
+  var top=r.bottom+8; if(top+h>vh-90) top=r.top-h-8>12 ? r.top-h-8 : Math.max(12,vh-h-90);
+  INFO.style.left=Math.round(left)+"px"; INFO.style.top=Math.round(top)+"px";
+}
+// capture phase, so tapping "?" inside a tappable row does not also open the row
+document.addEventListener("click", function(e){
+  var b=e.target.closest && e.target.closest("[data-info]");
+  if(b){ e.stopPropagation(); e.preventDefault(); var same=INFOBTN===b; hideInfo(); if(!same) showInfo(b); return; }
+  if(INFOBTN && !(INFO&&INFO.contains(e.target))) hideInfo();
+}, true);
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") hideInfo(); });
+window.addEventListener("scroll", function(){ if(INFOBTN && Math.abs(window.scrollY-INFOY)>24) hideInfo(); }, {passive:true});
+
+/* ---- plain-language reading of a test: what it is, against what, since when ---- */
+function niceDate(d){ var p=d.split("-"); return (+p[2])+" "+MONS[+p[1]-1]+" "+p[0]; }
+var MONS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function twoSided(a){ return a.lo!=null && a.hi!=null && a.lo!==0; }
+function goalText(a){
+  if(isQual(a)) return "";
+  if(twoSided(a)) return "Normal: "+a.lo+"\u2013"+a.hi;
+  if(a.hi!=null) return "Target: under "+a.hi;
+  if(a.lo!=null) return "Target: over "+a.lo;
+  return "";
+}
+/* signed distance outside the range: 0 inside, + above, - below */
+function outBy(a,v){ return a.hi!=null&&v>a.hi ? v-a.hi : a.lo!=null&&v<a.lo ? v-a.lo : 0; }
+function sayStatus(a,v){
+  if(a.lo==null && a.hi==null) return "";
+  var d=outBy(a,v), t=twoSided(a)?"the normal range":"target";
+  if(d) return fmtNum(Math.abs(d))+(d>0?" above ":" below ")+t+".";
+  var near=(a.hi!=null&&(a.hi-v)<=a.hi*0.1)||(a.lo&&(v-a.lo)<=a.lo*0.1);
+  return (twoSided(a)?"In the normal range":"Within target")+(sevOf(a,v).lvl===1&&near?", but close to the limit.":".");
+}
+function sayChange(a,pts){
+  if(pts.length<2) return "This is the only reading so far.";
+  var c=pts[pts.length-1], p=pts[pts.length-2], on=niceDate(p.date);
+  if(c.v===p.v) return "Same as on "+on+".";
+  var h=(c.v>p.v?"Up":"Down")+" from "+fmtNum(p.v)+" on "+on;
+  var d1=outBy(a,p.v), d2=outBy(a,c.v), t=twoSided(a)?"the normal range":"target";
+  if(!d1&&d2) h+=", when it was within "+t;
+  else if(d1&&!d2) h+=", when it was "+(d1>0?"above ":"below ")+t;
+  else if(d1*d2>0) h+=Math.abs(d2)>Math.abs(d1)?", further from "+t:", closer to "+t;
+  return h+".";
+}
+function readingHTML(a,pts){
+  var c=pts[pts.length-1];
+  if(isQual(a)) return '<div class="tsay">'+esc((qualOf(a,c.v)||{}).note||"")+' <span class="tdate">'+niceDate(c.date)+'</span></div>';
+  var st=sayStatus(a,c.v);
+  return '<div class="tnow"><b>'+fmtNum(c.v)+'</b><span class="u">'+esc(a.unit)+'</span><span class="tdate">'+niceDate(c.date)+'</span></div>'+
+         '<div class="tsay">'+(st?'<b class="'+sevOf(a,c.v).cls+'">'+st+'</b> ':'')+sayChange(a,pts)+'</div>';
+}
+/* A chart needs two numbers. One reading, or a yes/no finding, is better as words. */
+function chartOrList(a){
   var pts=series(a.id);
-  var nmed=MEDMARK ? medsFor(a.id).length : 0;
-  var W=680,H=258+(nmed>1?(nmed-1)*17:0),PL=48,PR=16,PT=16,PB=44;
-  var vs=pts.map(function(p){return p.v;});
-  var mn=Math.min.apply(null,vs.concat(a.lo!=null?[a.lo]:[])), mx=Math.max.apply(null,vs.concat(a.hi!=null?[a.hi]:[]));
-  if(!isFinite(mn)){mn=0;mx=1;}
-  if(mn===mx){mn-=1;mx+=1;}
-  var pad=(mx-mn)*0.12; mn-=pad; mx+=pad; if(mn<0 && Math.min.apply(null,vs)>=0) mn=0;
+  if(isQual(a)) return pts.length<2?'':'<div class="qlist">'+pts.slice().reverse().map(function(p){
+    return '<div><span>'+niceDate(p.date)+'</span>'+sevChip(a,p.v)+'</div>'; }).join('')+'</div>';
+  return pts.length<2?'':'<div class="chartbox">'+bigChartSVG(a, chartWidth())+'</div>';
+}
+/* Draw at the size it will be shown, so 12px text is 12px on a phone too. */
+function chartWidth(){
+  var r=document.getElementById("root"), w=(r&&r.clientWidth?r.clientWidth:680)-34;
+  return Math.max(280, Math.min(700, w));
+}
+function niceStep(raw){
+  var m=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)), n=raw/m;
+  return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*m;
+}
 
-  // --- time-proportional x axis ---
-  var t0=+new Date(pts[0].date), t1=+new Date(pts[pts.length-1].date), span=t1-t0;
-  function XT(dateStr){
-    if(pts.length<2 || span<=0) return (PL+W-PR)/2;
-    return PL + ((+new Date(dateStr)-t0)/span)*(W-PL-PR);
-  }
+function bigChartSVG(a, width){
+  var pts=series(a.id), last=pts.length-1;
+  var W=width||680, PR=18, PT=20, PB=26, FS=12;
+  var vs=pts.map(function(p){return p.v;});
+  var dmin=Math.min.apply(null,vs), dmax=Math.max.apply(null,vs);
+  var mn=Math.min.apply(null,[dmin].concat(a.lo?[a.lo]:[],a.hi!=null?[a.hi]:[]));
+  var mx=Math.max.apply(null,[dmax].concat(a.lo?[a.lo]:[],a.hi!=null?[a.hi]:[]));
+  if(mn===mx){ var e=Math.abs(mn)*0.1||1; mn-=e; mx+=e; }
+  var pad=(mx-mn)*0.13, floor0=mn>=0; mn-=pad*1.9; mx+=pad; if(floor0&&mn<0) mn=0;   // room below for the lowest value's label
+  var step=niceStep((mx-mn)/3.2), ticks=[];
+  for(var tk=Math.ceil(mn/step-1e-9)*step; tk<=mx+1e-9; tk+=step) ticks.push(+tk.toFixed(6));
+  var PL=10+7*Math.max.apply(null,ticks.map(function(t){ return fmtNum(t).length; }));
+
+  var t0=+new Date(pts[0].date), t1=+new Date(pts[last].date), span=t1-t0;
+  function XT(ds){ return pts.length<2||span<=0 ? (PL+W-PR)/2 : PL+8+((+new Date(ds)-t0)/span)*(W-PL-PR-8); }
   function X(i){ return XT(pts[i].date); }
+
+  /* medication names sit in their own rows above the plot */
+  var medPlan=[], edge=[];
+  if(MEDMARK && pts.length>1 && span>0) medsFor(a.id).filter(function(md){
+      return md.start>=pts[0].date && md.start<=pts[last].date;
+    }).map(function(md){ return {x:XT(md.start), t:md.name+" started"}; })
+    .sort(function(p,q){ return p.x-q.x; }).forEach(function(mk){
+      var tw=mk.t.length*6.1, lx=Math.min(Math.max(mk.x-tw/2,PL),W-tw-2), row=0;
+      while(edge[row]!==undefined && lx<edge[row]+8) row++;
+      edge[row]=lx+tw; medPlan.push({x:mk.x,t:mk.t,cx:lx+tw/2,row:row});
+    });
+  PT+=edge.length*17;
+  var H=(W<480?196:236)+edge.length*17;
   function Y(v){ return PT+(1-(v-mn)/(mx-mn))*(H-PT-PB); }
 
-  /* Lay the medication labels out first. They need only the x scale, and
-     knowing how many rows they take lets the plot start below them rather
-     than underneath them. */
-  var medPlan=[], medRows=0;
-  if(MEDMARK) (function(){
-    var placed=[];
-    medsFor(a.id).forEach(function(md){
-      if(pts.length<2 || span<=0) return;
-      if(md.start<pts[0].date || md.start>pts[pts.length-1].date) return;
-      placed.push({x:XT(md.start), name:md.name});
-    });
-    placed.sort(function(p,q){ return p.x-q.x; });
-    var edge=[];                       // right edge used so far, per row
-    placed.forEach(function(mk){
-      var tw=mk.name.length*5.6+10;
-      var lx=Math.min(Math.max(mk.x-tw/2, PL), W-PR-tw);
-      var row=0;
-      while(edge[row]!==undefined && lx < edge[row]+3) row++;
-      edge[row]=lx+tw;
-      medPlan.push({x:mk.x, name:mk.name, lx:lx, tw:tw, row:row});
-    });
-    medRows=edge.length;
-  })();
-  var MEDTOP=14;
-  PT += medRows*17;                    // read by Y() at call time, so this lands
+  var LABOF={}; STATE.results.forEach(function(r){ if(r.lab) LABOF[r.date]=r.lab; });
+  var HITS=pts.map(function(p,i){ return [+X(i).toFixed(1),+Y(p.v).toFixed(1),p.date,p.v,LABOF[p.date]||""]; });
+  function txt(x,y,anchor,size,fill,weight,t,halo){
+    return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+fill+'"'+
+      (weight?' font-weight="'+weight+'"':'')+(halo?' stroke="var(--panel)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"':'')+'>'+t+'</text>';
+  }
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;display:block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+
+        esc(a.name+". "+sayStatus(a,pts[last].v)+" "+sayChange(a,pts))+'" data-chart="'+esc(a.id)+'" data-pts="'+esc(JSON.stringify(HITS))+'">';
 
-  /* Every plotted point, in viewBox coordinates, so hovering can name the one
-     under the cursor. The lab travels with it - "72.75 kg" means something
-     different from a hospital scale than from the one in the bathroom. */
-  var LABOF={};
-  STATE.results.forEach(function(r){ if(r.lab) LABOF[r.date]=r.lab; });
-  var HITS=pts.map(function(p,i){
-    return [ +X(i).toFixed(1), +Y(p.v).toFixed(1), p.date, p.v, LABOF[p.date]||"" ];
+  // the target band: the one coloured area, so "in the green" means what it says
+  var hasT=!!goalText(a), bt=PT, bb=H-PB;
+  if(hasT){
+    if(a.hi!=null) bt=Y(a.hi);
+    if(a.lo) bb=Y(a.lo);
+    s+='<rect class="tband" x="'+PL+'" y="'+bt.toFixed(1)+'" width="'+(W-PL-2)+'" height="'+Math.max(0,bb-bt).toFixed(1)+'" fill="var(--s0)" opacity=".13"/>';
+    [a.hi!=null?bt:null, a.lo?bb:null].forEach(function(y){ if(y!=null)
+      s+='<line x1="'+PL+'" x2="'+(W-2)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--s0)" stroke-width="1.2" opacity=".6"/>'; });
+  }
+  ticks.forEach(function(t){
+    s+='<line x1="'+PL+'" x2="'+(W-2)+'" y1="'+Y(t).toFixed(1)+'" y2="'+Y(t).toFixed(1)+'" stroke="var(--line)"/>'+
+       txt(PL-6,Y(t)+4,"end",FS-1,"var(--fg-2)",0,fmtNum(t));
   });
-
-  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;min-width:320px" xmlns="http://www.w3.org/2000/svg"'+
-        ' data-chart="'+esc(a.id)+'" data-pts="'+esc(JSON.stringify(HITS))+'">';
-  if(a.lo!=null || a.hi!=null){
-    var bLo=a.lo!=null?a.lo:mn, bHi=a.hi!=null?a.hi:mx;
-    s+='<rect x="'+PL+'" y="'+Y(bHi)+'" width="'+(W-PL-PR)+'" height="'+Math.max(0,(Y(bLo)-Y(bHi)))+'" fill="var(--cy)" opacity="0.07"/>';
-    if(a.lo!=null&&a.lo>mn) s+='<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+Y(a.lo)+'" y2="'+Y(a.lo)+'" stroke="var(--cy)" stroke-dasharray="3 5" opacity=".45"/>';
-    if(a.hi!=null&&a.hi<mx) s+='<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+Y(a.hi)+'" y2="'+Y(a.hi)+'" stroke="var(--cy)" stroke-dasharray="3 5" opacity=".45"/>';
-  }
-  for(var g=0;g<=4;g++){ var gv=mn+(mx-mn)*g/4, gy=Y(gv);
-    s+='<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--line)" stroke-width="1" opacity=".7"/>';
-    s+='<text x="'+(PL-6)+'" y="'+(gy+4)+'" text-anchor="end" font-size="11" fill="var(--fg-3)">'+fmtNum(gv)+'</text>';
-  }
-
-  // medication markers, drawn in the band reserved for them above the plot
   medPlan.forEach(function(mk){
-    var ly=MEDTOP+mk.row*17;
-    s+='<line x1="'+mk.x.toFixed(1)+'" x2="'+mk.x.toFixed(1)+'" y1="'+(ly+15)+'" y2="'+(H-PB)+'" stroke="var(--mag)" stroke-width="1.5" stroke-dasharray="5 4" opacity="'+(0.9-mk.row*0.12).toFixed(2)+'"/>';
-    s+='<rect x="'+mk.lx.toFixed(1)+'" y="'+ly+'" width="'+mk.tw.toFixed(1)+'" height="15" rx="7" fill="var(--mag)"/>';
-    s+='<text x="'+(mk.lx+mk.tw/2).toFixed(1)+'" y="'+(ly+11)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">'+esc(mk.name)+'</text>';
+    var y=12+mk.row*17;
+    s+='<line x1="'+mk.x.toFixed(1)+'" x2="'+mk.x.toFixed(1)+'" y1="'+(y+5)+'" y2="'+(H-PB)+'" stroke="var(--fg-3)" stroke-width="1.2" stroke-dasharray="3 4"/>'+
+       txt(mk.cx,y,"middle",11,"var(--fg-2)",600,esc(mk.t),1);
   });
 
-  if(pts.length>1){
-    var P=pts.map(function(p,i){ return [X(i), Y(p.v)]; });
-    var d="M"+P[0][0].toFixed(1)+","+P[0][1].toFixed(1);
-    for(var k=0;k<P.length-1;k++){
-      var p0=P[k?k-1:0], p1=P[k], p2=P[k+1], p3=P[k+2]||p2;
-      var t=0.22;
-      var c1=[p1[0]+(p2[0]-p0[0])*t, p1[1]+(p2[1]-p0[1])*t];
-      var c2=[p2[0]-(p3[0]-p1[0])*t, p2[1]-(p3[1]-p1[1])*t];
-      d+="C"+c1[0].toFixed(1)+","+c1[1].toFixed(1)+" "+c2[0].toFixed(1)+","+c2[1].toFixed(1)+" "+p2[0].toFixed(1)+","+p2[1].toFixed(1);
-    }
-    var gid="g"+a.id;
-    s+='<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1">'+
-       '<stop offset="0%" stop-color="var(--cy)" stop-opacity="0.30"/>'+
-       '<stop offset="100%" stop-color="var(--cy)" stop-opacity="0"/></linearGradient></defs>';
-    s+='<path d="'+d+"L"+P[P.length-1][0].toFixed(1)+","+(H-PB)+"L"+P[0][0].toFixed(1)+","+(H-PB)+'Z" fill="url(#'+gid+')"/>';
-    s+='<path d="'+d+'" fill="none" stroke="var(--cy)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
-  }
-
-  // thin out crowded labels so dense clusters stay readable
-  function planLabels(gap, endgap){
-    var keep={}, last=pts.length-1;
-    keep[0]=1; if(last>0) keep[last]=1;
-    var x0=X(0), xn=X(last), prev=x0;
-    for(var i=1;i<last;i++){
-      var xi=X(i);
-      if(xi-x0>=endgap && xn-xi>=endgap && xi-prev>=gap){ keep[i]=1; prev=xi; }
-    }
-    return keep;
-  }
-  /* A daily weight series packs 50+ points into the same width as a five-point
-     lipid series. Spacing the value labels by a fixed gap labels almost every
-     point in the dense case, and neighbouring dots then sit on top of the text.
-     Label fewer of them as the series gets denser. */
-  var VLAB=planLabels(pts.length>30?66:pts.length>15?48:36, 42);
-
-  /* Both ends always get a date - the newest reading is the one you look for -
-     so interior labels must clear them rather than overwrite them. End labels
-     are anchored to the edge, so they need more room than the gap between two
-     centred ones. */
-  var DLAB=planLabels(70,98);
+  // straight segments: a curve would draw values that were never measured
+  if(pts.length>1) s+='<path d="'+HITS.map(function(p,i){ return (i?"L":"M")+p[0]+","+p[1]; }).join("")+
+    '" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  var dense=pts.length>16;
   pts.forEach(function(p,i){
-    var x=X(i), f=flag(a,p.v);
-    var col=f==="ok"?"var(--teal)":f==="hi"?"var(--hi)":"var(--lo)";
-    if(i===pts.length-1) s+='<circle cx="'+x.toFixed(1)+'" cy="'+Y(p.v)+'" r="9" fill="'+col+'" opacity=".18"/>';
-    s+='<circle cx="'+x.toFixed(1)+'" cy="'+Y(p.v)+'" r="4.3" fill="'+col+'" stroke="var(--panel)" stroke-width="2"/>';
-    if(VLAB[i]){
-      s+='<text x="'+x.toFixed(1)+'" y="'+(Y(p.v)-9)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fg)">'+dispVal(a,p.v)+'</text>';
-    }
-    if(DLAB[i]){
-      var anch = i===0?"start" : (i===pts.length-1?"end":"middle");
-      var tx = i===0?PL-2 : (i===pts.length-1?W-PR+2:x);
-      s+='<text x="'+tx.toFixed(1)+'" y="'+(H-14)+'" text-anchor="'+anch+'" font-size="10" fill="var(--fg-3)">'+fmtDate(p.date)+'</text>';
-    }
-    s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+(H-PB)+'" y2="'+(H-PB+4)+'" stroke="var(--line)"/>';
+    var end=i===last, r=end?6:dense?2.4:4.5;
+    s+='<circle cx="'+HITS[i][0]+'" cy="'+HITS[i][1]+'" r="'+r+'" fill="var(--'+sevOf(a,p.v).cls+')"'+(dense&&!end?'':' stroke="var(--panel)" stroke-width="2"')+'/>';
   });
-  if(pts.length>1) s+='<text x="'+((PL+W-PR)/2)+'" y="'+(H-2)+'" text-anchor="middle" font-size="9.5" fill="var(--fg-3)">spacing follows real time</text>';
+
+  // most useful labels claim their space first; anything that would overlap is dropped
+  var boxes=[];
+  function free(b){ return !boxes.some(function(o){ return b[0]<o[2]+3&&b[2]>o[0]-3&&b[1]<o[3]&&b[3]>o[1]; }); }
+  var order=[last,0,vs.indexOf(dmax),vs.indexOf(dmin)]; if(last>0) order.splice(1,0,last-1);
+  if(!dense) for(var q=last;q>=0;q--) order.push(q);
+  var done={};
+  order.forEach(function(i){
+    if(done[i]) return; done[i]=1;
+    var v=vs[i], up=(i>0&&vs[i-1]>v)||(i<last&&vs[i+1]>v), dn=(i>0&&vs[i-1]<v)||(i<last&&vs[i+1]<v);
+    var below=up&&!dn, t=fmtNum(v), size=i===last?14:FS, tw=t.length*size*0.6;
+    var y=HITS[i][1]+(below?size+8:-10);
+    if(y>H-PB-2) y=HITS[i][1]-10;
+    var x=Math.max(PL+tw/2+2, Math.min(W-2-tw/2, HITS[i][0])), b=[x-tw/2,y-size+2,x+tw/2,y+3];
+    if(!free(b)) return;
+    boxes.push(b); s+=txt(x,y,"middle",size,"var(--fg)",i===last?800:600,t,1);
+  });
+
+  // the band's own name goes wherever it is clear of the line
+  if(hasT){
+    var gt=goalText(a), gw=gt.length*6.4, best=null, tall=bb-bt>=20;
+    var ys=[]; if(a.hi!=null) ys.push(tall?bt+15:bt-6); if(a.lo) ys.push(tall?bb-6:bb+15);
+    if(tall) ys.push((bt+bb)/2+4);
+    ys.forEach(function(y){ [PL+6,(PL+W-gw)/2,W-8-gw].forEach(function(x){
+      var b=[x,y-10,x+gw,y+3]; if(y<PT-4||y>H-PB||!free(b)) return;
+      var near=1e9;
+      for(var i=0;i<pts.length;i++){ var n=i<last?24:1; for(var j=0;j<n;j++){
+        var f=j/24, B=HITS[i+1]||HITS[i], px=HITS[i][0]+(B[0]-HITS[i][0])*f, py=HITS[i][1]+(B[1]-HITS[i][1])*f;
+        near=Math.min(near, Math.max(b[0]-px,px-b[2],b[1]-py,py-b[3]));
+      }}
+      if(!best||near>best.n+2) best={n:near,x:x,y:y};
+    }); });
+    if(best) s+=txt(best.x,best.y,"start",11.5,"var(--s0)",700,gt,1);
+  }
+
+  var short=span<150*864e5, dbox=[];
+  [last,0].concat(pts.map(function(_,i){return last-i;})).forEach(function(i){
+    if(done["d"+i]) return; done["d"+i]=1;
+    var p=pts[i].date.split("-"), t=short?(+p[2])+" "+MONS[+p[1]-1]:MONS[+p[1]-1]+" "+p[0], tw=t.length*6.2;
+    var x=Math.max(PL+tw/2-6, Math.min(W-1-tw/2, HITS[i][0]));
+    if(dbox.some(function(o){ return x-tw/2<o[1]+8&&x+tw/2>o[0]-8; })) return;
+    dbox.push([x-tw/2,x+tw/2]); s+=txt(x,H-7,"middle",11,"var(--fg-2)",0,t);
+  });
   s+='<g class="hov" style="display:none" pointer-events="none">'+
        '<line x1="0" x2="0" y1="'+PT+'" y2="'+(H-PB)+'" stroke="var(--cy)" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>'+
-       '<circle cx="0" cy="0" r="7.5" fill="none" stroke="var(--cy)" stroke-width="2.5"/>'+
-     '</g>';
-  s+='</svg>';
-  return s;
+       '<circle cx="0" cy="0" r="8.5" fill="none" stroke="var(--cy)" stroke-width="2.5"/></g>';
+  return s+'</svg>';
 }
 
-function analyteRow(a, asOf){
-  var pts=series(a.id);
-  if(!pts.length) return "";
-  var cur=pts[pts.length-1];
-  var stale = (asOf && cur.date!==asOf) ? '<span class="stale">'+fmtDate(cur.date)+'</span>' : '';
+function rowHTML(a, v, extra){
   return '<div class="row" data-open="'+a.id+'">'+
-    '<div class="nm"><b>'+starBtn("id",a.id,isWatchedId(a.id))+esc(a.name)+
-      (a.desc?'<span class="q">?</span>':'')+'</b><span>'+esc(rangeText(a))+stale+'</span></div>'+
-    '<div class="val"><span>'+(isQual(a)?'':deltaArrow(a,pts))+'</span>'+
-      (isQual(a)?'':'<b>'+dispVal(a,cur.v)+'</b>')+sevChip(a,cur.v)+'</div>'+
-    gaugeHTML(a,cur.v)+'</div>';
+    '<div class="nm"><b>'+esc(a.name)+infoBtn(a)+'</b><i class="nick">'+esc(nick(a))+'</i>'+(extra?'<span>'+extra+'</span>':'')+'</div>'+
+    '<div class="val">'+(isQual(a)?'':'<b>'+fmtNum(v)+'</b><small>'+esc(a.unit)+'</small>')+
+      (isQual(a)||goalText(a)||stagesFor(a)?sevChip(a,v):'')+'</div></div>';
+}
+function analyteRow(a, asOf){
+  if(!series(a.id).length) return "";
+  var cur=lastOf(a);
+  return rowHTML(a, cur.v, [goalText(a)].concat(asOf&&cur.date!==asOf?[niceDate(cur.date)]:[]).filter(Boolean).join(" \u00b7 "));
 }
 
 function renderDash(root){
@@ -1312,11 +1498,10 @@ function renderDash(root){
   });
   abn.sort(function(x,y){ return (y.lvl-x.lvl) || (y.dev-x.dev); });
   abn = abn.map(function(x){ return x.a; });
-  document.getElementById("hdrSub").textContent=fmtDate(latest.date);
 
   if(SEARCH.trim()){
     var hits=searchHits(SEARCH);
-    var hs=searchBox("Search tests \u2014 name, category, or what it measures");
+    var hs=searchBox("Search, for example: liver");
     hs+='<div class="card"><h2>'+hits.length+' test'+(hits.length===1?'':'s')+' match</h2>';
     if(!hits.length){
       hs+='<div class="empty">Nothing matches \u201c'+esc(SEARCH)+'\u201d.<br>'+
@@ -1338,149 +1523,127 @@ function renderDash(root){
   }
 
   var nflag=buildFlags().filter(function(x){return x.pri<3;}).length;
-  var h = searchBox("Search tests \u2014 name, category, or what it measures");
-  h += nflag ? '<div class="card" id="docjump" style="cursor:pointer;border-left:4px solid var(--mag)"><h2 style="margin:0">'+nflag+' thing'+(nflag===1?'':'s')+' to ask your doctor →</h2></div>' : '';
+  var total=counts.norm+counts.bord+counts.out;
+  var lab=rs.filter(function(r){ return reportKind(r)!=="vitals"; }).pop();
+  var h = searchBox("Search, for example: liver");
   if(counts.crit){
-    h+='<div class="critbar" id="critbar"><span class="dot"></span>'+counts.crit+' critical value'+(counts.crit===1?'':'s')+' \u2014 discuss with a doctor promptly<span class="go">\u203a</span></div>';
+    h+='<div class="critbar" id="critbar" role="button" tabindex="0"><span class="dot"></span>'+plural(counts.crit,"critical value")+'. Contact a doctor promptly.<span class="go">'+icon("go")+'</span></div>';
   }
-  h+='<div class="kpis">'+
-    '<div class="kpi s0" data-kpi="norm"><div class="n">'+counts.norm+'</div><div class="l">Within range</div></div>'+
-    '<div class="kpi s1" data-kpi="bord"><div class="n">'+counts.bord+'</div><div class="l">Borderline</div></div>'+
-    '<div class="kpi s3" data-kpi="out"><div class="n">'+counts.out+'</div><div class="l">Out of range</div></div></div>';
-  h+=legendHTML();
+  function cnt(k,n,c,t){ return '<button data-kpi="'+k+'" style="--dot:'+c+'"><b>'+n+'</b><span>'+t+'</span></button>'; }
+  h+='<section class="hero"><div class="t">Your latest results</div>'+
+     '<div class="big">'+counts.norm+' of '+total+' tests are in range</div>'+
+     '<div class="bar" aria-hidden="true"><i class="b0" style="flex:'+counts.norm+'"></i><i class="b1" style="flex:'+counts.bord+'"></i><i class="b2" style="flex:'+counts.out+'"></i></div>'+
+     '<div class="hcounts">'+cnt("norm",counts.norm,"#6FE3B4","In range")+cnt("bord",counts.bord,"#FFD866","Borderline")+cnt("out",counts.out,"#FF9A8A","Outside")+'</div>'+
+     (lab?'<button class="herolast" data-report="'+lab.date+'"><span>Last report: '+niceDate(lab.date)+(lab.lab?'<br>'+esc(lab.lab):'')+'</span>'+icon("go")+'</button>':'')+
+     '</section>';
+  if(nflag) h+='<button class="wide" data-go="doc">'+icon("ask")+'<span>'+plural(nflag,"question")+' for your doctor</span>'+icon("go")+'</button>';
 
-  var wl=watchedAnalytes();
-  if(wl.length){
-    var wOut=0, wBord=0;
-    wl.forEach(function(a){
-      var L=sevOf(a, series(a.id).slice(-1)[0].v).lvl;
-      if(L>=2) wOut++; else if(L===1) wBord++;
-    });
-    var wsum = wOut  ? '<b class="bad">'+wOut+' out of range</b>'
-             : wBord ? wBord+' borderline'
-                     : '<b class="good">all within range</b>';
-    // most severe first, so the card answers its own question at a glance
-    var wsorted=wl.slice().sort(function(x,y){
-      var sx=sevOf(x, series(x.id).slice(-1)[0].v), sy=sevOf(y, series(y.id).slice(-1)[0].v);
-      return (sy.lvl-sx.lvl) || ((sy.dev||0)-(sx.dev||0));
-    });
-    h+='<div class="card watchcard"><h2><span class="wstar">\u2605</span>Watching'+
-       '<span class="wmeta">'+wsum+'</span></h2>'+
-       '<div class="note" style="margin:-4px 0 8px">'+esc(watchCats().join(", "))+
-         (watchCats().length&&watchIds().length?", plus ":"")+
-         (watchIds().length? watchIds().map(function(i){return byId[i]?byId[i].name:i;}).join(", "):"")+
-         ' \u2014 '+wl.length+' test'+(wl.length===1?'':'s')+'. Tap a star anywhere to add or remove.</div>';
-    wsorted.forEach(function(a){ h+=analyteRow(a, latest.date); });
-    h+='<button class="gotrend" data-gotrend="__watch">Watchlist trends \u203a</button></div>';
-  }
+  h+='<div class="sech"><h2>My health</h2></div><div class="tiles">';
+  AREAS.forEach(function(ar){
+    var list=areaTests(ar); if(!list.length) return;
+    var st=areaStatus(list);
+    h+='<button class="tile" data-area="'+ar.id+'">'+icon(ar.i)+'<b>'+esc(ar.n)+'</b><small class="'+st.cls+'">'+st.t+'</small></button>';
+  });
+  var now=new Date().toISOString().slice(0,10), taking=(STATE.meds||[]).filter(function(m){ return !m.until||m.until>=now; }).length;
+  h+='<button class="tile" data-go="meds">'+icon("pill")+'<b>Medicines</b><small>'+taking+' now</small></button>'+
+     '<button class="tile" data-go="records">'+icon("file")+'<b>Records</b><small>'+rs.length+' saved</small></button>'+
+     '<button class="tile" id="h-pdf">'+icon("print")+'<b>Report for doctor</b><small>PDF</small></button></div>';
 
-  if(abn.length){
-    h+='<div class="card abn-list"><h2>Outside the reference range \u2014 most severe first</h2>'+
-       '<div class="note" style="margin:-4px 0 8px">The most recent value of every test. A date shown against a '+
-       'result means it was not part of the latest report.</div>';
-    abn.forEach(function(a){ h+=analyteRow(a, latest.date); });
+  var wl=watchedAnalytes().sort(bySeverity), list=HOMELIST==="watch"&&wl.length?wl:abn;
+  if(abn.length||wl.length){
+    h+='<div class="sech"><h2>Keep an eye on</h2></div><div class="card">';
+    if(abn.length&&wl.length) h+='<div class="segctl"><button data-hl="out" class="'+(list===abn?'on':'')+'">Outside range ('+abn.length+')</button>'+
+       '<button data-hl="watch" class="'+(list===wl?'on':'')+'">My watchlist ('+wl.length+')</button></div>';
+    (HOMEALL?list:list.slice(0,5)).forEach(function(a){ h+=analyteRow(a, lab?lab.date:""); });
+    if(list.length>5) h+='<button class="btn ghost" id="hl-all">'+(HOMEALL?'Show fewer':'Show all '+list.length)+'</button>';
     h+='</div>';
   }
-  var cats=[]; STATE.analytes.forEach(function(a){ if(cats.indexOf(a.cat)<0) cats.push(a.cat); });
-  h+='<div class="catall"><button id="cat-open">Expand all</button><button id="cat-shut">Collapse all</button></div>';
-  var groupShown={};
-  cats.forEach(function(c){
-    var list=STATE.analytes.filter(function(a){return a.cat===c && series(a.id).length;});
-    if(!list.length) return;
-    var grp = SELF_CATS[c] ? "self" : "lab";
-    if(!groupShown[grp]){
-      groupShown[grp]=1;
-      h+='<div class="grouphd">'+(grp==="self"
-          ? 'Measured at home <span>you and your devices</span>'
-          : 'Laboratory <span>drawn and run by a lab</span>')+'</div>';
-    }
-    // summarise what is inside so the header carries the signal without being opened
-    var nOut=0, nBord=0;
-    list.forEach(function(a){
-      var pts=series(a.id); var L=sevOf(a,pts[pts.length-1].v).lvl;
-      if(L>=2) nOut++; else if(L===1) nBord++;
-    });
-    var meta = nOut  ? '<b>'+nOut+' out of range</b>'
-             : nBord ? '<i>'+nBord+' borderline</i>'
-             : list.length+' test'+(list.length===1?'':'s');
-    var open = CATOPEN[c] ? ' open' : '';
-    h+='<div class="card cat'+open+'" data-catcard="'+esc(c)+'">'+
-         '<h2 data-cattoggle="'+esc(c)+'">'+starBtn("cat",c,isWatchedCat(c))+
-           '<span class="cname">'+esc(c)+'</span>'+
-           '<span class="cmeta">'+meta+'</span><span class="chev">&rsaquo;</span></h2>'+
-         '<div class="catbody">'+list.map(function(a){ return analyteRow(a, latest.date); }).join("")+
-           '<button class="gotrend" data-gotrend="'+esc(c)+'">All trends &rsaquo;</button>'+
-         '</div>'+
-       '</div>';
-  });
   root.innerHTML=h;
-  var dj=document.getElementById("docjump");
-  if(dj) dj.onclick=function(){ TAB="doc"; render(); window.scrollTo(0,0); };
+  root.querySelectorAll("[data-hl]").forEach(function(b){ b.onclick=function(){ HOMELIST=b.getAttribute("data-hl"); HOMEALL=false; render(); }; });
+  var ha=document.getElementById("hl-all"); if(ha) ha.onclick=function(){ HOMEALL=!HOMEALL; render(); };
+  document.getElementById("h-pdf").onclick=doPrint;
   var cb=document.getElementById("critbar");
   if(cb) cb.onclick=function(){ openStatusList("crit"); };
 }
 
 function renderTrends(root){
   var q=SEARCH.trim();
-  var cats=["All"]; STATE.analytes.forEach(function(a){ if(cats.indexOf(a.cat)<0) cats.push(a.cat); });
-  var h=searchBox("Search tests \u2014 name, category, or what it measures");
-  // While searching, the category chips would fight the query. Hide them.
+  if(TRENDCAT===null) TRENDCAT = watchCount() ? "__watch" : "All";
+  if(TRENDCAT==="__watch" && !watchCount()) TRENDCAT="All";
+  var ar=areaById(TRENDCAT), h=searchBox("Search, for example: liver");
+  // While searching, the area filter would fight the query. Hide it.
   if(!q){
-    var chips=cats.slice();
-    if(watchCount()) chips.splice(1,0,"__watch");     // right after "All"
-    h+='<div class="chiprow">'+chips.map(function(c){
-      var lbl = c==="__watch" ? "\u2605 Watching" : esc(c);
-      return '<button data-cat="'+esc(c)+'" class="'+(c===TRENDCAT?"on":"")+'">'+lbl+'</button>';
+    var opts=(watchCount()?[{id:"__watch",n:"My watchlist",i:"star"}]:[]).concat([{id:"All",n:"All tests",i:"grid"}],
+      AREAS.filter(function(x){ return areaTests(x).length; }));
+    h+='<div class="areas">'+opts.map(function(o){
+      return '<button data-area="'+o.id+'" class="'+(o.id===TRENDCAT?"on":"")+'" aria-pressed="'+(o.id===TRENDCAT)+'">'+icon(o.i)+esc(o.n)+'</button>';
     }).join("")+'</div>';
   }
-  h+='<div class="trtools">'+medToggle()+
-       '<button class="btn" id="tr-pdf">Export these trends</button></div>';
   var list = q ? searchHits(q).map(function(x){ return x.a; })
-               : STATE.analytes.filter(function(a){
-                   if(!series(a.id).length) return false;
-                   if(TRENDCAT==="__watch") return isWatchedId(a.id);
-                   return TRENDCAT==="All" || a.cat===TRENDCAT; });
-  if(q) h+='<div class="note" style="margin:-6px 0 12px">'+list.length+' test'+(list.length===1?'':'s')+
-           ' match \u201c'+esc(q)+'\u201d</div>';
+           : STATE.analytes.filter(function(a){
+               if(!series(a.id).length) return false;
+               return TRENDCAT==="All" || (TRENDCAT==="__watch" ? isWatchedId(a.id) : areaOf(a)===ar); });
+  if(!q && TRENDCAT!=="All") list=list.slice().sort(bySeverity);      // what needs reading first, first
+  if(q) h+='<div class="note" style="margin:-2px 2px 12px">'+plural(list.length,"test")+' match \u201c'+esc(q)+'\u201d</div>';
+  else {
+    var st=areaStatus(list), watched=ar&&ar.cats.every(isWatchedCat);
+    h+='<div class="areahd"><div><h2>'+(ar?esc(ar.n):TRENDCAT==="All"?"All tests":"My watchlist")+'</h2><p>'+
+       (st.out?st.out+" of "+list.length+" outside range":st.bord?"In range, "+st.bord+" borderline":"Everything here is in range")+'</p></div>'+
+       (ar?'<button class="star'+(watched?' on':'')+'" id="ar-star" aria-pressed="'+!!watched+'" aria-label="'+(watched?'Remove from':'Add to')+' my watchlist">'+(watched?'\u2605':'\u2606')+'</button>':'')+'</div>';
+  }
+  if(list.length) h+='<div class="trtools">'+medToggle()+'<button class="linkb" id="tr-pdf">Export PDF</button></div>';
   if(!list.length) h+='<div class="empty">'+(q
-      ? 'Nothing matches. Try a shorter word, or a general one \u2014 liver, kidney, sugar, iron, thyroid.'
-      : 'No data in this category yet.')+'</div>';
+      ? 'Nothing matches. Try a shorter word, or a general one: liver, kidney, sugar, iron, thyroid.'
+      : 'No results here yet.')+'</div>';
   list.forEach(function(a){
     var pts=series(a.id); var cur=pts[pts.length-1]; var sv=sevOf(a,cur.v);
-    h+='<div class="card"><h2>'+esc(a.name)+' <span class="chip '+sv.cls+'" style="float:right">'+sv.chip+'</span></h2>'+
-       '<div class="note" style="margin:0 0 6px">Ref: '+esc(rangeText(a))+'</div>'+
-       '<div style="margin:2px 0 14px">'+gaugeFull(a,cur.v)+'</div>'+
-       '<div class="chartbox">'+bigChartSVG(a)+'</div></div>';
+    h+='<div class="card tcard"><h2><span class="tname">'+esc(a.name)+infoBtn(a)+'<small>'+esc(nick(a))+'</small></span>'+(isQual(a)||goalText(a)||stagesFor(a)?' <span class="chip '+sv.cls+'">'+sv.chip+'</span>':'')+'</h2>'+
+       readingHTML(a,pts)+chartOrList(a)+
+       '<button class="tmore" data-open="'+esc(a.id)+'">What this means'+(pts.length>1?' and all '+pts.length+' readings':'')+' &rsaquo;</button></div>';
   });
   root.innerHTML=h;
-  document.getElementById("tr-pdf").onclick=openExportPicker;
-  root.querySelectorAll(".chiprow [data-cat]").forEach(function(b){ b.onclick=function(){ TRENDCAT=b.getAttribute("data-cat"); render(); }; });
+  var tp=document.getElementById("tr-pdf"); if(tp) tp.onclick=openExportPicker;
+  var as=document.getElementById("ar-star");
+  if(as) as.onclick=function(){
+    var on=ar.cats.every(isWatchedCat);
+    ar.cats.forEach(function(c){ if(isWatchedCat(c)===on) toggleWatchCat(c); });
+    render(); themeToast(on?"Removed from watchlist":"Added to watchlist");
+  };
+  var sel=root.querySelector(".areas .on");
+  if(sel) sel.parentNode.scrollLeft=sel.offsetLeft-sel.parentNode.offsetLeft-16;
 }
 
 function renderAdd(root, editDate){
   var editing = editDate ? STATE.results.filter(function(r){return r.date===editDate;})[0] : null;
-  var cats=[]; STATE.analytes.forEach(function(a){ if(cats.indexOf(a.cat)<0) cats.push(a.cat); });
-  var h='<div class="card"><h2>'+(editing?"Edit Result — "+fmtDate(editDate):"Add a result")+'</h2>'+
-    '<div class="grid2 dategrid"><div><label>Report date</label><input type="date" id="f-date" value="'+(editing?editing.date:"")+'" '+(editing?"disabled":"")+'></div>'+
-    '<div><label>Lab / facility</label><input type="text" id="f-lab" placeholder="Optional" value="'+
+  var today=new Date().toISOString().slice(0,10);
+  var h='<div class="card">'+(editing?'<h2>Editing '+niceDate(editDate)+'</h2>':'')+
+    '<div class="grid2 dategrid"><div><label for="f-date">Date</label><input type="date" id="f-date" max="'+today+'" value="'+(editing?editing.date:today)+'" '+(editing?"disabled":"")+'></div>'+
+    '<div><label for="f-lab">Lab or hospital</label><input type="text" id="f-lab" placeholder="Optional" value="'+
        (editing ? (editing.lab?esc(editing.lab):"") : esc((STATE.profile||{}).lab||""))+'"></div></div>'+
-    '<div class="note">Enter only the tests on this report — leave the rest blank. Check that the units match the label on each field; some labs report CRP in mg/L, which is 10&times; the mg/dL value used here.</div></div>';
-  cats.forEach(function(c){
-    h+='<div class="card"><h2>'+esc(c)+'</h2><div class="grid2">';
-    STATE.analytes.filter(function(a){return a.cat===c;}).forEach(function(a){
+    '<div class="note">Open a section and fill in only what is on your report. Check that the unit matches.</div></div>';
+  // the things people log at home come first
+  ["bp","body"].map(areaById).concat(AREAS.filter(function(x){ return x.id!=="bp"&&x.id!=="body"; })).forEach(function(ar){
+    var list=STATE.analytes.filter(function(a){ return areaOf(a)===ar; }); if(!list.length) return;
+    var filled=editing?list.filter(function(a){ return editing.values[a.id]!=null; }).length:0;
+    h+='<details class="acc" data-acc'+(filled?' open':'')+'><summary><span class="ico">'+icon(ar.i)+'</span><span class="lbl">'+esc(ar.n)+
+       '<small>'+(filled?filled+' filled in':plural(list.length,"test"))+'</small></span>'+icon("go")+'</summary><div class="in">';
+    list.forEach(function(a){
       var v = editing && editing.values[a.id]!=null ? editing.values[a.id] : "";
-      h+='<div><label>'+esc(a.name)+' <span style="font-weight:400">('+esc(a.unit)+')</span></label><input type="number" step="any" inputmode="decimal" data-an="'+a.id+'" value="'+v+'"></div>';
+      h+='<div class="fld"><label for="in-'+a.id+'">'+esc(a.name)+'<small>'+esc(isQual(a)?nick(a):a.unit||nick(a))+(a.id==="crp"?' (not mg/L)':'')+'</small></label>'+
+        (isQual(a) ? '<select id="in-'+a.id+'" data-an="'+a.id+'"><option value="">Not done</option>'+Object.keys(a.qual).map(function(k){
+              return '<option value="'+k+'"'+(String(v)===k?' selected':'')+'>'+esc(a.qual[k].label.charAt(0)+a.qual[k].label.slice(1).toLowerCase())+'</option>'; }).join("")+'</select>'
+          : '<input type="number" step="any" inputmode="decimal" id="in-'+a.id+'" data-an="'+a.id+'" value="'+v+'">')+'</div>';
     });
-    h+='</div></div>';
+    h+='</div></details>';
   });
-  h+='<button class="btn" id="f-save">'+(editing?"Save Changes":"Save Result")+'</button>';
+  h+='<div class="savebar"><button class="btn" id="f-save">'+(editing?"Save changes":"Save result")+'</button></div>';
   if(editing) h+='<button class="btn ghost" id="f-cancel">Cancel</button>';
   root.innerHTML=h;
   document.getElementById("f-save").onclick=function(){
     var date = editing ? editing.date : document.getElementById("f-date").value;
     if(!date){ alert("Select the report date."); return; }
     var vals={};
-    root.querySelectorAll("input[data-an]").forEach(function(inp){
+    root.querySelectorAll("[data-an]").forEach(function(inp){
       if(inp.value!=="" && !isNaN(parseFloat(inp.value))) vals[inp.getAttribute("data-an")]=parseFloat(inp.value);
     });
     if(!Object.keys(vals).length){ alert("Enter at least one value."); return; }
@@ -1504,85 +1667,89 @@ function renderAdd(root, editDate){
     }
     STATE.results = STATE.results.filter(function(r){return r.date!==date;});
     STATE.results.push({date:date, lab:lab, values:vals});
-    persist(); TAB="dash"; render();
+    persist(); go("dash"); themeToast("Result saved");
   };
-  if(editing) document.getElementById("f-cancel").onclick=function(){ TAB="data"; render(); };
+  root.querySelectorAll("[data-acc]").forEach(function(d){ d.oninput=function(){
+    var n=[].filter.call(d.querySelectorAll("[data-an]"),function(x){ return x.value!==""; }).length;
+    d.querySelector("summary small").textContent = n ? n+" filled in" : plural(d.querySelectorAll("[data-an]").length,"test");
+  }; });
+  if(editing) document.getElementById("f-cancel").onclick=function(){ go("records"); };
 }
 
+function recKinds(r){
+  var ks=Object.keys(r.values||{}), scan=ks.some(function(k){ return byId[k]&&(byId[k].cat==="Imaging"||k==="lsm"); });
+  var lab=ks.some(function(k){ return !isSelfMeasured(k)&&!(byId[k]&&(byId[k].cat==="Imaging"||k==="lsm")); });
+  return {lab:lab, scan:scan, home:!lab&&!scan};
+}
+function renderRecords(root){
+  var rs=sortedResults().slice().reverse(), n={lab:0,scan:0,home:0};
+  rs.forEach(function(r){ var k=recKinds(r); for(var x in n) if(k[x]) n[x]++; });
+  if(!rs.length){ root.innerHTML='<div class="empty">No records yet. Tap + to add your first one.</div>'; return; }
+  if(!n[REPFILTER]) REPFILTER = n.lab?"lab":n.scan?"scan":"home";
+  var h='<div class="segctl" style="margin-bottom:8px">'+[["lab","Lab"],["scan","Scans"],["home","At home"]].map(function(o){
+    return '<button data-repfilter="'+o[0]+'" class="'+(o[0]===REPFILTER?'on':'')+'"'+(n[o[0]]?'':' disabled')+'>'+o[1]+' ('+n[o[0]]+')</button>'; }).join('')+'</div>';
+  var shown=rs.filter(function(r){ return recKinds(r)[REPFILTER]; }), mon="", open=false;
+  shown.forEach(function(r){
+    var p=r.date.split("-"), m=MONTHS[+p[1]-1]+" "+p[0];
+    if(m!==mon){ if(open) h+='</div>'; mon=m; h+='<div class="mon">'+m+'</div>'; open=REPFILTER==="home"; if(open) h+='<div class="card" style="padding:3px 16px">'; }
+    var ids=STATE.analytes.filter(function(a){ return r.values[a.id]!=null; });
+    if(REPFILTER==="home"){
+      var bits=[];
+      if(r.values.sys!=null&&r.values.dia!=null) bits.push(r.values.sys+"/"+r.values.dia+" mmHg");
+      if(r.values.wt!=null) bits.push(fmtNum(r.values.wt)+" kg");
+      if(!bits.length) bits=ids.map(function(a){ return a.name+" "+fmtNum(r.values[a.id]); });
+      h+='<button class="homeline" data-report="'+r.date+'"><span>'+niceDate(r.date)+'</span><span>'+esc(bits.join(", "))+'</span></button>';
+      return;
+    }
+    var out=ids.filter(function(a){ return sevOf(a,r.values[a.id]).lvl>=2; }).length, ars=[];
+    ids.forEach(function(a){ var t=areaOf(a).n; if(ars.indexOf(t)<0) ars.push(t); });
+    h+='<button class="rec" data-report="'+r.date+'"><span class="ico">'+icon(REPFILTER==="scan"?"scan":"file")+'</span>'+
+       '<span><b>'+niceDate(r.date)+'</b><em>'+esc(r.lab||(REPFILTER==="scan"?"Scan":"Lab report"))+'</em></span>'+
+       '<span class="chip '+(out?'s2':'s0')+'">'+(out?out+' to check':'In range')+'</span>'+
+       '<span class="what">'+plural(ids.length,"test")+': '+esc(ars.join(", "))+'</span></button>';
+  });
+  if(open) h+='</div>';
+  root.innerHTML=h;
+}
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+
 function renderData(root){
-  var rs=sortedResults().slice().reverse();
-  var th=currentTheme();
-  var pf=STATE.profile||{};
-  var h='<div class="card"><h2>Profile</h2>'+
-     '<div class="note" style="margin:-2px 0 10px">Used to label your exported report, and to grade the results '+
-     'whose reference limits depend on sex.</div>'+
-     '<label>Full name</label><input type="text" id="pf-name" placeholder="Your name" value="'+esc(pf.name||"")+'">'+
-     '<div class="grid2"><div><label>Date of birth</label><input type="date" id="pf-dob" value="'+esc(pf.dob||"")+'"></div>'+
-     '<div><label>Sex</label><select id="pf-sex">'+
+  var th=currentTheme(), pf=STATE.profile||{};
+  function acc(id,ic,t,sub,body){
+    return '<details class="acc" data-accid="'+id+'"'+(ACCOPEN===id?' open':'')+'><summary><span class="ico">'+icon(ic)+'</span><span class="lbl">'+t+'<small>'+sub+'</small></span>'+icon("go")+'</summary><div class="in">'+body+'</div></details>';
+  }
+  var h=acc("pf","user","My profile",pf.name?esc(pf.name):"Name, date of birth, doctor",
+     '<label for="pf-name">Full name</label><input type="text" id="pf-name" placeholder="Your name" value="'+esc(pf.name||"")+'">'+
+     '<div class="grid2"><div><label for="pf-dob">Date of birth</label><input type="date" id="pf-dob" value="'+esc(pf.dob||"")+'"></div>'+
+     '<div><label for="pf-sex">Sex</label><select id="pf-sex">'+
        '<option value=""'+(!pf.sex?" selected":"")+'>Not set</option>'+
        '<option value="M"'+(pf.sex==="M"?" selected":"")+'>Male</option>'+
        '<option value="F"'+(pf.sex==="F"?" selected":"")+'>Female</option>'+
      '</select></div></div>'+
-     '<label>Doctor</label><input type="text" id="pf-doc" placeholder="e.g. Dr. Bayan Waez" value="'+esc(pf.doctor||"")+'">'+
-     '<label>Usual lab or hospital</label><input type="text" id="pf-lab" placeholder="e.g. Al Salama Hospital" value="'+esc(pf.lab||"")+'">'+
-     '<button class="btn" id="pf-save" style="margin-top:12px">Save profile</button>'+
-     (pf.sex ? '<div class="note" style="margin:10px 0 0">Troponin is graded against the '+
-        (pf.sex==="F"?"female":"male")+' range, and HDL against the '+
-        (pf.sex==="F"?"under-50":"under-40")+' risk threshold.</div>' : '')+
-     '</div>';
-  h+='<div class="card"><h2>Appearance</h2>'+
-     '<div class="chiprow" style="margin-bottom:2px">'+
-       ['system','light','dark'].map(function(t){
-         return '<button data-theme-set="'+t+'" class="'+(t===th?'on':'')+'">'+
-                THEME_ICON[t]+'  '+THEME_NAME[t]+'</button>';
-       }).join('')+
-     '</div>'+
-     '<div class="note" style="margin:2px 0 0">System follows your phone or computer\u2019s own light/dark setting. '+
-     'Also on the button at the top right of every screen. Saved on this device only.</div></div>';
-  h+='<div class="card"><h2>Charts</h2>'+medToggle()+
-     '<div style="margin:10px 0 0">'+medOnlyToggle()+'</div>'+
-     '<div class="note" style="margin:10px 0 0">Medication markers draw a dashed line at the date each '+
-     'medication started, so you can see what changed and when. The second switch keeps each marker to the '+
-     'tests that medication is actually for \u2014 the statin on the cholesterol charts, the blood-pressure '+
-     'tablet on blood pressure \u2014 instead of all of them on all 49. Turn it off to show each medication '+
-     'on every chart instead. Either way, a medication with no target tests never marks anything. '+
-     'Saved on this device only.</div></div>';
-  var nLab=0, nVit=0;
-  rs.forEach(function(r){ if(reportKind(r)==="lab") nLab++; else nVit++; });
-  var shown = rs.filter(function(r){
-    return REPFILTER==="all" || reportKind(r)===REPFILTER;
-  });
-  h+='<div class="card"><h2>Your reports ('+shown.length+')</h2>'+
-     '<div class="chiprow" style="margin:-2px 0 4px">'+
-       [["all","All",rs.length],["lab","Lab reports",nLab],["vitals","Vitals",nVit]].map(function(o){
-         return '<button data-repfilter="'+o[0]+'" class="'+(o[0]===REPFILTER?'on':'')+'">'+o[1]+' ('+o[2]+')</button>';
-       }).join('')+
-     '</div>';
-  if(!shown.length) h+='<div class="empty">Nothing here.</div>';
-  shown.forEach(function(r){
-    var n=Object.keys(r.values).length;
-    var kindTag = reportKind(r)==="vitals" ? '<span class="kind">vitals</span>' : '';
-    h+='<div class="datecard" data-report="'+r.date+'"><div><b>'+fmtDate(r.date)+'</b>'+kindTag+'<span>'+n+' test'+(n===1?'':'s')+(r.lab?" · "+esc(r.lab):"")+' &middot; tap to view</span></div>'+
-       '<div><button class="mini-btn" data-edit="'+r.date+'">Edit</button><button class="mini-btn del" data-del="'+r.date+'">Delete</button></div></div>';
-  });
-  h+='</div>';
-  h+='<div class="card"><h2>On your other devices</h2>'+
-     '<div class="note" style="margin:0 0 8px">Your results sync to your account, so opening this link on any phone, tablet or computer shows the same data. '+
-     'To get an icon on your home screen: <b>iPhone</b> — open in Safari, tap Share, then Add to Home Screen. '+
-     '<b>Android</b> — open in Chrome, tap the menu, then Install app or Add to Home screen. '+
-     '<b>Desktop</b> — bookmark it, or use Chrome&rsquo;s install icon in the address bar.</div></div>'+
-     '<div class="card"><h2>Export</h2><div class="note" style="margin:0 0 8px">Full report: medications, items to discuss, every current value, and trend charts.</div>'+
-     '<button class="btn" id="d-pdf">Export PDF / Print</button></div>'+
-     '<div class="card"><h2>Backup</h2><button class="btn ghost" id="d-export" style="margin-top:4px">Copy data (JSON) to clipboard</button>'+
-     '<label>Restore from JSON</label><input type="text" id="d-import" placeholder="Paste JSON here"><button class="btn ghost" id="d-importbtn">Import</button></div>';
+     '<label for="pf-doc">Doctor</label><input type="text" id="pf-doc" placeholder="Doctor\u2019s name" value="'+esc(pf.doctor||"")+'">'+
+     '<label for="pf-lab">Usual lab or hospital</label><input type="text" id="pf-lab" placeholder="Lab or hospital" value="'+esc(pf.lab||"")+'">'+
+     '<div class="note">This goes on your exported report. Some normal ranges depend on sex.</div>'+
+     '<button class="btn" id="pf-save">Save profile</button>');
+  h+=acc("th","sun","Appearance",THEME_NAME[th],
+     '<div class="segctl">'+['light','dark','system'].map(function(t){
+         return '<button data-theme-set="'+t+'" class="'+(t===th?'on':'')+'">'+THEME_NAME[t]+'</button>'; }).join('')+'</div>'+
+     '<div class="note">System follows your phone\u2019s own setting. Saved on this device only.</div>');
+  h+=acc("ch","chart","Charts","Medicine start dates",
+     medToggle()+'<div style="margin:14px 0 0">'+medOnlyToggle()+'</div>'+
+     '<div class="note">Shows a dashed line on the day a medicine was started, so you can see what changed after it. Saved on this device only.</div>');
+  h+=acc("ex","print","Report for my doctor","PDF or print",
+     '<div class="note" style="margin-top:0">Your medicines, questions, latest results and charts in one document.</div><button class="btn" id="d-pdf">Create report</button>');
+  h+=acc("bk","save","Backup","Copy or restore your data",
+     '<button class="btn ghost" id="d-export" style="margin-top:4px">Copy my data</button>'+
+     '<label for="d-import">Restore from a copy</label><input type="text" id="d-import" placeholder="Paste it here"><button class="btn ghost" id="d-importbtn">Restore</button>');
+  h+=acc("dv","phone","Use on another device","Phone, tablet or computer",
+     '<div class="note" style="margin-top:0">Open this same page there and sign in. Your results follow your account.<br><br>'+
+     '<b>iPhone:</b> in Safari, tap Share, then Add to Home Screen.<br><b>Android:</b> in Chrome, tap the menu, then Add to Home screen.</div>');
+  h+='<button class="btn ghost" id="d-out">Sign out</button>';
   root.innerHTML=h;
-  root.querySelectorAll("[data-del]").forEach(function(b){ b.onclick=function(){
-    var d=b.getAttribute("data-del");
-    if(confirm("Delete the "+fmtDate(d)+" report?")){ SB.pendingDeletes.push(d); STATE.results=STATE.results.filter(function(r){return r.date!==d;}); persist(); render(); }
-  };});
-  root.querySelectorAll("[data-edit]").forEach(function(b){ b.onclick=function(){
-    TAB="add"; render(b.getAttribute("data-edit"));
-  };});
+  root.querySelectorAll("[data-accid]").forEach(function(d){ d.addEventListener("toggle",function(){
+    if(d.open) ACCOPEN=d.getAttribute("data-accid"); else if(ACCOPEN===d.getAttribute("data-accid")) ACCOPEN=null; }); });
+  document.getElementById("d-out").onclick=function(){ if(confirm("Sign out on this device?")) SB.signOut(); };
   document.getElementById("d-pdf").onclick=doPrint;
   document.getElementById("d-export").onclick=function(){
     var txt=JSON.stringify(STATE);
@@ -1616,11 +1783,7 @@ function listSheet(title, sub, analytes, back){
   SHEET_BACK=back||null;
   var rows=analytes.map(function(a){
     var pts=series(a.id); if(!pts.length) return "";
-    var cur=pts[pts.length-1];
-    return '<div class="row" data-open="'+a.id+'">'+
-      '<div class="nm"><b>'+esc(a.name)+'</b><span>'+esc(rangeText(a))+'</span></div>'+
-      '<div class="val">'+(isQual(a)?'':'<b>'+dispVal(a,cur.v)+'</b>')+sevChip(a,cur.v)+'</div>'+
-      gaugeHTML(a,cur.v)+'</div>';
+    return analyteRow(a);
   }).join("");
   sheetOpen('<h3>'+esc(title)+'</h3><div class="rng">'+esc(sub)+'</div>'+
     (rows||'<div class="empty">Nothing here.</div>')+
@@ -1639,26 +1802,31 @@ function openStatusList(st){
     if(st==="crit") return L===4;
     return flag(a,v)===st;   // legacy
   });
-  var t = st==="norm" ? "Within range" : st==="bord" ? "Borderline \u2014 inside the range but near a limit"
-        : st==="crit" ? "Critical values" : st==="out" ? "Outside the reference range"
+  var t = st==="norm" ? "In range" : st==="bord" ? "Borderline: in range, but near a limit"
+        : st==="crit" ? "Critical values" : st==="out" ? "Outside range"
         : st==="hi" ? "Above range" : "Below range";
-  listSheet(t, list.length+" test"+(list.length===1?"":"s")+", each at its most recent value — tap any for its history", list,
+  listSheet(t, plural(list.length,"test")+". Tap one to see its history.", list,
             function(){ openStatusList(st); });
 }
 
 function openReport(date){
   var r=STATE.results.filter(function(x){return x.date===date;})[0]; if(!r) return;
   var list=STATE.analytes.filter(function(a){ return r.values[a.id]!=null; });
-  var rows=list.map(function(a){
-    var v=r.values[a.id];
-    return '<div class="row" data-open="'+a.id+'">'+
-      '<div class="nm"><b>'+esc(a.name)+'</b><span>'+esc(rangeText(a))+'</span></div>'+
-      '<div class="val">'+(isQual(a)?'':'<b>'+dispVal(a,v)+'</b>')+sevChip(a,v)+'</div>'+
-      gaugeHTML(a,v)+'</div>';
-  }).join("");
+  function lv(a){ return sevOf(a,r.values[a.id]).lvl; }
+  var out=list.filter(function(a){ return lv(a)>=2; }).sort(function(x,y){ return lv(y)-lv(x); });
+  function sec(t,l){ return l.length?'<div class="mon">'+t+'</div>'+l.map(function(a){ return rowHTML(a,r.values[a.id],goalText(a)); }).join(""):''; }
+  var rows=sec("Outside range",out);
+  AREAS.forEach(function(ar){ rows+=sec(esc(ar.n), list.filter(function(a){ return areaOf(a)===ar&&out.indexOf(a)<0; })); });
   SHEET_BACK=function(){ openReport(date); };
-  sheetOpen('<h3>'+fmtDate(date)+'</h3><div class="rng">'+list.length+' tests'+(r.lab?' &middot; '+esc(r.lab):'')+'</div>'+
-    rows+'<button class="btn ghost" id="m-close">Close</button>');
+  sheetOpen('<h3>'+niceDate(date)+'</h3><div class="rng" style="margin-bottom:0">'+plural(list.length,"test")+(r.lab?' &middot; '+esc(r.lab):'')+'</div>'+rows+
+    '<div class="grid2"><button class="btn ghost" id="r-edit">Edit</button><button class="btn danger" id="r-del">Delete</button></div>'+
+    '<button class="btn" id="m-close">Close</button>');
+  document.getElementById("r-edit").onclick=function(){ closeModal(); TAB="add"; render(date); window.scrollTo(0,0); };
+  document.getElementById("r-del").onclick=function(){
+    if(!confirm("Delete everything saved for "+niceDate(date)+"? This cannot be undone.")) return;
+    SB.pendingDeletes.push(date); STATE.results=STATE.results.filter(function(x){ return x.date!==date; });
+    persist(); closeModal(); render(); themeToast("Record deleted");
+  };
 }
 
 function openModal(id){
@@ -1669,14 +1837,13 @@ function openModal(id){
       (isQual(a) ? '<td colspan="2">'+sevChip(a,p.v)+'</td>'
                  : '<td><b>'+dispVal(a,p.v)+'</b> '+esc(a.unit)+'</td><td>'+sevChip(a,p.v)+'</td>')+'</tr>';
   }).join("");
-  var about = a.desc ? '<div class="about"><p>'+esc(a.desc)+'</p>'+(a.hint?'<p class="hint">'+esc(a.hint)+'</p>':'')+'</div>' : '';
+  var about = PLAIN[a.id] ? '<div class="about">'+explainHTML(a)+'</div>' : a.desc ? '<div class="about"><p>'+esc(a.desc)+'</p>'+(a.hint?'<p class="hint">'+esc(a.hint)+'</p>':'')+'</div>' : '';
   var back = SHEET_BACK ? '<button class="btn ghost" id="m-back" style="margin-top:8px">&lsaquo; Back</button>' : '';
   sheetOpen(
-    '<h3>'+starBtn("id",a.id,isWatchedId(a.id))+esc(a.name)+'</h3>'+
-    '<div class="rng">Reference '+esc(rangeText(a))+'</div>'+
-    '<div style="margin:2px 0 12px">'+gaugeFull(a,pts[pts.length-1].v)+'</div>'+
-    (stagesFor(a)?'<div class="note" style="margin:0 0 16px">'+esc(stagesFor(a).src)+'</div>':'<div style="height:8px"></div>')+about+
-    '<div class="chartbox">'+bigChartSVG(a)+'</div>'+
+    '<h3>'+starBtn("id",a.id,isWatchedId(a.id))+esc(a.name)+'</h3><div class="rng" style="margin-bottom:8px">'+esc(nick(a))+'</div>'+
+    readingHTML(a,pts)+chartOrList(a)+'<div style="height:14px"></div>'+about+
+    (isQual(a)||!zonesOf(a)?'':'<div class="scalecap">Where '+fmtNum(pts[pts.length-1].v)+' sits on the full scale</div>'+gaugeFull(a,pts[pts.length-1].v))+
+    (stagesFor(a)?'<div class="note" style="margin:8px 0 0">'+esc(stagesFor(a).src)+'</div>':'')+
     '<table class="hist"><tr><th>Date</th><th>Result</th><th>Status</th></tr>'+rows+'</table>'+
     '<button class="btn ghost" id="m-close">Close</button>'+back);
 
@@ -1708,13 +1875,13 @@ function buildDocumentHTML(){
 var THEME_ICON = { system:"\u25D0", light:"\u2600", dark:"\u263D" };
 var THEME_NAME = { system:"System", light:"Light", dark:"Dark" };
 function currentTheme(){
-  var t="system";
-  try{ t = localStorage.getItem("labmon-theme") || "system"; }catch(e){}
-  return (t==="light"||t==="dark") ? t : "system";
+  var t="light";
+  try{ t = localStorage.getItem("labmon-theme") || "light"; }catch(e){}
+  return (t==="system"||t==="dark") ? t : "light";
 }
 function paintThemeBtn(){
   var b=document.getElementById("themeBtn");
-  if(b) b.textContent = THEME_ICON[currentTheme()];
+  if(b) b.innerHTML = icon({system:"auto",light:"sun",dark:"moon"}[currentTheme()]);
 }
 function themeToast(msg){
   var el=document.getElementById("themeToast");
@@ -1729,22 +1896,17 @@ function cycleTheme(){
   applyTheme(next);
   paintThemeBtn();
   themeToast("Appearance: "+THEME_NAME[next]);
-  if(TAB==="data") render();          // keep the Settings tab's buttons in step
+  if(TAB==="data") render();          // keep the Account tab's buttons in step
 }
 function applyTheme(t){
   var el=document.documentElement;
   if(t==="light"||t==="dark") el.setAttribute("data-theme",t); else el.removeAttribute("data-theme");
-  try{ if(t==="system") localStorage.removeItem("labmon-theme"); else localStorage.setItem("labmon-theme",t); }catch(e){}
+  try{ localStorage.setItem("labmon-theme",t); }catch(e){}
   var dark = t==="dark" || (t==="system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   var mt=document.querySelector('meta[name="theme-color"]');
-  if(mt) mt.setAttribute("content", dark ? "#0A1214" : "#F2F6F6");
+  if(mt) mt.setAttribute("content", dark ? "#0F2029" : "#FFFFFF");
   paintThemeBtn();
 }
-/* which category cards are expanded - remembered on this device */
-var CATOPEN = {};
-try{ CATOPEN = JSON.parse(localStorage.getItem("labmon-cats")||"{}") || {}; }catch(e){ CATOPEN={}; }
-function catSave(){ try{ localStorage.setItem("labmon-cats", JSON.stringify(CATOPEN)); }catch(e){} }
-
 var SELF_CATS = { "Vitals":1, "Body Composition":1 };
 function isSelfMeasured(id){ var a=byId[id]; return !!(a && SELF_CATS[a.cat]); }
 function reportKind(r){                       // "lab" if it holds anything a laboratory ran
@@ -1824,18 +1986,18 @@ function medsFor(id){
 }
 function medToggle(){
   return '<label class="tog"><input type="checkbox" id="medtog"'+(MEDMARK?" checked":"")+'>'+
-         '<span class="sw"></span><span class="tl">Medication markers</span></label>';
+         '<span class="sw"></span><span class="tl">Medicine start dates</span></label>';
 }
 function medOnlyToggle(){
   return '<label class="tog"><input type="checkbox" id="medonly"'+(MEDONLY?" checked":"")+
          (MEDMARK?"":" disabled")+'>'+
-         '<span class="sw"></span><span class="tl">Only on the tests they target</span></label>';
+         '<span class="sw"></span><span class="tl">Only on the tests they are for</span></label>';
 }
 
 var SEARCH="";                                // transient: never persisted
 var ALIAS = {
-  sugar:"hba1c eag homair", diabetes:"hba1c eag homair", diabetic:"hba1c eag homair",
-  glucose:"hba1c eag", a1c:"hba1c", hba1c:"hba1c eag",
+  sugar:"glu hba1c eag homair", diabetes:"hba1c glu eag homair", diabetic:"hba1c glu eag homair",
+  glucose:"glu hba1c eag", a1c:"hba1c", hba1c:"hba1c eag",
   cholesterol:"tc tg hdl ldl", lipid:"tc tg hdl ldl", lipids:"tc tg hdl ldl",
   triglyceride:"tg", liver:"alt ast alp ggt", sgpt:"alt", sgot:"ast",
   kidney:"crea gfr ua bun acr", renal:"crea gfr ua bun acr", urine:"acr",
@@ -1845,7 +2007,7 @@ var ALIAS = {
   infection:"wbc neut lymph mono crp", inflammation:"crp ferr",
   thyroid:"tsh", vitamin:"vitd b12", vitamins:"vitd b12",
   heart:"trop ddimer sys dia", cardiac:"trop ddimer", troponin:"trop",
-  clot:"plt mpv ddimer", clotting:"plt mpv ddimer", platelet:"plt mpv",
+  clot:"pt inr ptt plt mpv ddimer", clotting:"pt inr ptt plt mpv ddimer", platelet:"plt mpv",
   weight:"wt bmi bf mm", fat:"bf tg", muscle:"mm", body:"wt bmi bf mm",
   salt:"na k cl", electrolyte:"na k cl", electrolytes:"na k cl",
   sodium:"na", potassium:"k", chloride:"cl",
@@ -1862,7 +2024,7 @@ var ALIAS = {
 function scoreAnalyte(a, q){
   var terms=String(q||"").toLowerCase().split(/\s+/).filter(Boolean);
   if(!terms.length) return 3;
-  var name=(a.name+" "+a.id).toLowerCase();
+  var name=(a.name+" "+a.id+" "+nick(a)).toLowerCase();
   var cat =(a.cat||"").toLowerCase();
   var text=((a.desc||"")+" "+(a.hint||"")+" "+(a.unit||"")).toLowerCase();
   var worst=3;
@@ -1915,41 +2077,29 @@ function wireSearch(root){
   }
 }
 
-var REPFILTER="all";
-try{ REPFILTER = localStorage.getItem("labmon-repfilter")||"all"; }catch(e){}
+var REPFILTER="lab", ACCOPEN=null;
 
 function persist(){ SB.save(); }
 
 function renderMeds(root){
   var meds=STATE.meds||[];
   var today=new Date().toISOString().slice(0,10);
-  var h='<div class="card"><h2>Medications</h2>'+
-    '<div class="note" style="margin:0 0 10px">Each medication draws a marker line on every trend chart, so you can see what changed and when. '+
-    'Leave the end date blank while you are still taking it.</div>';
-  if(!meds.length) h+='<div class="empty">None added yet.</div>';
-  meds.forEach(function(md,i){
-    var tag='', when='Started '+fmtDate(md.start);
-    if(md.until){
-      var d=daysBetween(today, md.until);
-      when += ' \u00b7 ' + (d<0 ? 'ended '+fmtDate(md.until) : 'ends '+fmtDate(md.until));
-      if(d<0)       tag='<span class="kind" style="color:var(--s3);border-color:var(--s3)">ended</span>';
-      else if(d<=21)tag='<span class="kind" style="color:var(--s1);border-color:var(--s1)">'+d+'d left</span>';
-    } else {
-      when += ' \u00b7 ongoing';
-      tag='<span class="kind">ongoing</span>';
-    }
-    var tg=medTargets(md);
-    var tnames=tg.map(function(x){ return byId[x]?byId[x].name:x; });
-    h+='<div class="datecard"><div><b>'+esc(md.name)+'</b>'+tag+
-         (md.treats?'<span class="treats">'+esc(md.treats)+'</span>':'')+
-         '<span>'+when+(md.note?' \u00b7 '+esc(md.note):'')+'</span>'+
-         (tnames.length?'<span class="tgts">Tracked by: '+esc(tnames.join(", "))+'</span>':'')+
-       '</div>'+
-       '<div><button class="mini-btn" data-editmed="'+i+'">Edit</button>'+
-            '<button class="mini-btn del" data-delmed="'+i+'">Remove</button></div></div>';
-  });
+  function medCard(md,i){
+    var past=md.until&&md.until<today, d=md.until?daysBetween(today,md.until):null, tag='';
+    if(d!==null&&d>=0&&d<=21) tag='<span class="chip s1">'+(d?plural(d,"day")+' left':'Last day')+'</span>';
+    return '<div class="card medc'+(past?' past':'')+'"><span class="ico">'+icon("pill")+'</span><div><b>'+esc(md.name)+'</b>'+
+      (md.treats?'<div class="for">'+esc(md.treats)+'</div>':'')+(md.note?'<p>'+esc(md.note)+'</p>':'')+
+      '<p>'+(past?niceDate(md.start)+' to '+niceDate(md.until):'Since '+niceDate(md.start)+(md.until?', until '+niceDate(md.until):''))+'</p></div>'+tag+
+      '<div class="acts"><button class="mini-btn" data-editmed="'+i+'">Edit</button><button class="mini-btn del" data-delmed="'+i+'">Remove</button></div></div>';
+  }
+  var nowM='', pastM='';
+  meds.forEach(function(md,i){ if(md.until&&md.until<today) pastM+=medCard(md,i); else nowM+=medCard(md,i); });
+  var h='<div class="sech" style="margin-top:6px"><h2>Taking now</h2></div>'+(nowM||'<div class="empty">None added yet.</div>')+
+    (MEDFORM||MEDEDIT!=null?'':'<button class="btn" id="md-new" style="margin:4px 0 6px">Add a medicine</button>')+
+    (pastM?'<div class="sech"><h2>Stopped</h2></div>'+pastM:'');
   var ed = (MEDEDIT!=null && meds[MEDEDIT]) ? meds[MEDEDIT] : null;
-  h+='</div><div class="card"><h2>'+(ed?'Edit '+esc(ed.name):'Add a medication')+'</h2>'+
+  if(!ed&&!MEDFORM){ root.innerHTML=h; wireMedCards(root); document.getElementById("md-new").onclick=function(){ MEDFORM=true; render(); showMedForm(); }; return; }
+  h+='<div class="card" id="medform"><h2>'+(ed?'Edit '+esc(ed.name):'Add a medicine')+'</h2>'+
      '<label>Name</label><input type="text" id="md-name" placeholder="e.g. Mounjaro" value="'+(ed?esc(ed.name):'')+'">'+
      '<div class="grid2">'+
        '<div><label>Start date</label><input type="date" id="md-date" value="'+(ed?esc(ed.start||''):'')+'"></div>'+
@@ -1959,10 +2109,8 @@ function renderMeds(root){
      '<label>What is it for?</label>'+
      '<input type="text" id="md-treats" placeholder="e.g. High cholesterol" value="'+(ed?esc(ed.treats||''):'')+'">'+
      '<label>Note (optional)</label><input type="text" id="md-note" placeholder="dose, strength, prescriber" value="'+(ed?esc(ed.note||''):'')+'">'+
-     '<label style="margin-top:14px">Which tests should it mark?</label>'+
-     '<div class="note" style="margin:0 0 8px">The marker line appears on these charts only. <b>Tick nothing '+
-     'and it never marks any chart</b> \u2014 right for anything that has nothing to do with the tests you '+
-     'track.</div>'+
+     '<label style="margin-top:14px">Which tests is it meant to improve?</label>'+
+     '<div class="note" style="margin:0 0 8px">Its start date will show on these charts. Leave empty for none.</div>'+
      '<div class="tgtpick">'+
        (function(){
          var chosen = ed ? medTargets(ed) : [];
@@ -1988,8 +2136,8 @@ function renderMeds(root){
          return out;
        })()+
      '</div>'+
-     '<button class="btn" id="md-save" style="margin-top:12px">'+(ed?'Save changes':'Add a medication')+'</button>'+
-     (ed?'<button class="btn ghost" id="md-cancel">Cancel</button>':'')+
+     '<button class="btn" id="md-save" style="margin-top:12px">'+(ed?'Save changes':'Save medicine')+'</button>'+
+     '<button class="btn ghost" id="md-cancel">Cancel</button>'+
      '</div>';
   root.innerHTML=h;
 
@@ -2009,17 +2157,21 @@ function renderMeds(root){
     var rec={name:n,start:d,until:u,note:nt,treats:tr,targets:tg};
     if(ed) STATE.meds[MEDEDIT]=rec;
     else   STATE.meds.push(rec);
-    MEDEDIT=null; persist(); render();
-    themeToast(ed?"Medication updated":"Medication added");
+    MEDEDIT=null; MEDFORM=false; persist(); render(); window.scrollTo(0,0);
+    themeToast(ed?"Medicine updated":"Medicine added");
   };
   var mc=document.getElementById("md-cancel");
-  if(mc) mc.onclick=function(){ MEDEDIT=null; render(); };
+  if(mc) mc.onclick=function(){ MEDEDIT=null; MEDFORM=false; render(); };
   root.querySelectorAll(".tgt input").forEach(function(cb){ cb.onchange=function(){
     cb.parentNode.classList.toggle("on", cb.checked);
   }; });
 
+  wireMedCards(root);
+}
+function showMedForm(){ var f=document.getElementById("medform"); if(f) window.scrollTo(0, f.getBoundingClientRect().top+window.scrollY-90); }
+function wireMedCards(root){
   root.querySelectorAll("[data-editmed]").forEach(function(b){ b.onclick=function(){
-    MEDEDIT=+b.getAttribute("data-editmed"); render(); window.scrollTo(0,document.body.scrollHeight);
+    MEDEDIT=+b.getAttribute("data-editmed"); render(); showMedForm();
   };});
   root.querySelectorAll("[data-delmed]").forEach(function(b){ b.onclick=function(){
     var i=+b.getAttribute("data-delmed");
@@ -2044,13 +2196,12 @@ function buildFlags(){
       var streak=0;
       for(var i=pts.length-1;i>=0;i--){ if(flag(a,pts[i].v)!=="ok") streak++; else break; }
       var pri = (far||streak>=3) ? 1 : 2;
-      var why = (f==="hi"?"Above":"Below")+" the reference range of "+rangeText(a)+".";
-      if(sv.crit) why += " This breaches a general adult critical threshold \u2014 confirm against the laboratory\u2019s own critical list.";
-      else if(sv.dev!=null) why += " Deviation is "+Math.round(sv.dev*100)+"% of the reference-range width ("+sv.chip.toLowerCase()+").";
-      if(streak>=3) why += " Has been "+(f==="hi"?"high":"low")+" on "+streak+" consecutive tests.";
-      if(age>180) why += " Last measured "+fmtDate(cur.date)+", over 6 months ago.";
+      var why = sayStatus(a,cur.v)+" "+sayChange(a,pts);
+      if(sv.crit) why = "This is at a critical level. "+why;
+      if(streak>=3) why += " Outside range "+streak+" times in a row.";
+      if(age>180) why += " Last checked more than 6 months ago.";
       out.push({pri:pri, id:a.id, name:a.name, val:vtxt, date:cur.date, why:why,
-        ask: age>180 ? "Should this be repeated? It has not been rechecked since "+fmtDate(cur.date)+"."
+        ask: age>180 ? "Should this be repeated? It has not been checked since "+niceDate(cur.date)+"."
                      : "What is causing this, and does it need treatment or follow-up?"});
       return;
     }
@@ -2058,7 +2209,7 @@ function buildFlags(){
     // was abnormal before, now normal, but not rechecked in a long time
     if(pts.length>=2 && age>180 && flag(a,pts[pts.length-2].v)!=="ok"){
       out.push({pri:3,id:a.id,name:a.name,val:vtxt,date:cur.date,
-        why:"Previously abnormal, normal at the last check on "+fmtDate(cur.date)+" — not repeated since.",
+        why:"It was outside range before, then normal on "+niceDate(cur.date)+". Not checked since.",
         ask:"Is a repeat test due?"});
       return;
     }
@@ -2067,8 +2218,8 @@ function buildFlags(){
     if(a.lowerBetter && a.hi!=null && cur.v < a.hi*0.45 && pts.length>=2){
       var everHigh=pts.some(function(p){ return p.v>a.hi; });
       if(everHigh) out.push({pri:3,id:a.id,name:a.name,val:vtxt,date:cur.date,
-        why:"Was above range previously and is now well below the target of "+rangeText(a)+".",
-        ask:"Is the current dose still the right one now that this has fallen this far?"});
+        why:"It used to be high and is now well below the limit of "+a.hi+".",
+        ask:"Is my dose still right, now that this has come down so far?"});
     }
   });
 
@@ -2077,10 +2228,11 @@ function buildFlags(){
   (STATE.meds||[]).forEach(function(md){
     if(!md.until) return;
     var d=daysBetween(today, md.until);
-    if(d<0) out.push({pri:1,med:1,name:md.name+" — prescription lapsed",val:fmtDate(md.until),date:md.until,
-      why:"The prescription end date has passed.",ask:"Should this be refilled or has it been stopped intentionally?"});
-    else if(d<=21) out.push({pri:2,med:1,name:md.name+" — refill due",val:fmtDate(md.until),date:md.until,
-      why:"Prescription ends in "+d+" day"+(d===1?"":"s")+".",ask:"Should this be renewed?"});
+    if(d<-30) return;                    // long finished: history, not a question
+    if(d<0) out.push({pri:1,med:1,name:md.name+" has ended",val:niceDate(md.until),date:md.until,
+      why:"Its end date has passed.",ask:"Should I refill this, or stop?"});
+    else if(d<=21) out.push({pri:2,med:1,name:md.name+" is running out",val:niceDate(md.until),date:md.until,
+      why:"It ends in "+plural(d,"day")+".",ask:"Should this be renewed?"});
   });
 
   out.sort(function(x,y){ return x.pri-y.pri; });
@@ -2090,11 +2242,9 @@ function buildFlags(){
 function renderDoc(root){
   var flags=buildFlags(), rs=sortedResults();
   if(!rs.length){ root.innerHTML='<div class="empty">No results yet.</div>'; return; }
-  var h='<div class="card"><h2>What to ask your doctor</h2>'+
-    '<div class="note" style="margin:0">Generated from your results as of '+fmtDate(rs[rs.length-1].date)+
-    '. Ordered by how much attention they likely need.</div></div>';
+  var h='<div class="note" style="margin:0 2px">Based on your saved results. Tap one to see its history.</div>';
   if(!flags.length) h+='<div class="empty">Nothing flagged — everything is within range and up to date.</div>';
-  var labels={1:"Needs attention",2:"Worth raising",3:"For discussion"};
+  var labels={1:"Ask about these first",2:"Also worth asking",3:"If there is time"};
   var last=null;
   flags.forEach(function(x){
     if(x.pri!==last){ h+='<div class="sect">'+labels[x.pri]+'</div>'; last=x.pri; }
@@ -2105,9 +2255,9 @@ function renderDoc(root){
        (x.id?'<div class="seeall">See the full history &rsaquo;</div>':(x.med?'<div class="seeall">Open medications &rsaquo;</div>':''))+
        '</div>';
   });
-  h+='<button class="btn" id="doc-pdf">Export PDF / Print</button>'+
+  h+='<button class="btn" id="doc-pdf">Create report for my doctor</button>'+
      '<button class="btn ghost" id="doc-copy">Copy this list</button>'+
-     '<div class="disc">This list is produced by comparing your recorded results against the reference ranges printed on your lab reports. It is a prompt for conversation, not a diagnosis — your doctor has context these numbers do not.</div>';
+     '<div class="disc">This list compares your results with the normal ranges from your lab reports. It is a starting point for a conversation, not a diagnosis.</div>';
   root.innerHTML=h;
   document.getElementById("doc-pdf").onclick=doPrint;
   document.getElementById("doc-copy").onclick=function(){
@@ -2209,12 +2359,13 @@ function buildTrendPrint(ids){
   cats.forEach(function(c,ci){
     h+= (ci?'<div class="pb"></div>':'') + '<h2>'+esc(c)+'</h2>';
     list.filter(function(a){return a.cat===c;}).forEach(function(a){
-      var pts=series(a.id), cur=pts[pts.length-1], f=flag(a,cur.v);
-      h+='<div class="ch"><div class="cap">'+esc(a.name)+' <span class="st '+f+'">'+flagLabel(f)+'</span></div>'+
-         '<div class="sub">Reference '+esc(rangeText(a))+' &middot; latest '+fmtNum(cur.v)+' '+esc(a.unit)+' ('+fmtDate(cur.date)+')</div>'+
-         bigChartSVG(a)+
+      var all=series(a.id), pts=all.slice(-8), cur=pts[pts.length-1], sv=sevOf(a,cur.v);
+      var graded=isQual(a)||goalText(a)||stagesFor(a);
+      h+='<div class="ch"><div class="cap">'+esc(a.name)+(nick(a)?' ('+esc(nick(a))+')':'')+(graded?' <span class="st '+sv.cls+'">'+sv.chip+'</span>':'')+'</div>'+
+         '<div class="sub">'+(graded?'Reference '+esc(rangeText(a))+' &middot; ':'')+'latest '+dispVal(a,cur.v)+' '+esc(a.unit)+' ('+fmtDate(cur.date)+')</div>'+
+         (isQual(a)||all.length<2?'':bigChartSVG(a))+(all.length>8?'<div class="sub">Most recent 8 of '+all.length+' readings:</div>':'')+
          '<table><tr><th>Date</th>'+pts.map(function(p){return '<th style="text-align:right">'+fmtDate(p.date)+'</th>';}).join('')+'</tr>'+
-         '<tr><td>Result</td>'+pts.map(function(p){var pf=flag(a,p.v);return '<td class="n"><span class="st '+pf+'">'+fmtNum(p.v)+'</span></td>';}).join('')+'</tr></table>'+
+         '<tr><td>Result</td>'+pts.map(function(p){return '<td class="n"><span class="st '+(graded?sevOf(a,p.v).cls:'')+'">'+dispVal(a,p.v)+'</span></td>';}).join('')+'</tr></table>'+
          '</div>';
     });
   });
@@ -2269,7 +2420,8 @@ function openExportPicker(){
   };
   // preselect whatever category the Trends tab is filtered to
   if(TRENDCAT!=="All"){
-    boxes().forEach(function(b){ b.checked = b.getAttribute("data-incat")===TRENDCAT; });
+    boxes().forEach(function(b){ var a=byId[b.getAttribute("data-an")];
+      b.checked = TRENDCAT==="__watch" ? isWatchedId(a.id) : areaOf(a).id===TRENDCAT; });
   } else {
     boxes().forEach(function(b){ b.checked = b.getAttribute("data-abn")==="1"; });
   }
@@ -2283,14 +2435,16 @@ function doPrint(){
 
 function render(editDate){
   var root=document.getElementById("root");
+  paintHeader();
   if(TAB==="dash") renderDash(root);
+  else if(TAB==="records") renderRecords(root);
   else if(TAB==="trends") renderTrends(root);
   else if(TAB==="add") renderAdd(root, editDate);
   else if(TAB==="doc") renderDoc(root);
   else if(TAB==="meds") renderMeds(root);
   else renderData(root);
   wireSearch(root);
-  document.querySelectorAll(".tabs button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-tab")===TAB); });
+  document.querySelectorAll(".tabs button").forEach(function(b){ var on=b.getAttribute("data-tab")===(TAB==="doc"||TAB==="meds"?"dash":TAB); b.classList.toggle("active",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   root.querySelectorAll("[data-open]").forEach(function(r){ r.onclick=function(){ SHEET_BACK=null; openModal(r.getAttribute("data-open")); }; });
   if(TAB==="doc") root.querySelectorAll(".flag[data-open]").forEach(function(r){ r.onclick=function(){
     SHEET_BACK=null; openModal(r.getAttribute("data-open")); }; });
@@ -2313,7 +2467,7 @@ function render(editDate){
   if(mt) mt.onchange=function(){
     setMedMark(mt.checked);
     render();
-    themeToast(MEDMARK ? "Medication markers on" : "Medication markers off");
+    themeToast(MEDMARK ? "Medicine dates shown" : "Medicine dates hidden");
   };
   var mo=root.querySelector("#medonly");
   if(mo) mo.onchange=function(){
@@ -2327,39 +2481,17 @@ function render(editDate){
     toggleWatchId(id); render();
     themeToast(isWatchedId(id) ? "Watching "+byId[id].name : "Stopped watching "+byId[id].name);
   }; });
-  root.querySelectorAll("[data-watchcat]").forEach(function(b){ b.onclick=function(e){
-    e.stopPropagation(); e.preventDefault();
-    var c=b.getAttribute("data-watchcat");
-    toggleWatchCat(c); render();
-    themeToast(isWatchedCat(c) ? "Watching "+c : "Stopped watching "+c);
-  }; });
   root.querySelectorAll("[data-repfilter]").forEach(function(b){ b.onclick=function(){
     REPFILTER=b.getAttribute("data-repfilter");
-    try{ localStorage.setItem("labmon-repfilter",REPFILTER); }catch(e){}
     render();
   }; });
   root.querySelectorAll("[data-theme-set]").forEach(function(b){ b.onclick=function(){
     var t=b.getAttribute("data-theme-set");
     applyTheme(t); themeToast("Appearance: "+THEME_NAME[t]); render(); }; });
   root.querySelectorAll("[data-report]").forEach(function(r){ r.onclick=function(e){
-    if(e.target.tagName==="BUTTON") return; openReport(r.getAttribute("data-report")); }; });
-  root.querySelectorAll("[data-cat]").forEach(function(r){ if(r.classList.contains("taph")) r.onclick=function(){
-    TRENDCAT=r.getAttribute("data-cat"); TAB="trends"; render(); window.scrollTo(0,0); }; });
-  root.querySelectorAll("[data-cattoggle]").forEach(function(hd){ hd.onclick=function(){
-    var c=hd.getAttribute("data-cattoggle");
-    var card=root.querySelector('[data-catcard="'+c.replace(/"/g,'\\"')+'"]');
-    var nowOpen = !card.classList.contains("open");
-    card.classList.toggle("open", nowOpen);
-    if(nowOpen) CATOPEN[c]=1; else delete CATOPEN[c];
-    catSave();
-  }; });
-  root.querySelectorAll("[data-gotrend]").forEach(function(btn){ btn.onclick=function(e){
-    e.stopPropagation(); TRENDCAT=btn.getAttribute("data-gotrend"); TAB="trends"; render(); window.scrollTo(0,0); }; });
-  var co=document.getElementById("cat-open"), cs=document.getElementById("cat-shut");
-  if(co) co.onclick=function(){ root.querySelectorAll("[data-catcard]").forEach(function(card){
-      card.classList.add("open"); CATOPEN[card.getAttribute("data-catcard")]=1; }); catSave(); };
-  if(cs) cs.onclick=function(){ root.querySelectorAll("[data-catcard]").forEach(function(card){
-      card.classList.remove("open"); }); CATOPEN={}; catSave(); };
+    openReport(r.getAttribute("data-report")); }; });
+  root.querySelectorAll("[data-area]").forEach(function(b){ b.onclick=function(){ TRENDCAT=b.getAttribute("data-area"); var y=TAB==="trends"; TAB="trends"; render(); if(!y) window.scrollTo(0,0); }; });
+  root.querySelectorAll("[data-go]").forEach(function(b){ b.onclick=function(){ go(b.getAttribute("data-go")); }; });
   root.querySelectorAll("[data-gomeds]").forEach(function(r){ r.onclick=function(){
     TAB="meds"; render(); window.scrollTo(0,0); }; });
 }
@@ -2444,13 +2576,19 @@ document.addEventListener("pointerup", function(ev){
 }, { passive:true });
 document.addEventListener("pointercancel", hideTip, { passive:true });
 window.addEventListener("scroll", function(){ if(TIPSVG) hideTip(); }, { passive:true });
-window.addEventListener("resize", function(){ if(TIPSVG) hideTip(); }, { passive:true });
+var LASTW=window.innerWidth, RSZ=0;
+window.addEventListener("resize", function(){
+  if(TIPSVG) hideTip();
+  if(window.innerWidth===LASTW) return;
+  LASTW=window.innerWidth; clearTimeout(RSZ);
+  RSZ=setTimeout(function(){ if(TAB==="trends") render(); }, 200);
+}, { passive:true });
 
 /* A wheel only reports deltaY. Map it onto whichever chip row is under the
    cursor, so a trackpad or mouse can reach the end of the row. Delegated,
    because these rows are rebuilt on every render. */
 document.addEventListener("wheel", function(e){
-  var el = e.target && e.target.closest ? e.target.closest(".chiprow") : null;
+  var el = e.target && e.target.closest ? e.target.closest(".chiprow,.areas") : null;
   if(!el || el.scrollWidth <= el.clientWidth) return;
   if(Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;   // already a sideways gesture
   el.scrollLeft += e.deltaY;
@@ -2458,8 +2596,10 @@ document.addEventListener("wheel", function(e){
 }, { passive:false });
 
 document.querySelectorAll(".tabs button").forEach(function(b){
-  b.onclick=function(){ SEARCH=""; TAB=b.getAttribute("data-tab"); render(); window.scrollTo(0,0); };
+  b.onclick=function(){ MEDEDIT=null; MEDFORM=false; go(b.getAttribute("data-tab")); };
 });
+document.querySelectorAll("[data-ic]").forEach(function(e){ e.innerHTML=icon(e.getAttribute("data-ic")); });
+document.getElementById("backBtn").onclick=function(){ MEDEDIT=null; MEDFORM=false; go("dash"); };
 paintThemeBtn();
 document.getElementById("themeBtn").onclick=cycleTheme;
 render();
