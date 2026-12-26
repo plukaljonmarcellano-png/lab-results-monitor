@@ -1,5 +1,5 @@
 /* Offline shell for Lab Results Monitor. Data always comes from Supabase over the network. */
-var CACHE = "labmon-v35-pdf";
+var CACHE = "labmon-v36";
 var SHELL = ["./", "./index.html", "./jspdf.min.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function(e){
@@ -16,8 +16,11 @@ self.addEventListener("fetch", function(e){
   var url = new URL(e.request.url);
   if(e.request.method !== "GET") return;                 // never cache writes
   if(url.hostname.indexOf("supabase.co") >= 0) return;   // always live data
+  if(/\/sw\.js$/.test(url.pathname)) return;            // the version check must see the server
   e.respondWith(
-    fetch(e.request).then(function(res){
+    // always ask the server whether our own files changed, or an update can hide for minutes
+    fetch(url.origin === location.origin ? new Request(e.request.url, { cache:"no-cache", credentials:"same-origin" }) : e.request).then(function(res){
+      if(!res.ok && url.origin === location.origin) throw new Error("bad response");
       var copy = res.clone();
       caches.open(CACHE).then(function(c){ c.put(e.request, copy); });
       return res;

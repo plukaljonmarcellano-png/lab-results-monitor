@@ -80,7 +80,7 @@ body{
   background:var(--ink); color:var(--fg);
   font-family:Manrope,-apple-system,"Segoe UI",Roboto,sans-serif;
   font-size:15px; line-height:1.45; font-feature-settings:"tnum" 1,"ss01" 1;
-  padding-bottom:96px; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom)); -webkit-font-smoothing:antialiased;
 }
 
 /* ---------- header ---------- */
@@ -635,7 +635,7 @@ h3 .star{font-size:23px;padding:8px 9px 8px 0;min-height:44px}
 </nav>
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
-<footer>Reference ranges as printed on the source lab reports. Personal record &mdash; discuss results with your doctor.</footer>
+<footer>This is your personal record. Discuss your results with your doctor.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -673,9 +673,15 @@ var SB = {
   saving:false, again:false,
   pendingDeletes:[],   // dates the USER deleted in this session - the only rows save() may remove
   medsDirty:false,     // medications are rewritten wholesale, so only touch them when changed
+  dirty:{},            // dates added or edited here - the only reports save() may write
+  analytesDirty:false, // only a restore changes the test list
   loaded:false,        // did this session ever successfully read the settings row?
   watchDirty:false,    // ...and did the user change the watchlist in it?
   profileDirty:false,  // ...or the profile?
+
+  hasChanges: function(){
+    return !!(Object.keys(this.dirty).length || this.pendingDeletes.length || this.medsDirty || this.watchDirty || this.profileDirty || this.analytesDirty);
+  },
 
   load: function(){
     busy(true);
@@ -686,6 +692,7 @@ var SB = {
     ]).then(function(r){
       if(r[0].error) throw r[0].error;
       if(r[1].error) throw r[1].error;
+      if(r[2] && r[2].error) throw r[2].error;
       STATE.results = (r[0].data||[]).map(function(x){
         return { date:x.taken_on, lab:x.lab||"", values:x.values||{} };
       });
@@ -700,7 +707,7 @@ var SB = {
       var w = (r[2] && r[2].data && r[2].data.watch) || {};
       STATE.watch = { cats: w.cats || [], ids: w.ids || [] };
       applyProfileRanges();
-      SB.pendingDeletes = []; SB.medsDirty = false;
+      SB.pendingDeletes = []; SB.medsDirty = false; SB.dirty = {}; SB.analytesDirty = false; SB.loadedAt = Date.now();
       SB.watchDirty = false; SB.profileDirty = false;
       SB.loaded = true;
       busy(false);
@@ -708,68 +715,64 @@ var SB = {
     });
   },
 
-  save: function(){
+  /* Writes only what was changed here. A screen left open for days can no longer
+     put its old copy of everything else back over newer data. */
+  save: function(msg){
+    if(msg) this.msg = msg;
     if(this.saving){ this.again = true; return; }
-    this.saving = true; busy(true); note("Saving\u2026");
+    if(!this.hasChanges()) return;
     var self = this;
-    var byDate = {}, order = [];
-    STATE.results.forEach(function(r){
-      if(!byDate[r.date]){ byDate[r.date] = { taken_on:r.date, lab:r.lab||null, values:{} }; order.push(r.date); }
-      var t = byDate[r.date];
-      Object.keys(r.values||{}).forEach(function(k){ t.values[k] = r.values[k]; });
-      if(r.lab) t.lab = r.lab;
-    });
-    var reports = order.map(function(d){ return byDate[d]; });
-    var drop = self.pendingDeletes.slice();
-
-    if(!reports.length && !drop.length){
-      // nothing loaded and nothing deleted - almost certainly a failed load, not an
-      // empty record. Refuse to write rather than risk overwriting a real record.
-      self.saving = false; busy(false); note("Nothing to save", true);
-      return Promise.resolve();
+    if(!self.loaded){
+      note("Not saved: your records have not loaded", true);
+      SB.tell("Not saved. Check your connection, then close and reopen the app.");
+      return;
     }
+    // take the changes now; anything changed while this is in flight starts a new list
+    var job = { dirty:self.dirty, drop:self.pendingDeletes, meds:self.medsDirty, watch:self.watchDirty, profile:self.profileDirty, analytes:self.analytesDirty };
+    self.dirty = {}; self.pendingDeletes = []; self.medsDirty = self.watchDirty = self.profileDirty = self.analytesDirty = false;
+    self.saving = true; busy(true); note("Saving\u2026");
+    var reports = STATE.results.filter(function(r){ return job.dirty[r.date]; })
+      .map(function(r){ return { taken_on:r.date, lab:r.lab||null, values:r.values||{} }; });
+    var meds = job.meds ? STATE.meds.map(function(m){
+      return { name:m.name, started_on:m.start, until_on:m.until||null, note:m.note||null, treats:m.treats||null, targets:m.targets||[] };
+    }) : null;
+    var settings = {};
+    if(job.analytes) settings.analytes = STATE.analytesRaw;
+    if(job.profile)  settings.profile  = STATE.profile||{};
+    if(job.watch)    settings.watch    = STATE.watch||{cats:[],ids:[]};
+    function ok(res){ if(res && res.error) throw res.error; return res; }
 
-    return sb.from("lab_reports").upsert(reports, { onConflict:"user_id,taken_on" })
-      .then(function(res){
-        if(res.error) throw res.error;
-        if(!drop.length) return { error:null };          // never a blanket delete
-        return sb.from("lab_reports").delete().in("taken_on", drop);
-      })
-      .then(function(res){
-        if(res && res.error) throw res.error;
-        if(!self.medsDirty) return { error:null };        // leave other devices' meds alone
-        return sb.from("medications").delete().not("id","is",null);
-      })
-      .then(function(res){
-        if(res && res.error) throw res.error;
-        if(!self.medsDirty || !STATE.meds.length) return { error:null };
-        return sb.from("medications").insert(STATE.meds.map(function(m){
-          return { name:m.name, started_on:m.start, until_on:m.until||null, note:m.note||null,
-                   treats:m.treats||null, targets:m.targets||[] };
-        }));
-      })
-      .then(function(res){
-        if(res && res.error) throw res.error;
-        // Only send columns this session actually owns. Anything untouched is
-        // omitted, so another device's newer value survives.
-        var settings = { analytes:STATE.analytesRaw };
-        if(self.profileDirty) settings.profile = STATE.profile||{};
-        if(self.watchDirty)   settings.watch   = STATE.watch||{cats:[],ids:[]};
-        if(!self.loaded) return { error:null };      // never loaded: write nothing
-        return sb.from("app_settings").upsert(settings, { onConflict:"user_id" });
-      })
+    return Promise.resolve()
+      .then(function(){ return reports.length ? sb.from("lab_reports").upsert(reports, { onConflict:"user_id,taken_on" }) : null; }).then(ok)
+      .then(function(){ return job.drop.length ? sb.from("lab_reports").delete().in("taken_on", job.drop) : null; }).then(ok)
+      .then(function(){
+        if(!meds) return null;
+        // add the new list first and only then remove the old one: a dropped
+        // connection in between leaves a duplicate, never an empty list
+        return sb.from("medications").select("id").then(ok).then(function(r){
+          var old=(r.data||[]).map(function(x){ return x.id; });
+          return Promise.resolve(meds.length ? sb.from("medications").insert(meds) : null).then(ok)
+            .then(function(){ return old.length ? sb.from("medications").delete().in("id", old) : null; });
+        });
+      }).then(ok)
+      .then(function(){ return Object.keys(settings).length ? sb.from("app_settings").upsert(settings, { onConflict:"user_id" }) : null; }).then(ok)
       .then(function(){
         self.saving = false; busy(false);
-        self.pendingDeletes = []; self.medsDirty = false;
-        self.watchDirty = false; self.profileDirty = false;
         note("Up to date, " + STATE.results.length + " records");
-        if(self.again){ self.again = false; self.save(); }
+        if(self.again){ self.again = false; if(self.hasChanges()) return self.save(); }
+        var m = self.msg; self.msg = null; if(m) SB.tell(m);
       })
       .catch(function(e){
-        self.saving = false; busy(false);
-        note("Not saved \u2014 " + (e.message || "connection problem"), true);
+        self.saving = false; self.again = false; self.msg = null; busy(false);
+        for(var d in job.dirty) self.dirty[d] = 1;               // keep it for the next try
+        self.pendingDeletes = self.pendingDeletes.concat(job.drop);
+        self.medsDirty = self.medsDirty||job.meds; self.watchDirty = self.watchDirty||job.watch;
+        self.profileDirty = self.profileDirty||job.profile; self.analytesDirty = self.analytesDirty||job.analytes;
+        note("Not saved yet: " + (e.message || "connection problem"), true);
+        SB.tell("Not saved yet. Keep the app open and it will try again.");
       });
   },
+  tell: function(){},                          // set once the app has started
 
   signOut: function(){ sb.auth.signOut().then(function(){ location.reload(); }); }
 };
@@ -781,7 +784,7 @@ var SB = {
   function start(){
     gate.style.display = "none";
     SB.load().then(boot).catch(function(e){
-      note("Could not load \u2014 " + (e.message||""), true); boot();
+      busy(false); note("Could not load your records", true); boot();
     });
   }
   document.getElementById("g-alt").onclick = function(){
@@ -821,6 +824,7 @@ function boot(){
   (function(){
 
 "use strict";
+var APPVER="36";
 var TAB = "dash", TRENDCAT = null, HOMELIST = "out", HOMEALL = false, MEDFORM = false;
 
 function sortedResults(){ return STATE.results.slice().sort(function(a,b){ return a.date<b.date?-1:1; }); }
@@ -1603,7 +1607,8 @@ function renderAdd(root, editDate){
     }
     STATE.results = STATE.results.filter(function(r){return r.date!==date;});
     STATE.results.push({date:date, lab:lab, values:vals});
-    persist(); go("dash"); themeToast("Result saved");
+    SB.dirty[date]=1; SB.pendingDeletes=SB.pendingDeletes.filter(function(x){ return x!==date; });
+    persist("Result saved"); go("dash");
   };
   root.querySelectorAll("[data-acc]").forEach(function(d){ d.oninput=function(){
     var n=[].filter.call(d.querySelectorAll("[data-an]"),function(x){ return x.value!==""; }).length;
@@ -1681,23 +1686,32 @@ function renderData(root){
   h+=acc("dv","phone","Use on another device","Phone, tablet or computer",
      '<div class="note" style="margin-top:0">Open this same page there and sign in. Your results follow your account.<br><br>'+
      '<b>iPhone:</b> in Safari, tap Share, then Add to Home Screen.<br><b>Android:</b> in Chrome, tap the menu, then Add to Home screen.</div>');
-  h+='<button class="btn ghost" id="d-out">Sign out</button>';
+  h+='<button class="btn ghost" id="d-out">Sign out</button><div class="note" style="text-align:center">App version '+APPVER+'</div>';
   root.innerHTML=h;
   root.querySelectorAll("[data-accid]").forEach(function(d){ d.addEventListener("toggle",function(){
     if(d.open) ACCOPEN=d.getAttribute("data-accid"); else if(ACCOPEN===d.getAttribute("data-accid")) ACCOPEN=null; }); });
   document.getElementById("d-out").onclick=function(){ if(confirm("Sign out on this device?")) SB.signOut(); };
   document.getElementById("d-pdf").onclick=function(){ savePDF(this, summaryPDF, "Health summary "+todayISO()); };
-  document.getElementById("d-export").onclick=function(){
-    var txt=JSON.stringify(STATE);
-    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){alert("Copied.");},function(){prompt("Copy:",txt);}); }
-    else prompt("Copy:",txt);
-  };
+  document.getElementById("d-export").onclick=function(){ copyText(JSON.stringify(STATE), "Your data is copied. Paste it somewhere safe."); };
   document.getElementById("d-importbtn").onclick=function(){
-    try{ var s=JSON.parse(document.getElementById("d-import").value);
-      if(s&&s.analytes&&s.results){ STATE=s; STATE.analytes.forEach(function(a){byId[a.id]=a;}); persist(); render(); }
-      else alert("Invalid data.");
-    }catch(e){ alert("Invalid JSON."); }
+    var s=null; try{ s=JSON.parse(document.getElementById("d-import").value); }catch(e){}
+    if(!s||!Array.isArray(s.results)||!Array.isArray(s.analytes)){ alert("That is not a copy made by this app. Tap Copy my data to make one, then paste all of it here."); return; }
+    if(!confirm("Restore "+plural(s.results.length,"record")+"? Saved records with the same dates, your medicines, profile and watchlist will be replaced by the copy.")) return;
+    s.results.forEach(function(r){ SB.dirty[r.date]=1; STATE.results=STATE.results.filter(function(x){ return x.date!==r.date; }); STATE.results.push({date:r.date,lab:r.lab||"",values:r.values||{}}); });
+    if(Array.isArray(s.meds)){ STATE.meds=s.meds; SB.medsDirty=true; }
+    if(s.watch){ STATE.watch=s.watch; SB.watchDirty=true; }
+    if(s.profile&&s.profile.name){ STATE.profile=s.profile; SB.profileDirty=true; }
+    // keep any test the copy does not know about
+    var raw=s.analytesRaw||s.analytes, ids=raw.map(function(a){ return a.id; });
+    STATE.analytesRaw=raw.concat((STATE.analytesRaw||[]).filter(function(a){ return ids.indexOf(a.id)<0; })); SB.analytesDirty=true;
+    applyProfileRanges(); STATE.analytes.forEach(function(a){ byId[a.id]=a; });
+    persist("Your data is restored"); render();
   };
+}
+
+function copyText(t, done){
+  function no(){ prompt("Copy this:", t); }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ themeToast(done); }, no); else no();
 }
 
 var SHEET_BACK=null;
@@ -1796,8 +1810,8 @@ function renderReport(root){
   document.getElementById("r-edit").onclick=function(){ TAB="add"; render(r.date); window.scrollTo(0,0); };
   document.getElementById("r-del").onclick=function(){
     if(!confirm("Delete everything saved for "+niceDate(r.date)+"? This cannot be undone.")) return;
-    SB.pendingDeletes.push(r.date); STATE.results=STATE.results.filter(function(x){ return x.date!==r.date; });
-    persist(); go(REPFROM); themeToast("Record deleted");
+    SB.pendingDeletes.push(r.date); delete SB.dirty[r.date]; STATE.results=STATE.results.filter(function(x){ return x.date!==r.date; });
+    persist("Record deleted"); go(REPFROM);
   };
 }
 
@@ -1820,7 +1834,7 @@ function savePDF(btn, make, name){
     try{ file=new File([blob],fn,{type:"application/pdf"}); }catch(e){}
     var phone=window.matchMedia("(pointer:coarse)").matches;
     if(phone && file && navigator.canShare && navigator.canShare({files:[file]}))
-      return navigator.share({files:[file], title:name}).catch(function(e){
+      return navigator.share({files:[file]}).catch(function(e){
         if(e.name==="AbortError") return;                     // closed the share screen: not a failure
         pdfReady(blob,file,fn);                                // the tap went stale while preparing: ask for one more
       });
@@ -1837,7 +1851,7 @@ function pdfReady(blob,file,fn){
   d.className="open";
   function shut(){ d.className=""; setTimeout(function(){ URL.revokeObjectURL(url); },60000); }
   document.getElementById("pr-x").onclick=shut;
-  if(can) document.getElementById("pr-share").onclick=function(){ navigator.share({files:[file],title:fn}).then(shut,function(){}); };
+  if(can) document.getElementById("pr-share").onclick=function(){ navigator.share({files:[file]}).then(shut,function(){}); };
 }
 
 var INK=[23,50,61], SOFT=[76,106,118], TEAL=[11,110,138], LINE=[220,232,236];
@@ -2246,7 +2260,7 @@ function wireSearch(root){
 
 var REPFILTER="lab", ACCOPEN=null;
 
-function persist(){ SB.save(); }
+function persist(msg){ return SB.save(msg); }
 
 function renderMeds(root){
   var meds=STATE.meds||[];
@@ -2324,8 +2338,7 @@ function renderMeds(root){
     var rec={name:n,start:d,until:u,note:nt,treats:tr,targets:tg};
     if(ed) STATE.meds[MEDEDIT]=rec;
     else   STATE.meds.push(rec);
-    MEDEDIT=null; MEDFORM=false; persist(); render(); window.scrollTo(0,0);
-    themeToast(ed?"Medicine updated":"Medicine added");
+    MEDEDIT=null; MEDFORM=false; persist(ed?"Medicine updated":"Medicine added"); render(); window.scrollTo(0,0);
   };
   var mc=document.getElementById("md-cancel");
   if(mc) mc.onclick=function(){ MEDEDIT=null; MEDFORM=false; render(); };
@@ -2342,7 +2355,7 @@ function wireMedCards(root){
   };});
   root.querySelectorAll("[data-delmed]").forEach(function(b){ b.onclick=function(){
     var i=+b.getAttribute("data-delmed");
-    if(confirm("Remove "+STATE.meds[i].name+"?")){ SB.medsDirty=true; STATE.meds.splice(i,1); MEDEDIT=null; persist(); render(); }
+    if(confirm("Remove "+STATE.meds[i].name+"?")){ SB.medsDirty=true; STATE.meds.splice(i,1); MEDEDIT=null; persist("Medicine removed"); render(); }
   };});
 }
 function daysBetween(a,b){ return Math.round((+new Date(b)-+new Date(a))/86400000); }
@@ -2428,10 +2441,9 @@ function renderDoc(root){
   root.innerHTML=h;
   document.getElementById("doc-pdf").onclick=function(){ savePDF(this, summaryPDF, "Health summary "+todayISO()); };
   document.getElementById("doc-copy").onclick=function(){
-    var t="Lab questions — as of "+fmtDate(rs[rs.length-1].date)+"\n\n";
-    flags.forEach(function(x){ t+="• "+x.name+": "+x.val+" ("+fmtDate(x.date)+")\n  "+x.why+"\n  Ask: "+x.ask+"\n\n"; });
-    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){alert("Copied.");},function(){prompt("Copy:",t);});
-    else prompt("Copy:",t);
+    var t="Questions for my doctor, "+niceDate(rs[rs.length-1].date)+"\n\n";
+    flags.forEach(function(x){ t+="• "+x.name+": "+x.val+" ("+niceDate(x.date)+")\n  "+x.why+"\n  Ask: "+x.ask+"\n\n"; });
+    copyText(t, "List copied");
   };
 }
 
@@ -2491,6 +2503,12 @@ function openExportPicker(){
 
 function render(editDate){
   var root=document.getElementById("root");
+  if(!SB.loaded){                            // an empty screen would look like lost records
+    paintHeader();
+    root.innerHTML='<div class="card" style="text-align:center"><h2 style="justify-content:center">Your records did not load</h2><div class="note">Nothing is lost. They are safe in your account. Check your internet connection and try again.</div><button class="btn" id="retry">Try again</button></div>';
+    document.getElementById("retry").onclick=function(){ location.reload(); };
+    return;
+  }
   paintHeader();
   setTimeout(function(){ loadPDF().catch(function(){}); }, 1500);
   if(TAB==="dash") renderDash(root);
@@ -2518,8 +2536,7 @@ function render(editDate){
     };
     applyProfileRanges();     // sex may have changed which limits apply
     SB.profileDirty=true;
-    persist(); render();
-    themeToast("Profile saved");
+    persist("Profile saved"); render();
   };
   var mt=root.querySelector("#medtog");
   if(mt) mt.onchange=function(){
@@ -2652,6 +2669,33 @@ document.addEventListener("wheel", function(e){
   el.scrollLeft += e.deltaY;
   e.preventDefault();
 }, { passive:false });
+
+SB.tell=themeToast;
+/* An app on the home screen can stay open for days. When it comes back into view,
+   look for a newer version and newer data - unless something is being typed. */
+function typing(){ return TAB==="add" || MEDFORM || MEDEDIT!=null || document.getElementById("modal").classList.contains("open") ||
+  (document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) || !!document.querySelector("#docview.open,#pdfready.open"); }
+function checkVersion(){
+  return fetch("sw.js?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(t){
+    var m=t.match(/labmon-v(\d+)/); if(!m||+m[1]<=+APPVER||typing()||SB.saving||SB.hasChanges()) return false;
+    var tried=0; try{ tried=+sessionStorage.getItem("labmon-upd")||0; }catch(e){}
+    if(Date.now()-tried<120000) return false;                       // the new files may still be on their way
+    try{ sessionStorage.setItem("labmon-upd",Date.now()); }catch(e){}
+    location.reload(); return true;
+  }).catch(function(){ return false; });
+}
+function comeBack(){
+  if(document.visibilityState!=="visible") return;
+  if(SB.hasChanges()){ SB.save(); return; }
+  checkVersion().then(function(going){
+    if(going||typing()||SB.saving||Date.now()-(SB.loadedAt||0)<60000) return;
+    SB.load().then(function(){ STATE.analytes.forEach(function(a){ byId[a.id]=a; }); if(!typing()) render(); },
+      function(){ busy(false); note("Showing your last loaded records. No connection.", true); });
+  });
+}
+document.addEventListener("visibilitychange", comeBack);
+window.addEventListener("online", comeBack);
+setTimeout(checkVersion, 4000);
 
 document.querySelectorAll(".tabs button").forEach(function(b){
   b.onclick=function(){ MEDEDIT=null; MEDFORM=false; go(b.getAttribute("data-tab")); };
