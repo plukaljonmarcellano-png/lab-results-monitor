@@ -285,6 +285,11 @@ header h1{font-size:19px;font-weight:800;letter-spacing:-.015em;line-height:1.25
 .rcard .more .lrt{margin:0}
 .btn .svgi{display:inline-block;vertical-align:-6px;margin-right:9px}
 
+.rnav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-bottom:4px}
+.rnav button{min-height:54px;padding:7px 13px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);color:var(--fg);font-family:inherit;font-size:14.5px;font-weight:700;line-height:1.3;text-align:left;cursor:pointer}
+.rnav button small{display:block;font-size:13px;font-weight:600;color:var(--cy)}
+.rnav .nx{text-align:right} .rnav .all{background:var(--tint);border-color:transparent;color:var(--cy);text-align:center}
+
 /* ---------- report file viewer ---------- */
 #docview{position:fixed;inset:0;z-index:130;background:#56707B;display:none;flex-direction:column}
 #docview.open{display:flex}
@@ -387,6 +392,9 @@ label{font-size:14px;font-weight:700;color:var(--fg-2);display:block;margin:12px
 .sheet .about p.hint{margin-top:8px;color:var(--fg-2);font-size:12.5px}
 
 .chartbox{margin:12px -4px 0}
+#pdfready{position:fixed;inset:0;z-index:170;background:rgba(2,8,9,.6);display:none;align-items:flex-end;justify-content:center;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+#pdfready.open{display:flex} #pdfready .card{width:100%;max-width:440px;margin:0} #pdfready a.btn{text-align:center;text-decoration:none}
+.btn:disabled{opacity:.6}
 .tcard h2{justify-content:space-between}
 .tcard h2:before{display:none}
 .tcard h2{align-items:flex-start}
@@ -495,60 +503,6 @@ label{font-size:14px;font-weight:700;color:var(--fg-2);display:block;margin:12px
 footer{padding:18px 26px;text-align:center;font-size:13px;color:var(--fg-3);line-height:1.6}
 
 @media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important} }
-
-#printview{display:none}
-@media print{
-  html,body{background:#fff !important;padding:0}
-  body>*{display:none !important}
-  #printview{display:block !important;
-    --fg:#111;--fg-2:#555;--fg-3:#777;--panel:#fff;--panel-2:#f4f7f7;--line:#c9d4d4;
-    --cy:#0E8F86;--cy-d:#0B6F68;--mag:#C0247D;--hi:#C22348;--lo:#8a5f04;--ok:#12855C;
-    --hi-bg:#fdeef1;--lo-bg:#fdf5e4;--ok-bg:#e9f6f0;
-    --s0:#12855C;--s1:#8a5f04;--s2:#B85C09;--s3:#C22348;--s4:#B00D33;
-    color:#111;background:#fff;font-size:11pt;font-family:Manrope,sans-serif}
-  @page{margin:14mm}
-  #printview h1{font-size:19pt;font-weight:800;letter-spacing:-.02em;color:#0B6F68;margin-bottom:3px}
-  #printview .meta{font-size:9pt;color:#555;margin-bottom:16px}
-  #printview h2{font-size:11pt;font-weight:800;color:#0B6F68;padding:0 0 5px;border-bottom:2px solid #0E8F86;margin:18px 0 9px;page-break-after:avoid}
-  #printview table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-bottom:8px}
-  #printview th{text-align:left;color:#0B6F68;padding:5px 7px;font-size:8.5pt;font-weight:800;border-bottom:1px solid #c9d4d4}
-  #printview td{padding:5px 7px;border-bottom:1px solid #e3eaea;vertical-align:top}
-  #printview tr:nth-child(even) td{background:#f6f9f9}
-  #printview td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  #printview .st{font-weight:800;font-size:8.5pt}
-  #printview .st.hi{color:#C22348} #printview .st.lo{color:#8a5f04} #printview .st.ok{color:#12855C}
-  #printview .st.s0{color:#12855C} #printview .st.s1{color:#8a5f04} #printview .st.s2{color:#B85C09}
-  #printview .st.s3{color:#C22348}
-  #printview .st.s4{color:#FFFFFF;background:#B00D33;padding:1px 5px;border-radius:3px}
-  #printview .leg{font-size:8pt;color:#444;margin:4px 0 10px}
-  #printview .leg b{color:#000}
-  #printview .fl{border:1px solid #dde6e6;border-left:3px solid #C0247D;border-radius:6px;padding:9px 11px;margin-bottom:8px;page-break-inside:avoid}
-  #printview .fl b{font-size:10.5pt}
-  #printview .fl .w{font-size:9pt;color:#444;margin-top:3px}
-  #printview .fl .a{font-size:9pt;margin-top:5px}
-  #printview .ch{page-break-inside:avoid;margin-bottom:14px}
-  #printview .ch .cap{font-size:10.5pt;font-weight:800;margin-bottom:2px}
-  #printview .ch .sub{font-size:8.5pt;color:#555;margin-bottom:4px}
-  #printview .disc2{font-size:8.5pt;color:#555;border-top:1px solid #c9d4d4;padding-top:9px;margin-top:16px}
-  #printview .pb{page-break-before:always}
-  #printview .rdoc{max-width:none}
-  #printview .rdoc .cover{min-height:0;height:258mm;break-after:page;page-break-after:always;border-radius:10px;padding:14mm 12mm}
-  #printview .rdoc .who{margin-left:-12mm;padding-left:12mm}
-  #printview .rdoc .ttl{font-size:34pt} #printview .rdoc .sheetp{padding:0;margin:0}
-  #printview .rdoc .it b{font-size:11pt}
-}
-
-#gate{position:fixed;inset:0;background:var(--ink);z-index:200;display:flex;align-items:center;justify-content:center;padding:22px;
-  background-image:radial-gradient(120% 80% at 50% -10%, var(--cy-glow), transparent 60%)}
-#gate .box{width:100%;max-width:390px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px}
-#gate h1{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
-#gate p.s{font-size:13.5px;color:var(--fg-2);margin-bottom:16px;line-height:1.5}
-#gate .err{font-size:12.5px;color:var(--hi);margin-top:12px;display:none;font-weight:600}
-#gate .err.show{display:block}
-#gate .alt{text-align:center;font-size:13.5px;color:var(--cy);margin-top:16px;cursor:pointer;font-weight:700}
-#busy{position:fixed;top:0;left:0;right:0;height:2px;background:var(--cy);box-shadow:0 0 12px var(--cy);transform:scaleX(0);transform-origin:left;transition:transform .35s;z-index:300}
-#busy.on{transform:scaleX(.85)}
-@media print{ #gate,#busy{display:none !important} }
 
 /* ---------- chart readout ---------- */
 .charttip{
@@ -680,7 +634,6 @@ h3 .star{font-size:23px;padding:8px 9px 8px 0;min-height:44px}
   <button data-tab="data"><span class="ic" data-ic="user"></span>Account</button>
 </nav>
 
-<div id="printview"></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <footer>Reference ranges as printed on the source lab reports. Personal record &mdash; discuss results with your doctor.</footer>
 
@@ -898,7 +851,6 @@ function at(a,date){
   return base;
 }
 function flag(a,v,d){ if(v==null) return null; if(d) a=at(a,d); if(a.lo!=null && v<a.lo) return "lo"; if(a.hi!=null && v>a.hi) return "hi"; return "ok"; }
-function flagLabel(f){ return f==="hi"?"HIGH":f==="lo"?"LOW":"NORMAL"; }
 
 /* ================= SEVERITY MODEL =================================================
    Colour encodes HOW FAR a value sits from its reference range; the text label carries
@@ -1078,8 +1030,6 @@ function sevDevText(s){
   if(s.dev==null||s.lvl<2) return "";
   return "out by "+Math.round(s.dev*100)+"% of the range width";
 }
-function rangeText(a){ if(isQual(a)) return a.qualRef||"Non-reactive expected";
-  if(a.lo!=null&&a.hi!=null&&a.lo!==0) return a.lo+" – "+a.hi+" "+a.unit; if(a.lo!=null&&a.hi!=null) return "≤ "+a.hi+" "+a.unit; if(a.hi!=null) return "< "+a.hi+" "+a.unit; if(a.lo!=null) return "> "+a.lo+" "+a.unit; return a.unit; }
 function series(id){ var out=[]; sortedResults().forEach(function(r){ if(r.values[id]!=null) out.push({date:r.date, v:r.values[id]}); }); return out; }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
@@ -1518,7 +1468,8 @@ function renderDash(root){
      '<div class="big">'+counts.norm+' of '+total+' tests are in range</div>'+
      '<div class="bar" aria-hidden="true"><i class="b0" style="flex:'+counts.norm+'"></i><i class="b1" style="flex:'+counts.bord+'"></i><i class="b2" style="flex:'+counts.out+'"></i></div>'+
      '<div class="hcounts">'+cnt("norm",counts.norm,"#6FE3B4","In range")+cnt("bord",counts.bord,"#FFD866","Borderline")+cnt("out",counts.out,"#FF9A8A","Outside")+'</div>'+
-     (lab?'<button class="herolast" data-report="'+lab.date+'"><span>Last report: '+niceDate(lab.date)+(lab.lab?'<br>'+esc(lab.lab):'')+'</span>'+icon("go")+'</button>':'')+
+     (lab?'<button class="herolast" data-report="'+lab.date+'"><span>Last report: '+niceDate(lab.date)+(lab.lab?'<br>'+esc(lab.lab):'')+'</span>'+icon("go")+'</button>'+
+       '<button class="herolast" id="h-all"><span>See all '+rs.filter(function(x){ return recKinds(x).lab; }).length+' lab reports</span>'+icon("go")+'</button>':'')+
      '</section>';
   if(nflag) h+='<button class="wide" data-go="doc">'+icon("ask")+'<span>'+plural(nflag,"question")+' for your doctor</span>'+icon("go")+'</button>';
 
@@ -1545,7 +1496,8 @@ function renderDash(root){
   root.innerHTML=h;
   root.querySelectorAll("[data-hl]").forEach(function(b){ b.onclick=function(){ HOMELIST=b.getAttribute("data-hl"); HOMEALL=false; render(); }; });
   var ha=document.getElementById("hl-all"); if(ha) ha.onclick=function(){ HOMEALL=!HOMEALL; render(); };
-  document.getElementById("h-pdf").onclick=doPrint;
+  document.getElementById("h-pdf").onclick=function(){ savePDF(this, summaryPDF, "Health summary "+todayISO()); };
+  var hl=document.getElementById("h-all"); if(hl) hl.onclick=function(){ REPFILTER="lab"; go("records"); };
   var cb=document.getElementById("critbar");
   if(cb) cb.onclick=function(){ openStatusList("crit"); };
 }
@@ -1575,7 +1527,7 @@ function renderTrends(root){
        (st.out?st.out+" of "+list.length+" outside range":st.bord?"In range, "+st.bord+" borderline":"Everything here is in range")+'</p></div>'+
        (ar?'<button class="star'+(watched?' on':'')+'" id="ar-star" aria-pressed="'+!!watched+'" aria-label="'+(watched?'Remove from':'Add to')+' my watchlist">'+(watched?'\u2605':'\u2606')+'</button>':'')+'</div>';
   }
-  if(list.length) h+='<div class="trtools">'+medToggle()+'<button class="linkb" id="tr-pdf">Export PDF</button></div>';
+  if(list.length) h+='<div class="trtools">'+medToggle()+'<button class="linkb" id="tr-pdf">Save as PDF</button></div>';
   if(!list.length) h+='<div class="empty">'+(q
       ? 'Nothing matches. Try a shorter word, or a general one: liver, kidney, sugar, iron, thyroid.'
       : 'No results here yet.')+'</div>';
@@ -1721,7 +1673,7 @@ function renderData(root){
   h+=acc("ch","chart","Charts","Medicine start dates",
      medToggle()+'<div style="margin:14px 0 0">'+medOnlyToggle()+'</div>'+
      '<div class="note">Shows a dashed line on the day a medicine was started, so you can see what changed after it. Saved on this device only.</div>');
-  h+=acc("ex","print","Report for my doctor","PDF or print",
+  h+=acc("ex","print","Report for my doctor","Save or share a PDF",
      '<div class="note" style="margin-top:0">Your medicines, questions, latest results and charts in one document.</div><button class="btn" id="d-pdf">Create report</button>');
   h+=acc("bk","save","Backup","Copy or restore your data",
      '<button class="btn ghost" id="d-export" style="margin-top:4px">Copy my data</button>'+
@@ -1734,7 +1686,7 @@ function renderData(root){
   root.querySelectorAll("[data-accid]").forEach(function(d){ d.addEventListener("toggle",function(){
     if(d.open) ACCOPEN=d.getAttribute("data-accid"); else if(ACCOPEN===d.getAttribute("data-accid")) ACCOPEN=null; }); });
   document.getElementById("d-out").onclick=function(){ if(confirm("Sign out on this device?")) SB.signOut(); };
-  document.getElementById("d-pdf").onclick=doPrint;
+  document.getElementById("d-pdf").onclick=function(){ savePDF(this, summaryPDF, "Health summary "+todayISO()); };
   document.getElementById("d-export").onclick=function(){
     var txt=JSON.stringify(STATE);
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){alert("Copied.");},function(){prompt("Copy:",txt);}); }
@@ -1814,6 +1766,10 @@ function renderReport(root){
   var t=reportTests(r), k=recKinds(r), few=t.n<=4;
   var h='<div class="card rinfo"><span class="ico">'+icon(k.lab?"file":k.scan?"scan":"home")+'</span><div><b>'+esc(r.lab||reportTitle(r))+'</b><em>'+niceDate(r.date)+'</em></div>'+
     '<div class="chips"><span class="chip na">'+plural(t.n,"test")+'</span><span class="chip '+(t.out?'s2':'s0')+'">'+(t.out?t.out+' to check':'All in range')+'</span></div></div>';
+  // this page is one date; say so, and keep the others one tap away
+  var kind=k.lab?"lab":k.scan?"scan":"home", sibs=sortedResults().filter(function(x){ return recKinds(x)[kind]; }), pos=sibs.map(function(x){ return x.date; }).indexOf(r.date);
+  function step(x,lbl,c){ return x?'<button data-report="'+x.date+'" class="'+c+'"><small>'+lbl+'</small>'+niceDate(x.date)+'</button>':'<span></span>'; }
+  if(sibs.length>1) h+='<div class="rnav">'+step(sibs[pos-1],"\u2039 Older","")+'<button id="r-all" class="all">All '+sibs.length+'</button>'+step(sibs[pos+1],"Newer \u203a","nx")+'</div>';
   t.groups.forEach(function(g){
     h+='<div class="sech"><h2>'+esc(g[0])+'</h2></div>';
     g[1].forEach(function(b){
@@ -1835,6 +1791,7 @@ function renderReport(root){
     if(show&&!box.innerHTML) box.innerHTML='<div class="lrt">Latest results</div>'+chartOrList(byId[id]);
     box.hidden=!show; b.setAttribute("aria-expanded",show);
   }; });
+  var ra=document.getElementById("r-all"); if(ra) ra.onclick=function(){ REPFILTER=kind; go("records"); };
   document.getElementById("r-file").onclick=function(){ openDoc(r); };
   document.getElementById("r-edit").onclick=function(){ TAB="add"; render(r.date); window.scrollTo(0,0); };
   document.getElementById("r-del").onclick=function(){
@@ -1844,15 +1801,169 @@ function renderReport(root){
   };
 }
 
+/* ---- PDF files. Built here on the device, then handed to the phone's own share
+   screen, or downloaded on a computer. Nothing is sent anywhere to make them. ---- */
+function todayISO(){ return new Date().toISOString().slice(0,10); }
+var PDFLIB=null;
+function loadPDF(){
+  if(!PDFLIB) PDFLIB=new Promise(function(ok,no){
+    if(window.jspdf) return ok();
+    var e=document.createElement("script"); e.src="jspdf.min.js"; e.onload=function(){ ok(); };
+    e.onerror=function(){ PDFLIB=null; no(new Error("offline")); }; document.head.appendChild(e);
+  });
+  return PDFLIB;
+}
+function savePDF(btn, make, name){
+  btn.disabled=true; themeToast("Preparing your PDF");
+  loadPDF().then(function(){
+    var doc=make(), blob=doc.output("blob"), fn=name+".pdf", file=null;
+    try{ file=new File([blob],fn,{type:"application/pdf"}); }catch(e){}
+    var phone=window.matchMedia("(pointer:coarse)").matches;
+    if(phone && file && navigator.canShare && navigator.canShare({files:[file]}))
+      return navigator.share({files:[file], title:name}).catch(function(e){
+        if(e.name==="AbortError") return;                     // closed the share screen: not a failure
+        pdfReady(blob,file,fn);                                // the tap went stale while preparing: ask for one more
+      });
+    if(phone) pdfReady(blob,file,fn); else { doc.save(fn); themeToast("PDF downloaded"); }
+  }).catch(function(e){ alert(e.message==="offline"?"The PDF could not be prepared. Check your internet connection and try again.":"The PDF could not be made: "+e.message); })
+    .then(function(){ btn.disabled=false; });
+}
+function pdfReady(blob,file,fn){
+  var url=URL.createObjectURL(blob), d=document.getElementById("pdfready");
+  if(!d){ d=document.createElement("div"); d.id="pdfready"; document.body.appendChild(d); }
+  var can=file&&navigator.canShare&&navigator.canShare({files:[file]});
+  d.innerHTML='<div class="card"><h2>Your PDF is ready</h2>'+(can?'<button class="btn" id="pr-share">Save or share</button>':'')+
+    '<a class="btn'+(can?' ghost':'')+'" href="'+url+'" target="_blank" rel="noopener" download="'+esc(fn)+'">Open PDF</a><button class="btn ghost" id="pr-x">Close</button></div>';
+  d.className="open";
+  function shut(){ d.className=""; setTimeout(function(){ URL.revokeObjectURL(url); },60000); }
+  document.getElementById("pr-x").onclick=shut;
+  if(can) document.getElementById("pr-share").onclick=function(){ navigator.share({files:[file],title:fn}).then(shut,function(){}); };
+}
+
+var INK=[23,50,61], SOFT=[76,106,118], TEAL=[11,110,138], LINE=[220,232,236];
+var SEVC={s0:[23,122,71],s1:[138,107,0],s2:[168,85,15],s3:[179,40,60],s4:[140,10,38],na:SOFT};
+function Pdf(head){
+  var d=new window.jspdf.jsPDF({unit:"pt",format:"a4"}), W=595.28, H=841.89, M=40, me={d:d,W:W,H:H,M:M,y:M};
+  function clean(t){ return String(t==null?"":t).replace(/\u2076/g,"^6").replace(/\u2264/g,"up to ").replace(/[\u2010\u2011]/g,"-"); }
+  me.text=function(t,x,y,size,col,bold,align){ d.setFont("helvetica",bold?"bold":"normal"); d.setFontSize(size); d.setTextColor.apply(d,col||INK); d.text(clean(t),x,y,align?{align:align}:undefined); };
+  me.wrap=function(t,w,size,bold){ d.setFont("helvetica",bold?"bold":"normal"); d.setFontSize(size); return d.splitTextToSize(clean(t),w); };
+  me.fit=function(t,w,size,bold){ var l=me.wrap(t,w,size,bold); return l.length>1?l[0].slice(0,-1)+"...":l[0]||""; };
+  me.box=function(x,y,w,h,r,fill,line){ if(fill) d.setFillColor.apply(d,fill); if(line){ d.setDrawColor.apply(d,line); d.setLineWidth(.8); } d.roundedRect(x,y,w,h,r,r,fill&&line?"FD":fill?"F":"S"); };
+  me.page=function(){ d.addPage(); me.y=M; if(head){ me.text(head[0],M,M+4,9.5,TEAL,1); me.text(head[1],W-M,M+4,9.5,SOFT,0,"right"); me.y=M+22; } };
+  me.need=function(h){ if(me.y+h>H-52) me.page(); };
+  me.h=function(t,keep){ me.need(30+(keep||60)); me.y+=20; me.text(t,M,me.y,14,TEAL,1); me.y+=10; };
+  me.para=function(t,size,col,bold,x,w){ me.wrap(t,w||W-2*M,size,bold).forEach(function(l){ me.need(size*1.4); me.y+=size*1.38; me.text(l,x||M,me.y,size,col,bold); }); };
+  me.end=function(note){ var n=d.getNumberOfPages(); for(var i=1;i<=n;i++){ d.setPage(i); if(i===1&&me.cover) continue; me.text(note,M,H-26,8,SOFT); me.text(i+" / "+n,W-M,H-26,8,SOFT,0,"right"); } return d; };
+  return me;
+}
+var PDFNOTE="Personal copy made in Lab Monitor from saved results. Not the laboratory\u2019s official report.";
+function profileLine(){ var p=STATE.profile||{}; return [p.dob?"Born "+niceDate(p.dob):"",{M:"Male",F:"Female"}[p.sex]||"",p.doctor?"Doctor: "+p.doctor:""].filter(Boolean).join("   "); }
+function dispText(a,v){ return isQual(a)?dispVal(a,v):fmtNum(v)+(a.unit?" "+a.unit:""); }
+
+function reportPDF(r){
+  var pf=STATE.profile||{}, t=reportTests(r), title=reportTitle(r), who=pf.name||"My results", P=Pdf([who,niceDate(r.date)]), d=P.d, W=P.W, H=P.H, M=P.M;
+  // cover
+  P.cover=true; d.setFillColor(11,110,138); d.rect(0,0,W,H,"F"); d.setFillColor(7,90,116); d.rect(0,H*.62,W,H*.38,"F");
+  P.text("Lab Monitor",M+8,62,14,[255,255,255],1);
+  function leaf(cx,cy,R,c){ d.setFillColor.apply(d,c); d.circle(cx,cy,R,"F"); d.roundedRect(cx-R,cy,R,R,R*.22,R*.22,"F"); d.rect(cx-R,cy,R,R*.7,"F"); d.rect(cx-R*.7,cy,R*.7,R,"F"); }
+  leaf(W/2,270,122,[52,137,160]); leaf(W/2,270,88,[255,255,255]);
+  d.setDrawColor(11,122,152); d.setLineWidth(6); d.setLineCap("round"); d.setLineJoin("round");
+  d.lines([[22,0],[12,-34],[25,68],[14,-34],[27,0]],W/2-50,270);
+  P.text(title,M+8,500,40,[255,255,255],1);
+  P.box(-20,530,W-M+20,84,20,[255,255,255]);
+  function fld(x,y,k,v,w,light){ if(!v) return; P.text(k,x,y,10,light?[213,238,245]:SOFT); P.wrap(v,w,13,1).slice(0,3).forEach(function(l,i){ P.text(l,x,y+18+i*16,13,light?[255,255,255]:INK,1); }); }
+  var age=null; if(pf.dob){ var b=pf.dob.split("-"), c=r.date.split("-"); age=c[0]-b[0]-(c[1]+c[2]<b[1]+b[2]?1:0); }
+  fld(M+8,560,"Name",who,200); fld(M+232,560,"Age and date of birth",age!=null?age+", "+niceDate(pf.dob):"",150); fld(M+405,560,"Sex",{M:"Male",F:"Female"}[pf.sex],80);
+  fld(M+8,662,"Date",niceDate(r.date),130,1); fld(M+160,662,"Lab or hospital",r.lab,200,1); fld(M+385,662,"Results",plural(t.n,"test")+(t.out?", "+t.out+" to check":", all in range"),130,1);
+  P.page();
+  P.text(r.lab||title,M,P.y+12,12,INK,1); P.y+=16;
+  var BG={r:[254,241,242],o:[255,246,237],g:[241,250,245]}, BD={r:[246,207,212],o:[248,221,194],g:[207,235,219]}, SG={R:[198,47,67],O:[233,138,58],G:[35,149,90]}, TG={r:[179,40,60],o:[168,85,15],g:[23,122,71]};
+  t.groups.forEach(function(g){
+    P.h(g[0],62);
+    g[1].forEach(function(base){
+      var a=at(base,r.date), v=r.values[a.id], s=sevOf(a,v), h=62; P.need(h+7);
+      var graded=!isQual(a)&&goalText(a), bs=graded?barSpec(a,v):{c:isQual(a)?(s.lvl>=3?"r":s.lvl?"o":"g"):null}, y=P.y, bx=M+270, bw=W-M-14-bx;
+      P.box(M,y,W-2*M,h,9,bs.c?BG[bs.c]:[250,252,253],bs.c?BD[bs.c]:LINE);
+      P.text(P.fit(a.name,240,12,1),M+14,y+27,12,INK,1); P.text(P.fit(nick(a),240,10),M+14,y+42,10,SOFT);
+      if(graded){
+        var n=bs.seg.length, sw=(bw-(n-1)*3)/n; bs.seg.forEach(function(k,i){ d.setFillColor.apply(d,SG[k]); d.roundedRect(bx+i*(sw+3),y+27,sw,5.5,2.5,2.5,"F"); });
+        var lab=fmtNum(v), tw=d.setFont("helvetica","bold").setFontSize(11).getTextWidth(lab)+15, px=bx+bs.x*bw, tx=Math.max(bx,Math.min(bx+bw-tw,px-tw/2));
+        P.box(tx,y+6,tw,15,4,TG[bs.c]); d.triangle(px-4,y+20.5,px+4,y+20.5,px,y+25.5,"F"); P.text(lab,tx+tw/2,y+17,11,[255,255,255],1,"center");
+        P.text(dispText(a,v),bx,y+45,10.5,INK,1); P.text(goalText(a),bx,y+56,9,SOFT);
+      } else P.text(isQual(a)?s.chip:dispText(a,v),bx,y+36,12,bs.c?TG[bs.c]:INK,1);
+      P.y+=h+7;
+    });
+  });
+  return P.end(PDFNOTE);
+}
+
+function pdfChart(P,a,h){
+  var d=P.d, pts=series(a.id), last=pts.length-1; a=at(a,pts[last].date);
+  var x0=P.M+36, x1=P.W-P.M-8, y0=P.y+20, y1=P.y+h-18, vs=pts.map(function(p){ return p.v; });
+  var all=vs.concat(a.lo?[a.lo]:[],a.hi!=null?[a.hi]:[]), mn=Math.min.apply(null,all), mx=Math.max.apply(null,all);
+  if(mn===mx){ var e=Math.abs(mn)*.1||1; mn-=e; mx+=e; } var pad=(mx-mn)*.14, nn=mn>=0; mn-=pad*1.4; mx+=pad; if(nn&&mn<0) mn=0;
+  var ta=+new Date(pts[0].date), tb=+new Date(pts[last].date);
+  function X(p){ return tb>ta?x0+8+(+new Date(p.date)-ta)/(tb-ta)*(x1-x0-20):(x0+x1)/2; } function Y(v){ return y0+(1-(v-mn)/(mx-mn))*(y1-y0); }
+  if(goalText(a)){ var t=a.hi!=null?Y(a.hi):y0, b=a.lo?Y(a.lo):y1; d.setFillColor(225,243,233); d.rect(x0,t,x1-x0,b-t,"F"); d.setDrawColor(23,122,71); d.setLineWidth(.7); if(a.hi!=null) d.line(x0,t,x1,t); if(a.lo) d.line(x0,b,x1,b); }
+  d.setDrawColor.apply(d,LINE); d.setLineWidth(.5);
+  var st=niceStep((mx-mn)/3.2); for(var k=Math.ceil(mn/st-1e-9)*st;k<=mx+1e-9;k+=st){ d.line(x0,Y(k),x1,Y(k)); P.text(fmtNum(k),x0-5,Y(k)+3,8,SOFT,0,"right"); }
+  d.setDrawColor(76,106,118); d.setLineWidth(1.3); for(var i=1;i<=last;i++) d.line(X(pts[i-1]),Y(vs[i-1]),X(pts[i]),Y(vs[i]));
+  var used=[]; pts.map(function(p,i){ return i; }).reverse().forEach(function(i){
+    var x=X(pts[i]), y=Y(vs[i]), end=i===last; d.setFillColor.apply(d,SEVC[sevOf(a,vs[i],pts[i].date).cls]||INK); d.circle(x,y,pts.length>16&&!end?1.6:end?4:3,"F");
+    if((pts.length>16&&i&&!end)||used.some(function(u){ return Math.abs(u-x)<34; })) return; used.push(x);
+    var lowest=(i===0||vs[i-1]>=vs[i])&&(i===last||vs[i+1]>=vs[i])&&last>0;
+    P.text(fmtNum(vs[i]),Math.max(x0+8,Math.min(x1-8,x)),lowest?y+13:y-7,end?10:8.5,INK,1,"center");
+    var p=pts[i].date.split("-"); P.text((tb-ta)<150*864e5?(+p[2])+" "+MONS[+p[1]-1]:MONS[+p[1]-1]+" "+p[0],Math.max(x0+16,Math.min(x1-16,x)),y1+13,8,SOFT,0,"center");
+  });
+  P.y+=h;
+}
+function pdfTrend(P,a){
+  var pts=series(a.id), c=pts[pts.length-1], A=at(a,c.date), s=sevOf(A,c.v), chart=!isQual(a)&&pts.length>1;
+  P.need(chart?212:52); P.y+=18; P.text(P.fit(a.name+" ("+nick(a)+")",380,12,1),P.M,P.y,12,INK,1);
+  if(isQual(a)||goalText(A)||stagesFor(a)) P.text(s.chip,P.W-P.M,P.y,10,SEVC[s.cls],1,"right");
+  P.y+=14; P.text(P.fit("Latest: "+dispText(a,c.v)+", "+niceDate(c.date)+(goalText(A)?".  "+goalText(A):""),P.W-2*P.M,10),P.M,P.y,10,SOFT);
+  if(chart) pdfChart(P,a,165);
+  P.y+=8;
+}
+function trendsPDF(ids){
+  var P=Pdf(["Trends",(STATE.profile||{}).name||""]);
+  P.text("Trends",P.M,P.y+16,24,TEAL,1); P.y+=34; P.text([(STATE.profile||{}).name,profileLine(),"Made on "+niceDate(todayISO())].filter(Boolean).join("   "),P.M,P.y,10,SOFT);
+  AREAS.forEach(function(ar){ var l=areaTests(ar).filter(function(a){ return ids.indexOf(a.id)>=0; }); if(!l.length) return; P.h(ar.n,150); l.forEach(function(a){ pdfTrend(P,a); }); });
+  return P.end(PDFNOTE);
+}
+function summaryPDF(){
+  var P=Pdf(["Health summary",(STATE.profile||{}).name||""]), M=P.M, W=P.W, today=todayISO();
+  P.text("Health summary",M,P.y+16,24,TEAL,1); P.y+=36;
+  if((STATE.profile||{}).name){ P.text(STATE.profile.name,M,P.y,13,INK,1); P.y+=16; }
+  P.text([profileLine(),"Made on "+niceDate(today)].filter(Boolean).join("   "),M,P.y,10,SOFT); P.y+=8;
+  var now=(STATE.meds||[]).filter(function(m){ return !m.until||m.until>=today; });
+  if(now.length){ P.h("Medicines I take now"); now.forEach(function(m){ P.need(34); P.para(m.name+(m.treats?" - for "+m.treats.charAt(0).toLowerCase()+m.treats.slice(1):""),11,INK,1); P.para("Since "+niceDate(m.start)+(m.note?". "+m.note:""),9.5,SOFT); P.y+=5; }); }
+  var fl=buildFlags(); if(fl.length){ P.h("Questions for my doctor"); fl.forEach(function(x){ P.need(62); P.para(x.name+": "+x.val,11,INK,1); P.para(x.why,9.5,SOFT); P.para("Ask: "+x.ask,10,INK); P.y+=6; }); }
+  P.h("Latest result of every test",70);
+  AREAS.forEach(function(ar){
+    var l=areaTests(ar); if(!l.length) return; P.need(58); P.y+=25; P.text(ar.n,M,P.y,11,TEAL,1); P.y+=3;
+    l.forEach(function(b){ var c=lastOf(b), a=at(b,c.date), s=sevOf(a,c.v); P.need(18); P.y+=15;
+      P.text(P.fit(a.name,170,9.5),M,P.y,9.5,INK); P.text(P.fit(isQual(a)?"":dispText(a,c.v),92,9.5,1),M+176,P.y,9.5,INK,1); P.text(P.fit(goalText(a),100,9),M+264,P.y,9,SOFT);
+      if(isQual(a)||goalText(a)||stagesFor(a)) P.text(s.chip,M+(isQual(a)?176:366),P.y,s.chip.length>16?7:8.5,SEVC[s.cls],1);
+      P.text(niceDate(c.date),W-M,P.y,8.5,SOFT,0,"right"); P.d.setDrawColor.apply(P.d,LINE); P.d.setLineWidth(.5); P.d.line(M,P.y+4.5,W-M,P.y+4.5); });
+  });
+  var ch=STATE.analytes.filter(function(a){ var p=series(a.id); return !isQual(a)&&p.length>1&&p.some(function(q){ return sevOf(a,q.v,q.date).lvl>=2; }); });
+  if(ch.length){ P.page(); P.h("Charts",150); ch.forEach(function(a){ pdfTrend(P,a); }); }
+  return P.end(PDFNOTE);
+}
+
 /* ---- the report as a document: a cover, then one card per test ---- */
-function docBar(a,v){
+function barSpec(a,v){
   var s=sevOf(a,v), L=!!a.lo||s.dir==="lo", H=a.hi!=null||s.dir==="hi", o=outBy(a,v), seg=(L?["R","O"]:[]).concat("G",H?["O","R"]:[]), gi=L?2:0;
   var c=s.lvl>=3?"r":s.lvl===2||(s.lvl===1&&o)?"o":"g", x;
   if(c==="g"){ var f=!!a.lo&&a.hi!=null?(v-a.lo)/(a.hi-a.lo):a.hi!=null?v/a.hi:0.5; x=gi+Math.max(0.1,Math.min(0.9,f)); }
   else x = s.dir==="lo" ? (c==="r"?0.5:1.5) : gi+(c==="r"?2.5:1.5);
-  x=x/seg.length*100;
-  return {c:c, h:'<div class="bar5"><span class="tag '+c+'" style="left:'+Math.max(14,Math.min(86,x)).toFixed(1)+'%">'+fmtNum(v)+'</span><i class="tip5 '+c+'" style="left:'+x.toFixed(1)+'%"></i><div class="tr">'+
-    seg.map(function(g){ return '<i class="'+g+'"></i>'; }).join("")+'</div></div>'};
+  return {c:c, seg:seg, x:x/seg.length};
+}
+function docBar(a,v){
+  var b=barSpec(a,v), x=b.x*100;
+  return {c:b.c, h:'<div class="bar5"><span class="tag '+b.c+'" style="left:'+Math.max(14,Math.min(86,x)).toFixed(1)+'%">'+fmtNum(v)+'</span><i class="tip5 '+b.c+'" style="left:'+x.toFixed(1)+'%"></i><div class="tr">'+
+    b.seg.map(function(g){ return '<i class="'+g+'"></i>'; }).join("")+'</div></div>'};
 }
 function buildReportDoc(r){
   var pf=STATE.profile||{}, t=reportTests(r), title=reportTitle(r), who=esc(pf.name||"My results");
@@ -1881,11 +1992,8 @@ function openDoc(r){
   d.innerHTML='<div class="bar"><button class="hbtn" id="dv-back" aria-label="Back to report">'+icon("back")+'</button><button class="btn" id="dv-share">'+icon("save")+'Save or share</button></div><div class="pages">'+html+'</div>';
   d.classList.add("open"); document.body.style.overflow="hidden";
   document.getElementById("dv-back").onclick=closeDoc;
-  document.getElementById("dv-share").onclick=function(){
-    var old=document.title; document.title=reportTitle(r)+" "+niceDate(r.date);      // becomes the PDF's file name
-    document.getElementById("printview").innerHTML=html;
-    setTimeout(function(){ window.print(); document.title=old; },60);
-  };
+  document.getElementById("dv-share").onclick=function(){ savePDF(this, function(){ return reportPDF(r); }, reportTitle(r)+" "+r.date); };
+  loadPDF();                                  // ready before it is asked for: sharing must follow the tap at once
 }
 
 function openModal(id){
@@ -2318,118 +2426,13 @@ function renderDoc(root){
      '<button class="btn ghost" id="doc-copy">Copy this list</button>'+
      '<div class="disc">This list compares your results with the normal ranges from your lab reports. It is a starting point for a conversation, not a diagnosis.</div>';
   root.innerHTML=h;
-  document.getElementById("doc-pdf").onclick=doPrint;
+  document.getElementById("doc-pdf").onclick=function(){ savePDF(this, summaryPDF, "Health summary "+todayISO()); };
   document.getElementById("doc-copy").onclick=function(){
     var t="Lab questions — as of "+fmtDate(rs[rs.length-1].date)+"\n\n";
     flags.forEach(function(x){ t+="• "+x.name+": "+x.val+" ("+fmtDate(x.date)+")\n  "+x.why+"\n  Ask: "+x.ask+"\n\n"; });
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){alert("Copied.");},function(){prompt("Copy:",t);});
     else prompt("Copy:",t);
   };
-}
-
-function buildPrint(){
-  var rs=sortedResults(); if(!rs.length) return "";
-  var latest=rs[rs.length-1];
-  var pf=STATE.profile||{};
-  var who=[];
-  if(pf.name) who.push('<b>'+esc(pf.name)+'</b>');
-  if(pf.dob)  who.push('DOB '+fmtDate(pf.dob));
-  if(pf.sex)  who.push(pf.sex==="F"?"Female":"Male");
-  if(pf.doctor) who.push('Dr: '+esc(pf.doctor).replace(/^Dr\.?\s*/i,''));
-  var h='<h1>Lab Results Summary</h1>'+
-    (who.length?'<div class="meta">'+who.join(' &middot; ')+'</div>':'')+
-    '<div class="meta">Latest report '+fmtDate(latest.date)+(latest.lab?' &middot; '+esc(latest.lab):'')+
-    ' &middot; '+rs.length+' reports from '+fmtDate(rs[0].date)+' to '+fmtDate(latest.date)+
-    ' &middot; generated '+fmtDate(new Date().toISOString().slice(0,10))+'</div>';
-
-  var meds=STATE.meds||[];
-  if(meds.length){
-    h+='<h2>Medications</h2><table><tr><th>Medication</th><th>Started</th><th>Details</th></tr>';
-    meds.slice().sort(function(a,b){return a.start<b.start?-1:1;}).forEach(function(md){
-      h+='<tr><td><b>'+esc(md.name)+'</b></td><td class="n">'+fmtDate(md.start)+'</td><td>'+esc(md.note||'')+
-         (md.until?' (script to '+fmtDate(md.until)+')':'')+'</td></tr>';
-    });
-    h+='</table>';
-  }
-
-  var flags=buildFlags();
-  if(flags.length){
-    var lab={1:"Needs attention",2:"Worth raising",3:"For discussion"};
-    h+='<h2>To Discuss With My Doctor</h2>';
-    var last=null;
-    flags.forEach(function(x){
-      if(x.pri!==last){ h+='<div style="font-size:9pt;font-weight:700;color:#555;margin:8px 0 4px;text-transform:uppercase;letter-spacing:.5px">'+lab[x.pri]+'</div>'; last=x.pri; }
-      h+='<div class="fl"><b>'+esc(x.name)+' &mdash; '+esc(x.val)+'</b><div class="w">'+esc(x.why)+'</div>'+
-         '<div class="a"><b>Ask:</b> '+esc(x.ask)+'</div></div>';
-    });
-  }
-
-  // latest values by category
-  h+='<div class="pb"></div><h2>Latest Results &mdash; '+fmtDate(latest.date)+'</h2>';
-  h+='<div class="leg"><b>Status scale:</b> NORMAL (in range) \u00b7 BORDERLINE (in range, within 10% of a limit) \u00b7 HIGH/LOW (out by \u2264 50% of range width) \u00b7 MARKED (out by 50\u2013150%) \u00b7 CRITICAL (published adult alert threshold, or out by &gt; 150%). Critical thresholds are general adult values, not this laboratory\u2019s own list.</div>';
-  var cats=[]; STATE.analytes.forEach(function(a){ if(cats.indexOf(a.cat)<0) cats.push(a.cat); });
-  cats.forEach(function(c){
-    var rows='';
-    STATE.analytes.filter(function(a){return a.cat===c;}).forEach(function(a){
-      var pts=series(a.id); if(!pts.length) return;
-      var cur=pts[pts.length-1]; a=at(a,cur.date); var sv=sevOf(a,cur.v);
-      var prev=pts.length>1?pts[pts.length-2]:null;
-      rows+='<tr><td>'+esc(a.name)+'</td><td class="n">'+dispVal(a,cur.v)+' '+esc(a.unit)+'</td>'+
-            '<td class="n"><span class="st '+sv.cls+'">'+sv.chip+'</span></td>'+
-            '<td class="n">'+esc(rangeText(a))+'</td>'+
-            '<td class="n">'+(prev?dispVal(a,prev.v)+' ('+fmtDate(prev.date)+')':'&ndash;')+'</td>'+
-            '<td class="n">'+(cur.date===latest.date?'':fmtDate(cur.date))+'</td></tr>';
-    });
-    if(rows) h+='<h2 style="background:var(--teal-d)">'+esc(c)+'</h2><table>'+
-      '<tr><th>Test</th><th>Result</th><th>Status</th><th>Reference</th><th>Previous</th><th>Measured</th></tr>'+rows+'</table>';
-  });
-
-  // charts for anything abnormal now or previously
-  var interesting=STATE.analytes.filter(function(a){
-    var pts=series(a.id); if(pts.length<2) return false;
-    return pts.some(function(p){ return flag(a,p.v,p.date)!=="ok"; });
-  });
-  if(interesting.length){
-    h+='<div class="pb"></div><h2>Trends</h2>';
-    interesting.forEach(function(a){
-      var pts=series(a.id), cur=pts[pts.length-1]; a=at(a,cur.date);
-      h+='<div class="ch"><div class="cap">'+esc(a.name)+'</div>'+
-         '<div class="sub">Reference '+esc(rangeText(a))+' &middot; latest '+fmtNum(cur.v)+' '+esc(a.unit)+' ('+fmtDate(cur.date)+')</div>'+
-         bigChartSVG(a)+'</div>';
-    });
-  }
-
-  h+='<div class="disc2">Compiled from lab reports entered by the patient. Values and reference ranges are as printed on the source reports; where two laboratories used different ranges, the ranges shown here may differ slightly from the original report. This document is a personal record to support discussion with a clinician, not a medical assessment.</div>';
-  return h;
-}
-
-function buildTrendPrint(ids){
-  var rs=sortedResults();
-  var list=STATE.analytes.filter(function(a){ return ids.indexOf(a.id)>=0 && series(a.id).length; });
-  var h='<h1>Lab Trends</h1><div class="meta">'+list.length+' test'+(list.length===1?'':'s')+
-        ' &middot; data from '+fmtDate(rs[0].date)+' to '+fmtDate(rs[rs.length-1].date)+
-        ' &middot; generated '+fmtDate(new Date().toISOString().slice(0,10))+'</div>';
-  var meds=STATE.meds||[];
-  if(meds.length){
-    h+='<div class="meta"><b>Medication markers:</b> '+meds.slice().sort(function(a,b){return a.start<b.start?-1:1;})
-        .map(function(md){return esc(md.name)+' from '+fmtDate(md.start);}).join(' &middot; ')+'</div>';
-  }
-  var cats=[]; list.forEach(function(a){ if(cats.indexOf(a.cat)<0) cats.push(a.cat); });
-  cats.forEach(function(c,ci){
-    h+= (ci?'<div class="pb"></div>':'') + '<h2>'+esc(c)+'</h2>';
-    list.filter(function(a){return a.cat===c;}).forEach(function(a){
-      var all=series(a.id), pts=all.slice(-8), cur=pts[pts.length-1]; a=at(a,cur.date); var sv=sevOf(a,cur.v);
-      var graded=isQual(a)||goalText(a)||stagesFor(a);
-      h+='<div class="ch"><div class="cap">'+esc(a.name)+(nick(a)?' ('+esc(nick(a))+')':'')+(graded?' <span class="st '+sv.cls+'">'+sv.chip+'</span>':'')+'</div>'+
-         '<div class="sub">'+(graded?'Reference '+esc(rangeText(a))+' &middot; ':'')+'latest '+dispVal(a,cur.v)+' '+esc(a.unit)+' ('+fmtDate(cur.date)+')</div>'+
-         (isQual(a)||all.length<2?'':bigChartSVG(a))+(all.length>8?'<div class="sub">Most recent 8 of '+all.length+' readings:</div>':'')+
-         '<table><tr><th>Date</th>'+pts.map(function(p){return '<th style="text-align:right">'+fmtDate(p.date)+'</th>';}).join('')+'</tr>'+
-         '<tr><td>Result</td>'+pts.map(function(p){return '<td class="n"><span class="st '+(graded?sevOf(a,p.v,p.date).cls:'')+'">'+dispVal(a,p.v)+'</span></td>';}).join('')+'</tr></table>'+
-         '</div>';
-    });
-  });
-  h+='<div class="disc2">Compiled from lab reports entered by the patient. Reference ranges are as printed on the source reports; where two laboratories used different ranges, the range shown may differ slightly from an individual report. Chart spacing reflects real elapsed time. Personal record for discussion with a clinician, not a medical assessment.</div>';
-  return h;
 }
 
 function openExportPicker(){
@@ -2445,7 +2448,7 @@ function openExportPicker(){
          esc(a.name)+'<span class="u">'+pts.length+' result'+(pts.length===1?'':'s')+'</span></label>';
     });
   });
-  h+='</div><button class="btn" id="pk-go">Export PDF / Print</button><button class="btn ghost" id="pk-cancel">Cancel</button>';
+  h+='</div><button class="btn" id="pk-go">Save or share PDF</button><button class="btn ghost" id="pk-cancel">Cancel</button>';
   document.getElementById("sheet").innerHTML=h;
   document.getElementById("modal").classList.add("open");
 
@@ -2474,8 +2477,7 @@ function openExportPicker(){
     var ids=boxes().filter(function(b){return b.checked;}).map(function(b){return b.getAttribute("data-an");});
     if(!ids.length){ alert("Select at least one test."); return; }
     closeModal();
-    document.getElementById("printview").innerHTML=buildTrendPrint(ids);
-    setTimeout(function(){ window.print(); }, 80);
+    savePDF(this, function(){ return trendsPDF(ids); }, "Trends "+todayISO());
   };
   // preselect whatever category the Trends tab is filtered to
   if(TRENDCAT!=="All"){
@@ -2487,14 +2489,10 @@ function openExportPicker(){
   syncCats();
 }
 
-function doPrint(){
-  document.getElementById("printview").innerHTML=buildPrint();
-  setTimeout(function(){ window.print(); }, 60);
-}
-
 function render(editDate){
   var root=document.getElementById("root");
   paintHeader();
+  setTimeout(function(){ loadPDF().catch(function(){}); }, 1500);
   if(TAB==="dash") renderDash(root);
   else if(TAB==="records") renderRecords(root);
   else if(TAB==="report") renderReport(root);
