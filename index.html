@@ -254,40 +254,72 @@ header h1{font-size:19px;font-weight:800;letter-spacing:-.015em;line-height:1.25
 .chip.na{background:var(--panel-2);color:var(--fg-3)}
 .row .val{flex-wrap:wrap}
 
-/* ---------- zone bar: the track itself carries the severity scale ---------- */
-.zbar{position:relative;height:8px;margin-top:4px}
-.zbar .seg{position:absolute;top:0;bottom:0;border-radius:2px;border-right:2px solid var(--panel);background-clip:padding-box}
-.zbar .seg:last-child{border-right:0}
-.zbar .seg.s0{background:var(--f0)} .zbar .seg.s1{background:var(--f1)}
-.zbar .seg.s2{background:var(--f2)} .zbar .seg.s3{background:var(--f3)}
-.zbar .seg.s4{background:var(--f4)}
-.zbar .mk{
-  position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;
-  background:var(--fg);box-shadow:0 0 0 2px var(--panel),0 1px 3px rgba(0,0,0,.4);
-  transform:translateX(-1.5px);
-}
-.zwrap{position:relative;padding-top:29px}
-.zwrap .zbar{height:12px}
-.zwrap .zbar .seg{border-radius:3px}
-.zwrap .zbar .mk{top:-5px;bottom:-5px;width:4px;transform:translateX(-2px)}
-.zbubble{
-  position:absolute;bottom:calc(100% + 9px);transform:translateX(-50%);
-  font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#fff;
-  padding:3px 9px;border-radius:8px;white-space:nowrap;
-}
-.zbubble.s0{background:var(--b0)} .zbubble.s1{background:var(--b1)}
-.zbubble.s2{background:var(--b2)} .zbubble.s3{background:var(--b3)}
-.zbubble.s4{background:var(--b4)}
-.zcaret{
-  position:absolute;bottom:calc(100% + 2px);transform:translateX(-50%);
-  width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:0;
-}
-.zcaret.s0{border-top:6px solid var(--b0)} .zcaret.s1{border-top:6px solid var(--b1)}
-.zcaret.s2{border-top:6px solid var(--b2)} .zcaret.s3{border-top:6px solid var(--b3)}
-.zcaret.s4{border-top:6px solid var(--b4)}
-.zticks{position:relative;height:19px;margin-top:5px}
-.zticks span{position:absolute;transform:translateX(-50%);font-size:12.5px;color:var(--fg-3);font-weight:700;white-space:nowrap}
-.zticks span.u{color:var(--fg-3);font-weight:600}
+/* ---------- normal-range slider ---------- */
+.rs{position:relative;padding:41px 0 25px}
+.rst{position:relative;height:9px;border-radius:99px;background:var(--line-2)}
+.rst i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--fill)}
+.rsb{position:absolute;top:0;transform:translateX(-50%);padding:4px 13px;border-radius:12px;color:#fff;font-size:17px;font-weight:800;line-height:1.35;white-space:nowrap}
+.rsc{position:absolute;top:30px;width:0;height:0;transform:translateX(-50%);border:8px solid transparent;border-bottom:0}
+.rsb.s0{background:var(--b0)} .rsb.s1{background:var(--b1)} .rsb.s2{background:var(--b2)} .rsb.s3{background:var(--b3)} .rsb.s4{background:var(--b4)}
+.rsc.s0{border-top-color:var(--b0)} .rsc.s1{border-top-color:var(--b1)} .rsc.s2{border-top-color:var(--b2)} .rsc.s3{border-top-color:var(--b3)} .rsc.s4{border-top-color:var(--b4)}
+.rsn span{position:absolute;bottom:0;transform:translateX(-50%);font-size:14px;font-weight:600;color:var(--fg-2)}
+
+/* ---------- report page ---------- */
+.rinfo{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:center}
+.rinfo .ico{width:44px;height:44px;border-radius:13px;background:var(--tint);color:var(--cy);display:flex;align-items:center;justify-content:center}
+.rinfo b{font-size:18px;font-weight:800;line-height:1.3;display:block}
+.rinfo em{font-style:normal;font-size:15px;color:var(--fg-2)}
+.rinfo .chips{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.rcard h3{font-size:17px;font-weight:800;line-height:1.3}
+.rcard h3 small{display:block;font-size:14px;font-weight:600;color:var(--fg-2)}
+.rcard .rh{display:flex;gap:10px;align-items:flex-start}
+.rcard .rh>div{flex:1;min-width:0}
+.rcard .nr{font-size:15px;color:var(--fg-2);margin:8px 0 9px}
+.rcard .nr b{color:var(--fg);font-weight:800;margin-left:5px}
+.rcard .plain{font-size:27px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+.rcard .plain small{font-size:14px;font-weight:600;color:var(--fg-2);margin-left:5px;letter-spacing:0}
+.hist-b{width:44px;height:44px;margin:-6px -8px -6px 0;border:0;border-radius:50%;background:none;color:var(--cy);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.hist-b[aria-expanded=true]{background:var(--tint)}
+.rcard .more{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.lrt{font-size:15px;font-weight:800;margin:14px 0 0}
+.rcard .more .lrt{margin:0}
+.btn .svgi{display:inline-block;vertical-align:-6px;margin-right:9px}
+
+/* ---------- report file viewer ---------- */
+#docview{position:fixed;inset:0;z-index:130;background:#56707B;display:none;flex-direction:column}
+#docview.open{display:flex}
+#docview .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);color:var(--fg);padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+#docview .bar .btn{width:auto;margin:0;padding:11px 18px}
+#docview .pages{flex:1;overflow-y:auto;padding:14px 10px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.rdoc{max-width:760px;margin:0 auto;font-family:Manrope,sans-serif;color:#17323D;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rdoc .cover{position:relative;overflow:hidden;background:#0B6E8A;background:linear-gradient(155deg,#0E86A6,#075A74);color:#fff;border-radius:14px;padding:26px 24px;min-height:560px;display:flex;flex-direction:column}
+.rdoc .brand{font-size:15px;font-weight:800;display:flex;align-items:center;gap:9px}
+.rdoc .art{position:relative;width:min(62%,270px);aspect-ratio:1;border-radius:50% 50% 50% 14%;background:rgba(255,255,255,.13);margin:26px auto 24px;display:flex;align-items:center;justify-content:center}
+.rdoc .art:before{content:"";position:absolute;inset:14%;border-radius:50% 50% 50% 14%;background:rgba(255,255,255,.95)}
+.rdoc .art .svgi{position:relative;width:46%;height:46%;color:#0B7A98}
+.rdoc .ttl{font-size:36px;font-weight:800;line-height:1.08;letter-spacing:-.02em;margin-top:auto}
+.rdoc .who{background:#fff;color:#17323D;border-radius:0 22px 22px 0;margin:20px 0 16px -24px;padding:15px 20px 15px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.rdoc .who small,.rdoc .when small{display:block;font-size:13px;color:#4C6A76}
+.rdoc .who b,.rdoc .when b{font-size:15.5px;font-weight:800;line-height:1.3}
+.rdoc .when{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.rdoc .when small{color:#D5EEF5}
+.rdoc .sheetp{background:#fff;border-radius:14px;padding:20px 18px;margin-top:14px}
+.rdoc .hd{display:flex;justify-content:space-between;gap:12px;background:#EEF7FA;border-radius:12px;padding:13px 15px;font-size:14px;margin-bottom:6px}
+.rdoc .hd b{display:block;font-size:16px;color:#0B6E8A}
+.rdoc h4{font-size:17px;font-weight:800;color:#0B6E8A;margin:20px 2px 9px;break-after:avoid}
+.rdoc .it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:center;border:1px solid #DCE8EC;border-radius:14px;padding:13px 15px;margin-bottom:9px;break-inside:avoid;page-break-inside:avoid}
+.rdoc .it.g{background:#F1FAF5;border-color:#CFEBDB} .rdoc .it.o{background:#FFF6ED;border-color:#F8DDC2} .rdoc .it.r{background:#FEF1F2;border-color:#F6CFD4}
+.rdoc .it b{font-size:15px;font-weight:800;line-height:1.3;display:block} .rdoc .it small{font-size:13px;color:#4C6A76;display:block}
+.rdoc .bar5{position:relative;padding-top:33px;margin-bottom:6px}
+.rdoc .bar5 .tr{display:flex;gap:3px;height:8px}
+.rdoc .bar5 .tr i{flex:1;border-radius:2px} .rdoc .bar5 .tr i:first-child{border-radius:99px 2px 2px 99px} .rdoc .bar5 .tr i:last-child{border-radius:2px 99px 99px 2px}
+.rdoc .R{background:#C62F43} .rdoc .O{background:#E98A3A} .rdoc .G{background:#23955A}
+.rdoc .tag{position:absolute;top:0;transform:translateX(-50%);color:#fff;font-size:14px;font-weight:800;padding:2px 10px;border-radius:7px;white-space:nowrap}
+.rdoc .tag.g,.rdoc .pill.g{background:#177A47} .rdoc .tag.o,.rdoc .pill.o{background:#A8550F} .rdoc .tag.r,.rdoc .pill.r{background:#B3283C}
+.rdoc .tip5{position:absolute;top:24px;width:0;height:0;transform:translateX(-50%);border:6px solid transparent;border-bottom:0}
+.rdoc .tip5.g{border-top-color:#177A47} .rdoc .tip5.o{border-top-color:#A8550F} .rdoc .tip5.r{border-top-color:#B3283C}
+.rdoc .pill{display:inline-block;color:#fff;font-size:13px;font-weight:800;padding:4px 11px;border-radius:99px}
+.rdoc .foot{font-size:13px;line-height:1.5;color:#4C6A76;border-top:1px solid #DCE8EC;margin-top:16px;padding-top:11px}
 
 .spark{width:0;height:0;display:none}   /* replaced by the gauge */
 .arrow{font-size:12px;font-weight:700}
@@ -386,7 +418,6 @@ label{font-size:14px;font-weight:700;color:var(--fg-2);display:block;margin:12px
   margin-top:12px;padding:13px 0 0;min-height:44px;color:var(--cy);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .qlist{margin-top:10px}
 .qlist div{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:var(--fg-2)}
-.scalecap{font-size:13px;font-weight:700;color:var(--fg-2);margin:16px 0 2px}
 .hist{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
 .hist th{text-align:left;font-size:13px;color:var(--fg-3);padding:8px 6px;border-bottom:1px solid var(--line);font-weight:700}
 .hist td{padding:10px 6px;border-bottom:1px solid var(--line)}
@@ -467,6 +498,7 @@ footer{padding:18px 26px;text-align:center;font-size:13px;color:var(--fg-3);line
 
 #printview{display:none}
 @media print{
+  html,body{background:#fff !important;padding:0}
   body>*{display:none !important}
   #printview{display:block !important;
     --fg:#111;--fg-2:#555;--fg-3:#777;--panel:#fff;--panel-2:#f4f7f7;--line:#c9d4d4;
@@ -499,6 +531,11 @@ footer{padding:18px 26px;text-align:center;font-size:13px;color:var(--fg-3);line
   #printview .ch .sub{font-size:8.5pt;color:#555;margin-bottom:4px}
   #printview .disc2{font-size:8.5pt;color:#555;border-top:1px solid #c9d4d4;padding-top:9px;margin-top:16px}
   #printview .pb{page-break-before:always}
+  #printview .rdoc{max-width:none}
+  #printview .rdoc .cover{min-height:0;height:258mm;break-after:page;page-break-after:always;border-radius:10px;padding:14mm 12mm}
+  #printview .rdoc .who{margin-left:-12mm;padding-left:12mm}
+  #printview .rdoc .ttl{font-size:34pt} #printview .rdoc .sheetp{padding:0;margin:0}
+  #printview .rdoc .it b{font-size:11pt}
 }
 
 #gate{position:fixed;inset:0;background:var(--ink);z-index:200;display:flex;align-items:center;justify-content:center;padding:22px;
@@ -627,7 +664,7 @@ h3 .star{font-size:23px;padding:8px 9px 8px 0;min-height:44px}
 </div>
 
 <header>
-  <button id="backBtn" class="hbtn" type="button" aria-label="Back to Home" hidden></button>
+  <button id="backBtn" class="hbtn" type="button" aria-label="Back" hidden></button>
   <span class="avatar" id="avatar" aria-hidden="true"></span>
   <div class="htext"><h1 id="hdrTitle">Welcome back</h1><div class="syncnote" id="syncNote" role="status">Loading&hellip;</div></div>
   <button id="themeBtn" class="hbtn" type="button" aria-label="Change appearance" title="Appearance"></button>
@@ -843,7 +880,24 @@ function dispVal(a,v){
   var q=qualOf(a,v);
   return q ? q.label : fmtNum(v);
 }
-function flag(a,v){ if(v==null) return null; if(a.lo!=null && v<a.lo) return "lo"; if(a.hi!=null && v>a.hi) return "hi"; return "ok"; }
+/* Labs print different normal ranges. A result is judged by the range on its own
+   report; labs not listed here use the app's stored range. Tests with a published
+   clinical scale (cholesterol, HbA1c and so on) keep that scale for every lab. */
+var LAB_RANGES = {
+  "Al Borg": { hgb:[13.5,17.5], hct:[38.8,50], rbc:[4.32,5.72], mcv:[81.2,95.1], mch:[26.5,32.6], mchc:[32,36], rdw:[11.8,15.6],
+    wbc:[3.6,10.5], baso:[0,0.2], eos:[0.01,0.5], neut:[1.7,7.5], lymph:[0.9,3.2], mono:[0.2,1], plt:[150,450],
+    crea:[0.67,1.17], k:[3.5,5.1], cas:[8.6,10.2], alt:[5,41], ast:[0,40], tsh:[0.35,4.94], ferr:[21.81,274.66], b12:[187,883],
+    pt:[11.7,15.3], inr:[0.86,1.13], ptt:[26,40] }
+};
+function at(a,date){
+  var base=byId[a.id]||a, r=date&&STATE.results.filter(function(x){ return x.date===date; })[0], lab=(r&&r.lab)||"";
+  for(var k in LAB_RANGES) if(lab.indexOf(k)===0 && LAB_RANGES[k][a.id]){
+    var o={}; for(var f in base) o[f]=base[f];
+    o.lo=LAB_RANGES[k][a.id][0]; o.hi=LAB_RANGES[k][a.id][1]; return o;
+  }
+  return base;
+}
+function flag(a,v,d){ if(v==null) return null; if(d) a=at(a,d); if(a.lo!=null && v<a.lo) return "lo"; if(a.hi!=null && v>a.hi) return "hi"; return "ok"; }
 function flagLabel(f){ return f==="hi"?"HIGH":f==="lo"?"LOW":"NORMAL"; }
 
 /* ================= SEVERITY MODEL =================================================
@@ -984,7 +1038,8 @@ function stagesFor(a){
   return st;
 }
 
-function sevOf(a,v){
+function sevOf(a,v,d){
+  if(d) a=at(a,d);
   if(v==null) return {lvl:-1,dir:null,cls:"na",chip:"\u2014",label:"No data",dev:null,crit:false};
   var q=qualOf(a,v);
   if(q) return {lvl:q.lvl, dir:null, cls:SEV[q.lvl].k, chip:q.label,
@@ -1017,7 +1072,7 @@ function sevOf(a,v){
   if(lo!=null && (v-lo)/unit(lo)<=SEV_BORDER) return mk(1,"lo",0,false);
   return mk(0,null,0,false);
 }
-function sevChip(a,v){ var s=sevOf(a,v); return '<span class="chip '+s.cls+'">'+s.chip+'</span>'; }
+function sevChip(a,v,d){ var s=sevOf(a,v,d); return '<span class="chip '+s.cls+'">'+s.chip+'</span>'; }
 function sevDevText(s){
   if(s.crit) return "breaches a critical threshold";
   if(s.dev==null||s.lvl<2) return "";
@@ -1028,98 +1083,22 @@ function rangeText(a){ if(isQual(a)) return a.qualRef||"Non-reactive expected";
 function series(id){ var out=[]; sortedResults().forEach(function(r){ if(r.values[id]!=null) out.push({date:r.date, v:r.values[id]}); }); return out; }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
-/* ---- zone model: turn the severity tiers into contiguous bands in value space ---- */
-function zonesOf(a){
-  var lo=a.lo, hi=a.hi;
-  var stg=stagesFor(a);
-  if(stg){
-    var fin=stg.bands.filter(function(b){ return b.to!=null; });
-    if(!fin.length) return null;
-    var f0=fin[0].to, fN=fin[fin.length-1].to, pad=Math.max((fN-f0)*0.25, fN*0.06);
-    var zs=Math.max(0, f0-pad), ze=fN+pad, prev=zs, sg=[];
-    stg.bands.forEach(function(bd){
-      var to = bd.to==null ? ze : Math.min(bd.to, ze);
-      if(to>prev) sg.push({a:prev, b:to, cls:"s"+bd.lvl});
-      prev=to;
-    });
-    if(prev<ze) sg.push({a:prev, b:ze, cls:"s"+stg.bands[stg.bands.length-1].lvl});
-    return {s:zs, e:ze, segs:sg};
-  }
-  if(lo==null && hi==null) return null;
-  var c=CRIT[a.id]||{};
-  var span=(lo!=null&&hi!=null&&hi>lo)?(hi-lo):null;
-  function U(b){ return span!=null?span:(Math.abs(b)||1); }
-  var uL = lo!=null?U(lo):null, uH = hi!=null?U(hi):null;
-  var uAny = uL!=null?uL:uH;
-  // A critical zone exists only where a panic value does. Everything beyond the
-  // mild band is MARKED until that threshold is reached.
-  var critLo = c.lo!=null ? (lo!=null?Math.min(lo,c.lo):c.lo) : null;
-  var critHi = c.hi!=null ? (hi!=null?Math.max(hi,c.hi):c.hi) : null;
-  var markLo = lo!=null ? lo-SEV_MARKED*uL : null;
-  var markHi = hi!=null ? hi+SEV_MARKED*uH : null;
-  var loEnd = (critLo!=null&&markLo!=null) ? Math.min(critLo,markLo) : (critLo!=null?critLo:markLo);
-  var hiEnd = (critHi!=null&&markHi!=null) ? Math.max(critHi,markHi) : (critHi!=null?critHi:markHi);
-  var st = (loEnd!=null ? loEnd : hi-0.85*uH) - (lo!=null?0.30*uL:0.15*uAny);
-  var en = (hiEnd!=null ? hiEnd : lo+0.85*uL) + (hi!=null?0.30*uH:0.15*uAny);
-  st = Math.max(0, st);
-  if(!(en>st)) return null;
-  var segs=[];
-  function add(x,y,cls){ x=Math.max(st,x); y=Math.min(en,y); if(y-x>1e-9) segs.push({a:x,b:y,cls:cls}); }
-  if(lo!=null){
-    var mildLo = lo-SEV_MILD*uL;
-    if(critLo!=null) mildLo = Math.max(mildLo, critLo);   // bands must never overlap
-    if(critLo!=null) add(st, critLo, "s4");
-    add(critLo!=null?critLo:st, mildLo, "s3");
-    add(mildLo, lo, "s2");
-    add(lo, lo+SEV_BORDER*uL, "s1");
-  } else if(critLo!=null){
-    add(st, critLo, "s4");
-  }
-  add(lo!=null ? lo+SEV_BORDER*uL : (critLo!=null?critLo:st),
-      hi!=null ? hi-SEV_BORDER*uH : (critHi!=null?critHi:en), "s0");
-  if(hi!=null){
-    var mildHi = hi+SEV_MILD*uH;
-    if(critHi!=null) mildHi = Math.min(mildHi, critHi);
-    add(hi-SEV_BORDER*uH, hi, "s1");
-    add(hi, mildHi, "s2");
-    add(mildHi, critHi!=null?critHi:en, "s3");
-    if(critHi!=null) add(critHi, en, "s4");
-  } else if(critHi!=null){
-    add(critHi, en, "s4");
-  }
-  segs.sort(function(x,y){ return x.a-y.a; });
-  return {s:st, e:en, segs:segs};
+/* ---- normal-range slider: where a result falls between low, normal and high ----
+   Each side is squeezed so a far-out value still shows; the numbers carry the scale. */
+function rangePos(a,v){
+  var L=!!a.lo, H=a.hi!=null, x1=L?(H?26:38):0, x2=H?(L?72:62):100, w=L&&H?a.hi-a.lo:(H?a.hi:a.lo)||1;
+  function sq(d,room){ return room*(1-Math.exp(-1.6*d/w)); }
+  var x = H&&v>a.hi ? x2+sq(v-a.hi,97-x2) : L&&v<a.lo ? (H?x1-sq(a.lo-v,x1-3):x1*v/a.lo)
+        : L&&H ? x1+(v-a.lo)/w*(x2-x1) : H ? v/a.hi*x2 : x1+sq(v-a.lo,97-x1);
+  return {x:Math.max(1,Math.min(99,x)), lo:x1, hi:x2, L:L, H:H};
 }
-
-function zoneBar(a,v,full){
-  var z=zonesOf(a); if(!z) return '';
-  var sv=sevOf(a,v), sp=z.e-z.s;
-  // a reading beyond either end used to be pinned to the edge, off its own band
-  if(v<z.s+sp*0.06){ z.s=Math.max(0,v-sp*0.10); z.segs[0].a=z.s; }
-  if(v>z.e-sp*0.04){ z.e=v+sp*0.10; z.segs[z.segs.length-1].b=z.e; }
-  function P(x){ return Math.max(0, Math.min(100, ((x-z.s)/(z.e-z.s))*100)); }
-  var segs=z.segs.map(function(g){
-    var l=P(g.a), w=P(g.b)-l;
-    if(w<=0) return '';
-    return '<div class="seg '+g.cls+'" style="left:'+l.toFixed(2)+'%;width:'+w.toFixed(2)+'%"></div>';
-  }).join('');
-  var p=P(v);
-  var mk='<div class="mk" style="left:'+p.toFixed(2)+'%"></div>';
-  if(!full) return '<div class="zbar">'+segs+mk+'</div>';
-  var bp=Math.max(8, Math.min(92, p));      // keep the pill on-canvas; the caret keeps true position
-  var bub='<div class="zbubble '+sv.cls+'" style="left:'+bp.toFixed(2)+'%">'+fmtNum(v)+'</div>'+
-          '<div class="zcaret '+sv.cls+'" style="left:'+p.toFixed(2)+'%"></div>';
-  var ticks='';
-  var cuts=stagesFor(a) ? z.segs.slice(1).map(function(g){ return g.a; }) : [a.lo,a.hi], prevP=-99;
-  cuts.forEach(function(c){
-    if(c==null) return; var x=P(c);
-    if(x-prevP<9||x>97) return; prevP=x;
-    ticks+='<span style="left:'+x.toFixed(2)+'%">'+fmtNum(c)+'</span>';
-  });
-  return '<div class="zwrap"><div class="zbar">'+segs+bub+mk+'</div>'+
-         '<div class="zticks">'+ticks+'</div></div>';
+function rangeSlider(a,v){
+  if(!goalText(a)) return "";
+  var r=rangePos(a,v), c=sevOf(a,v).cls;
+  return '<div class="rs" role="img" aria-label="'+esc(fmtNum(v)+" "+a.unit+". "+goalText(a))+'"><div class="rsb '+c+'" style="left:'+Math.max(10,Math.min(90,r.x)).toFixed(1)+'%">'+fmtNum(v)+'</div>'+
+    '<i class="rsc '+c+'" style="left:'+r.x.toFixed(1)+'%"></i><div class="rst"><i style="left:'+r.lo+'%;width:'+(r.hi-r.lo)+'%"></i></div>'+
+    '<div class="rsn">'+(r.L?'<span style="left:'+r.lo+'%">'+fmtNum(a.lo)+'</span>':'')+(r.H?'<span style="left:'+r.hi+'%">'+fmtNum(a.hi)+'</span>':'')+'</div></div>';
 }
-function gaugeFull(a,v){ return zoneBar(a,v,true); }
 
 /* ---- line icons, drawn for this app ---- */
 var ICONS={
@@ -1144,6 +1123,7 @@ var ICONS={
   shield:'<path d="M12 3.5 5 6v5.5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/>',
   pill:'<rect x="2.8" y="8.2" width="18.4" height="7.6" rx="3.8" transform="rotate(-45 12 12)"/><path d="m9.3 9.3 5.4 5.4"/>',
   ask:'<path d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v9.5A1.5 1.5 0 0 1 19 17h-6.5L8 20.5V17H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5z"/><path d="M9.8 9a2.2 2.2 0 1 1 3.2 2c-.7.3-1 .7-1 1.3M12 14.3v.1"/>',
+  hist:'<path d="M4.5 12a7.8 7.8 0 1 0 2.5-5.7L4.5 8.5"/><path d="M4.5 4.5v4h4M12.3 8v4.3l2.8 1.7"/>',
   go:'<path d="m9.5 6 6 6-6 6"/>',
   back:'<path d="m14.5 6-6 6 6 6"/>',
   star:'<path d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.7-5 2.7 1.1-5.5L4 9.7 9.6 9z"/>',
@@ -1176,9 +1156,10 @@ function areaOf(a){            // a category nobody mapped still has to be finda
 }
 function areaTests(ar){ return STATE.analytes.filter(function(a){ return areaOf(a)===ar && series(a.id).length; }); }
 function lastOf(a){ var p=series(a.id); return p[p.length-1]; }
-function lvlOf(a){ return sevOf(a,lastOf(a).v).lvl; }
+function lvlOf(a){ var l=lastOf(a); return sevOf(a,l.v,l.date).lvl; }
+function now(a){ return at(a,lastOf(a).date); }
 function bySeverity(x,y){
-  var a=sevOf(x,lastOf(x).v), b=sevOf(y,lastOf(y).v);
+  var p=lastOf(x), q=lastOf(y), a=sevOf(x,p.v,p.date), b=sevOf(y,q.v,q.date);
   return (b.lvl-a.lvl)||((b.dev||0)-(a.dev||0));
 }
 function areaStatus(list){
@@ -1190,8 +1171,8 @@ function plural(n,w){ return n+" "+w+(n===1?"":"s"); }
 
 var TITLES={records:"Records",add:"Add a result",trends:"Trends",data:"Account",doc:"Questions for your doctor",meds:"Medicines"};
 function paintHeader(){
-  var nm=((STATE.profile||{}).name||"").trim().split(/\s+/)[0], sub=TAB==="doc"||TAB==="meds", home=TAB==="dash";
-  document.getElementById("hdrTitle").textContent = home ? "Welcome back"+(nm?", "+nm:"") : TITLES[TAB];
+  var nm=((STATE.profile||{}).name||"").trim().split(/\s+/)[0], sub=TAB==="doc"||TAB==="meds"||TAB==="report", home=TAB==="dash";
+  document.getElementById("hdrTitle").textContent = home ? "Welcome back"+(nm?", "+nm:"") : TAB==="report" ? reportTitle(STATE.results.filter(function(x){ return x.date===REPDATE; })[0]||{values:{}}) : TITLES[TAB];
   var av=document.getElementById("avatar"); av.hidden=!home;
   if(nm) av.textContent=nm.charAt(0).toUpperCase(); else av.innerHTML=icon("user");
   var b=document.getElementById("backBtn"); b.hidden=!sub; b.innerHTML=icon("back");
@@ -1282,6 +1263,7 @@ function hideInfo(){ if(INFO) INFO.classList.remove("on"); if(INFOBTN) INFOBTN.s
 function showInfo(btn){
   var a=byId[btn.getAttribute("data-info")]; if(!a) return;
   if(!INFO){ INFO=document.createElement("div"); INFO.className="infopop"; INFO.setAttribute("role","status"); document.body.appendChild(INFO); }
+  if(series(a.id).length) a=now(a);
   INFO.innerHTML='<h4>'+esc(nick(a))+'</h4><div class="tech">'+esc(a.name)+(goalText(a)?' &middot; '+esc(goalText(a))+' '+esc(a.unit):'')+'</div>'+explainHTML(a);
   INFO.classList.add("on"); INFOBTN=btn; INFOY=window.scrollY; btn.setAttribute("aria-expanded","true");
   var r=btn.getBoundingClientRect(), w=INFO.offsetWidth, h=INFO.offsetHeight, vw=document.documentElement.clientWidth, vh=window.innerHeight;
@@ -1295,7 +1277,7 @@ document.addEventListener("click", function(e){
   if(b){ e.stopPropagation(); e.preventDefault(); var same=INFOBTN===b; hideInfo(); if(!same) showInfo(b); return; }
   if(INFOBTN && !(INFO&&INFO.contains(e.target))) hideInfo();
 }, true);
-document.addEventListener("keydown", function(e){ if(e.key==="Escape") hideInfo(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ hideInfo(); closeDoc(); } });
 window.addEventListener("scroll", function(){ if(INFOBTN && Math.abs(window.scrollY-INFOY)>24) hideInfo(); }, {passive:true});
 
 /* ---- plain-language reading of a test: what it is, against what, since when ---- */
@@ -1310,7 +1292,7 @@ function goalText(a){
   return "";
 }
 /* signed distance outside the range: 0 inside, + above, - below */
-function outBy(a,v){ return a.hi!=null&&v>a.hi ? v-a.hi : a.lo!=null&&v<a.lo ? v-a.lo : 0; }
+function outBy(a,v,d){ if(d) a=at(a,d); return a.hi!=null&&v>a.hi ? v-a.hi : a.lo!=null&&v<a.lo ? v-a.lo : 0; }
 function sayStatus(a,v){
   if(a.lo==null && a.hi==null) return "";
   var d=outBy(a,v), t=twoSided(a)?"the normal range":"target";
@@ -1323,14 +1305,14 @@ function sayChange(a,pts){
   var c=pts[pts.length-1], p=pts[pts.length-2], on=niceDate(p.date);
   if(c.v===p.v) return "Same as on "+on+".";
   var h=(c.v>p.v?"Up":"Down")+" from "+fmtNum(p.v)+" on "+on;
-  var d1=outBy(a,p.v), d2=outBy(a,c.v), t=twoSided(a)?"the normal range":"target";
+  var d1=outBy(a,p.v,p.date), d2=outBy(a,c.v,c.date), t=twoSided(a)?"the normal range":"target";
   if(!d1&&d2) h+=", when it was within "+t;
   else if(d1&&!d2) h+=", when it was "+(d1>0?"above ":"below ")+t;
   else if(d1*d2>0) h+=Math.abs(d2)>Math.abs(d1)?", further from "+t:", closer to "+t;
   return h+".";
 }
 function readingHTML(a,pts){
-  var c=pts[pts.length-1];
+  var c=pts[pts.length-1]; a=at(a,c.date);
   if(isQual(a)) return '<div class="tsay">'+esc((qualOf(a,c.v)||{}).note||"")+' <span class="tdate">'+niceDate(c.date)+'</span></div>';
   var st=sayStatus(a,c.v);
   return '<div class="tnow"><b>'+fmtNum(c.v)+'</b><span class="u">'+esc(a.unit)+'</span><span class="tdate">'+niceDate(c.date)+'</span></div>'+
@@ -1340,7 +1322,7 @@ function readingHTML(a,pts){
 function chartOrList(a){
   var pts=series(a.id);
   if(isQual(a)) return pts.length<2?'':'<div class="qlist">'+pts.slice().reverse().map(function(p){
-    return '<div><span>'+niceDate(p.date)+'</span>'+sevChip(a,p.v)+'</div>'; }).join('')+'</div>';
+    return '<div><span>'+niceDate(p.date)+'</span>'+sevChip(a,p.v,p.date)+'</div>'; }).join('')+'</div>';
   return pts.length<2?'':'<div class="chartbox">'+bigChartSVG(a, chartWidth())+'</div>';
 }
 /* Draw at the size it will be shown, so 12px text is 12px on a phone too. */
@@ -1355,6 +1337,7 @@ function niceStep(raw){
 
 function bigChartSVG(a, width){
   var pts=series(a.id), last=pts.length-1;
+  a=at(a,pts[last].date);                 // the band shown is the one the newest result was judged by
   var W=width||680, PR=18, PT=20, PB=26, FS=12;
   var vs=pts.map(function(p){return p.v;});
   var dmin=Math.min.apply(null,vs), dmax=Math.max.apply(null,vs);
@@ -1418,7 +1401,7 @@ function bigChartSVG(a, width){
   var dense=pts.length>16;
   pts.forEach(function(p,i){
     var end=i===last, r=end?6:dense?2.4:4.5;
-    s+='<circle cx="'+HITS[i][0]+'" cy="'+HITS[i][1]+'" r="'+r+'" fill="var(--'+sevOf(a,p.v).cls+')"'+(dense&&!end?'':' stroke="var(--panel)" stroke-width="2"')+'/>';
+    s+='<circle cx="'+HITS[i][0]+'" cy="'+HITS[i][1]+'" r="'+r+'" fill="var(--'+sevOf(a,p.v,p.date).cls+')"'+(dense&&!end?'':' stroke="var(--panel)" stroke-width="2"')+'/>';
   });
 
   // most useful labels claim their space first; anything that would overlap is dropped
@@ -1478,6 +1461,7 @@ function rowHTML(a, v, extra){
 function analyteRow(a, asOf){
   if(!series(a.id).length) return "";
   var cur=lastOf(a);
+  a=at(a,cur.date);
   return rowHTML(a, cur.v, [goalText(a)].concat(asOf&&cur.date!==asOf?[niceDate(cur.date)]:[]).filter(Boolean).join(" \u00b7 "));
 }
 
@@ -1490,7 +1474,7 @@ function renderDash(root){
   STATE.analytes.forEach(function(a){
     var pts=series(a.id); if(!pts.length) return;      // most recent value for EVERY test,
     var cur=pts[pts.length-1];                          // not just the ones in the last draw
-    var s=sevOf(a,cur.v);
+    var s=sevOf(a,cur.v,cur.date);
     if(s.lvl===0) counts.norm++;
     else if(s.lvl===1) counts.bord++;
     else { counts.out++; abn.push({a:a,lvl:s.lvl,dev:s.dev||0}); }
@@ -1596,7 +1580,7 @@ function renderTrends(root){
       ? 'Nothing matches. Try a shorter word, or a general one: liver, kidney, sugar, iron, thyroid.'
       : 'No results here yet.')+'</div>';
   list.forEach(function(a){
-    var pts=series(a.id); var cur=pts[pts.length-1]; var sv=sevOf(a,cur.v);
+    var pts=series(a.id); var cur=pts[pts.length-1]; var sv=sevOf(a,cur.v,cur.date);
     h+='<div class="card tcard"><h2><span class="tname">'+esc(a.name)+infoBtn(a)+'<small>'+esc(nick(a))+'</small></span>'+(isQual(a)||goalText(a)||stagesFor(a)?' <span class="chip '+sv.cls+'">'+sv.chip+'</span>':'')+'</h2>'+
        readingHTML(a,pts)+chartOrList(a)+
        '<button class="tmore" data-open="'+esc(a.id)+'">What this means'+(pts.length>1?' and all '+pts.length+' readings':'')+' &rsaquo;</button></div>';
@@ -1701,7 +1685,7 @@ function renderRecords(root){
       h+='<button class="homeline" data-report="'+r.date+'"><span>'+niceDate(r.date)+'</span><span>'+esc(bits.join(", "))+'</span></button>';
       return;
     }
-    var out=ids.filter(function(a){ return sevOf(a,r.values[a.id]).lvl>=2; }).length, ars=[];
+    var out=ids.filter(function(a){ return sevOf(a,r.values[a.id],r.date).lvl>=2; }).length, ars=[];
     ids.forEach(function(a){ var t=areaOf(a).n; if(ars.indexOf(t)<0) ars.push(t); });
     h+='<button class="rec" data-report="'+r.date+'"><span class="ico">'+icon(REPFILTER==="scan"?"scan":"file")+'</span>'+
        '<span><b>'+niceDate(r.date)+'</b><em>'+esc(r.lab||(REPFILTER==="scan"?"Scan":"Lab report"))+'</em></span>'+
@@ -1795,7 +1779,7 @@ function openStatusList(st){
   var latest=rs[rs.length-1];
   var list=STATE.analytes.filter(function(a){
     var pts=series(a.id); if(!pts.length) return false;
-    var L=sevOf(a,pts[pts.length-1].v).lvl;
+    var L=lvlOf(a);
     if(st==="norm") return L===0;
     if(st==="bord") return L===1;
     if(st==="out")  return L>=2;
@@ -1809,23 +1793,98 @@ function openStatusList(st){
             function(){ openStatusList(st); });
 }
 
-function openReport(date){
-  var r=STATE.results.filter(function(x){return x.date===date;})[0]; if(!r) return;
+var REPDATE=null, REPFROM="records";
+function reportTitle(r){ var k=recKinds(r); return k.lab?"Lab report":k.scan?"Scan report":"Home readings"; }
+function reportTests(r){                      // [area, tests], results to check first
   var list=STATE.analytes.filter(function(a){ return r.values[a.id]!=null; });
-  function lv(a){ return sevOf(a,r.values[a.id]).lvl; }
+  function lv(a){ return sevOf(a,r.values[a.id],r.date).lvl; }
   var out=list.filter(function(a){ return lv(a)>=2; }).sort(function(x,y){ return lv(y)-lv(x); });
-  function sec(t,l){ return l.length?'<div class="mon">'+t+'</div>'+l.map(function(a){ return rowHTML(a,r.values[a.id],goalText(a)); }).join(""):''; }
-  var rows=sec("Outside range",out);
-  AREAS.forEach(function(ar){ rows+=sec(esc(ar.n), list.filter(function(a){ return areaOf(a)===ar&&out.indexOf(a)<0; })); });
-  SHEET_BACK=function(){ openReport(date); };
-  sheetOpen('<h3>'+niceDate(date)+'</h3><div class="rng" style="margin-bottom:0">'+plural(list.length,"test")+(r.lab?' &middot; '+esc(r.lab):'')+'</div>'+rows+
-    '<div class="grid2"><button class="btn ghost" id="r-edit">Edit</button><button class="btn danger" id="r-del">Delete</button></div>'+
-    '<button class="btn" id="m-close">Close</button>');
-  document.getElementById("r-edit").onclick=function(){ closeModal(); TAB="add"; render(date); window.scrollTo(0,0); };
+  var g=out.length?[["To check",out]]:[];
+  AREAS.forEach(function(ar){ var l=list.filter(function(a){ return areaOf(a)===ar&&out.indexOf(a)<0; }); if(l.length) g.push([ar.n,l]); });
+  return {n:list.length, out:out.length, groups:g};
+}
+function openReport(date){
+  if(!STATE.results.some(function(x){ return x.date===date; })) return;
+  if(TAB!=="report") REPFROM=TAB;
+  closeModal(); REPDATE=date; go("report");
+}
+function renderReport(root){
+  var r=STATE.results.filter(function(x){ return x.date===REPDATE; })[0];
+  if(!r){ TAB="records"; render(); return; }
+  var t=reportTests(r), k=recKinds(r), few=t.n<=4;
+  var h='<div class="card rinfo"><span class="ico">'+icon(k.lab?"file":k.scan?"scan":"home")+'</span><div><b>'+esc(r.lab||reportTitle(r))+'</b><em>'+niceDate(r.date)+'</em></div>'+
+    '<div class="chips"><span class="chip na">'+plural(t.n,"test")+'</span><span class="chip '+(t.out?'s2':'s0')+'">'+(t.out?t.out+' to check':'All in range')+'</span></div></div>';
+  t.groups.forEach(function(g){
+    h+='<div class="sech"><h2>'+esc(g[0])+'</h2></div>';
+    g[1].forEach(function(b){
+      var a=at(b,r.date), v=r.values[a.id], n=series(a.id).length, range=twoSided(a)?a.lo+"\u2013"+a.hi:goalText(a).replace("Target: ","").replace(/^u/,"U").replace(/^o/,"O");
+      h+='<div class="card rcard"><div class="rh"><div><h3>'+esc(a.name)+infoBtn(a)+'<small>'+esc(nick(a))+'</small></h3></div>'+
+        (goalText(a)||isQual(a)||stagesFor(a)?sevChip(a,v):'')+
+        (n>1?'<button class="hist-b" data-hist="'+a.id+'" aria-expanded="'+few+'" aria-label="Past results for '+esc(a.name)+'">'+icon("hist")+'</button>':'')+'</div>'+
+        (isQual(a)?'<div class="nr">'+esc((qualOf(a,v)||{}).note||"")+'</div>'
+          : goalText(a)?'<div class="nr">'+(twoSided(a)?'Normal range':'Target')+'<b>'+esc(range+" "+a.unit)+'</b></div>'+rangeSlider(a,v)
+          : '<div class="plain">'+fmtNum(v)+'<small>'+esc(a.unit)+'</small></div>')+
+        '<div class="more" id="h-'+a.id+'"'+(few&&n>1?'':' hidden')+'>'+(few&&n>1?'<div class="lrt">Latest results</div>'+chartOrList(b):'')+'</div></div>';
+    });
+  });
+  h+='<div class="savebar"><button class="btn" id="r-file">'+icon("file")+'Report file</button></div>'+
+     '<div class="grid2"><button class="btn ghost" id="r-edit">Edit</button><button class="btn danger" id="r-del">Delete</button></div>';
+  root.innerHTML=h;
+  root.querySelectorAll("[data-hist]").forEach(function(b){ b.onclick=function(){
+    var id=b.getAttribute("data-hist"), box=document.getElementById("h-"+id), show=box.hidden;
+    if(show&&!box.innerHTML) box.innerHTML='<div class="lrt">Latest results</div>'+chartOrList(byId[id]);
+    box.hidden=!show; b.setAttribute("aria-expanded",show);
+  }; });
+  document.getElementById("r-file").onclick=function(){ openDoc(r); };
+  document.getElementById("r-edit").onclick=function(){ TAB="add"; render(r.date); window.scrollTo(0,0); };
   document.getElementById("r-del").onclick=function(){
-    if(!confirm("Delete everything saved for "+niceDate(date)+"? This cannot be undone.")) return;
-    SB.pendingDeletes.push(date); STATE.results=STATE.results.filter(function(x){ return x.date!==date; });
-    persist(); closeModal(); render(); themeToast("Record deleted");
+    if(!confirm("Delete everything saved for "+niceDate(r.date)+"? This cannot be undone.")) return;
+    SB.pendingDeletes.push(r.date); STATE.results=STATE.results.filter(function(x){ return x.date!==r.date; });
+    persist(); go(REPFROM); themeToast("Record deleted");
+  };
+}
+
+/* ---- the report as a document: a cover, then one card per test ---- */
+function docBar(a,v){
+  var s=sevOf(a,v), L=!!a.lo||s.dir==="lo", H=a.hi!=null||s.dir==="hi", o=outBy(a,v), seg=(L?["R","O"]:[]).concat("G",H?["O","R"]:[]), gi=L?2:0;
+  var c=s.lvl>=3?"r":s.lvl===2||(s.lvl===1&&o)?"o":"g", x;
+  if(c==="g"){ var f=!!a.lo&&a.hi!=null?(v-a.lo)/(a.hi-a.lo):a.hi!=null?v/a.hi:0.5; x=gi+Math.max(0.1,Math.min(0.9,f)); }
+  else x = s.dir==="lo" ? (c==="r"?0.5:1.5) : gi+(c==="r"?2.5:1.5);
+  x=x/seg.length*100;
+  return {c:c, h:'<div class="bar5"><span class="tag '+c+'" style="left:'+Math.max(14,Math.min(86,x)).toFixed(1)+'%">'+fmtNum(v)+'</span><i class="tip5 '+c+'" style="left:'+x.toFixed(1)+'%"></i><div class="tr">'+
+    seg.map(function(g){ return '<i class="'+g+'"></i>'; }).join("")+'</div></div>'};
+}
+function buildReportDoc(r){
+  var pf=STATE.profile||{}, t=reportTests(r), title=reportTitle(r), who=esc(pf.name||"My results");
+  function age(){ var b=pf.dob.split("-"), d=r.date.split("-"), y=d[0]-b[0]; if(d[1]+d[2]<b[1]+b[2]) y--; return y; }
+  function fld(k,v){ return v?'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>':''; }
+  var h='<div class="rdoc"><section class="cover"><div class="brand">'+icon("pulse")+'Lab Monitor</div><div class="art">'+icon(recKinds(r).lab?"drop":recKinds(r).scan?"scan":"heart")+'</div>'+
+    '<div class="ttl">'+title+'</div><div class="who">'+fld("Name",pf.name||"My results")+(pf.dob?fld("Age and date of birth",age()+", "+niceDate(pf.dob)):'')+fld("Sex",{M:"Male",F:"Female"}[pf.sex])+'</div>'+
+    '<div class="when">'+fld("Date",niceDate(r.date))+fld("Lab or hospital",r.lab)+fld("Results",plural(t.n,"test")+(t.out?", "+t.out+" to check":", all in range"))+'</div></section>'+
+    '<section class="sheetp"><div class="hd"><div><b>'+who+'</b>'+esc(r.lab||title)+'</div><div style="text-align:right;white-space:nowrap">'+niceDate(r.date)+'</div></div>';
+  t.groups.forEach(function(g){
+    h+='<h4>'+esc(g[0])+'</h4>';
+    g[1].forEach(function(b){
+      var a=at(b,r.date), v=r.values[a.id], nm='<div><b>'+esc(a.name)+'</b><small>'+esc(nick(a))+'</small></div>', s=sevOf(a,v);
+      if(isQual(a)){ var c=s.lvl>=3?"r":s.lvl?"o":"g"; h+='<div class="it '+c+'">'+nm+'<div><span class="pill '+c+'">'+esc(s.chip)+'</span></div></div>'; }
+      else if(!goalText(a)) h+='<div class="it">'+nm+'<div><b>'+fmtNum(v)+' '+esc(a.unit)+'</b></div></div>';
+      else { var d=docBar(a,v); h+='<div class="it '+d.c+'">'+nm+'<div>'+d.h+'<b>'+fmtNum(v)+' '+esc(a.unit)+'</b><small>'+esc(goalText(a))+'</small></div></div>'; }
+    });
+  });
+  return h+'<div class="foot">Personal copy made in Lab Monitor from saved results. It is not the laboratory\u2019s official report. Please use the original report for medical decisions.</div></section></div>';
+}
+function closeDoc(){ var d=document.getElementById("docview"); if(d) d.classList.remove("open"); document.body.style.overflow=""; }
+function openDoc(r){
+  var d=document.getElementById("docview");
+  if(!d){ d=document.createElement("div"); d.id="docview"; d.setAttribute("role","dialog"); d.setAttribute("aria-label","Report file"); document.body.appendChild(d); }
+  var html=buildReportDoc(r);
+  d.innerHTML='<div class="bar"><button class="hbtn" id="dv-back" aria-label="Back to report">'+icon("back")+'</button><button class="btn" id="dv-share">'+icon("save")+'Save or share</button></div><div class="pages">'+html+'</div>';
+  d.classList.add("open"); document.body.style.overflow="hidden";
+  document.getElementById("dv-back").onclick=closeDoc;
+  document.getElementById("dv-share").onclick=function(){
+    var old=document.title; document.title=reportTitle(r)+" "+niceDate(r.date);      // becomes the PDF's file name
+    document.getElementById("printview").innerHTML=html;
+    setTimeout(function(){ window.print(); document.title=old; },60);
   };
 }
 
@@ -1834,17 +1893,17 @@ function openModal(id){
   var pts=series(id);
   var rows=pts.slice().reverse().map(function(p){
     return '<tr><td>'+fmtDate(p.date)+'</td>'+
-      (isQual(a) ? '<td colspan="2">'+sevChip(a,p.v)+'</td>'
-                 : '<td><b>'+dispVal(a,p.v)+'</b> '+esc(a.unit)+'</td><td>'+sevChip(a,p.v)+'</td>')+'</tr>';
+      (isQual(a) ? '<td colspan="2">'+sevChip(a,p.v,p.date)+'</td>'
+                 : '<td><b>'+dispVal(a,p.v)+'</b> '+esc(a.unit)+'</td><td>'+sevChip(a,p.v,p.date)+'</td>')+'</tr>';
   }).join("");
   var about = PLAIN[a.id] ? '<div class="about">'+explainHTML(a)+'</div>' : a.desc ? '<div class="about"><p>'+esc(a.desc)+'</p>'+(a.hint?'<p class="hint">'+esc(a.hint)+'</p>':'')+'</div>' : '';
   var back = SHEET_BACK ? '<button class="btn ghost" id="m-back" style="margin-top:8px">&lsaquo; Back</button>' : '';
   sheetOpen(
     '<h3>'+starBtn("id",a.id,isWatchedId(a.id))+esc(a.name)+'</h3><div class="rng" style="margin-bottom:8px">'+esc(nick(a))+'</div>'+
-    readingHTML(a,pts)+chartOrList(a)+'<div style="height:14px"></div>'+about+
-    (isQual(a)||!zonesOf(a)?'':'<div class="scalecap">Where '+fmtNum(pts[pts.length-1].v)+' sits on the full scale</div>'+gaugeFull(a,pts[pts.length-1].v))+
-    (stagesFor(a)?'<div class="note" style="margin:8px 0 0">'+esc(stagesFor(a).src)+'</div>':'')+
+    readingHTML(a,pts)+(isQual(a)?'':rangeSlider(now(a),pts[pts.length-1].v).replace('class="rs"','class="rs" style="margin-top:14px"'))+
+    (pts.length>1?'<div class="lrt">Latest results</div>':'')+chartOrList(a)+'<div style="height:14px"></div>'+about+
     '<table class="hist"><tr><th>Date</th><th>Result</th><th>Status</th></tr>'+rows+'</table>'+
+    (stagesFor(a)?'<div class="note">'+esc(stagesFor(a).src)+'</div>':'')+
     '<button class="btn ghost" id="m-close">Close</button>'+back);
 
   var ws=document.querySelectorAll("#sheet [data-watchid]");
@@ -2185,7 +2244,7 @@ function buildFlags(){
   var latestDate=rs[rs.length-1].date, out=[];
   STATE.analytes.forEach(function(a){
     var pts=series(a.id); if(!pts.length) return;
-    var cur=pts[pts.length-1], f=flag(a,cur.v);
+    var cur=pts[pts.length-1]; a=at(a,cur.date); var f=flag(a,cur.v);
     var age=daysBetween(cur.date, latestDate);
     var vtxt=dispVal(a,cur.v)+" "+a.unit;
 
@@ -2194,7 +2253,7 @@ function buildFlags(){
       var far = sv.lvl>=3;
       // persistently abnormal?
       var streak=0;
-      for(var i=pts.length-1;i>=0;i--){ if(flag(a,pts[i].v)!=="ok") streak++; else break; }
+      for(var i=pts.length-1;i>=0;i--){ if(flag(a,pts[i].v,pts[i].date)!=="ok") streak++; else break; }
       var pri = (far||streak>=3) ? 1 : 2;
       var why = sayStatus(a,cur.v)+" "+sayChange(a,pts);
       if(sv.crit) why = "This is at a critical level. "+why;
@@ -2207,7 +2266,7 @@ function buildFlags(){
     }
 
     // was abnormal before, now normal, but not rechecked in a long time
-    if(pts.length>=2 && age>180 && flag(a,pts[pts.length-2].v)!=="ok"){
+    if(pts.length>=2 && age>180 && flag(a,pts[pts.length-2].v,pts[pts.length-2].date)!=="ok"){
       out.push({pri:3,id:a.id,name:a.name,val:vtxt,date:cur.date,
         why:"It was outside range before, then normal on "+niceDate(cur.date)+". Not checked since.",
         ask:"Is a repeat test due?"});
@@ -2313,7 +2372,7 @@ function buildPrint(){
     var rows='';
     STATE.analytes.filter(function(a){return a.cat===c;}).forEach(function(a){
       var pts=series(a.id); if(!pts.length) return;
-      var cur=pts[pts.length-1], sv=sevOf(a,cur.v);
+      var cur=pts[pts.length-1]; a=at(a,cur.date); var sv=sevOf(a,cur.v);
       var prev=pts.length>1?pts[pts.length-2]:null;
       rows+='<tr><td>'+esc(a.name)+'</td><td class="n">'+dispVal(a,cur.v)+' '+esc(a.unit)+'</td>'+
             '<td class="n"><span class="st '+sv.cls+'">'+sv.chip+'</span></td>'+
@@ -2328,12 +2387,12 @@ function buildPrint(){
   // charts for anything abnormal now or previously
   var interesting=STATE.analytes.filter(function(a){
     var pts=series(a.id); if(pts.length<2) return false;
-    return pts.some(function(p){ return flag(a,p.v)!=="ok"; });
+    return pts.some(function(p){ return flag(a,p.v,p.date)!=="ok"; });
   });
   if(interesting.length){
     h+='<div class="pb"></div><h2>Trends</h2>';
     interesting.forEach(function(a){
-      var pts=series(a.id), cur=pts[pts.length-1];
+      var pts=series(a.id), cur=pts[pts.length-1]; a=at(a,cur.date);
       h+='<div class="ch"><div class="cap">'+esc(a.name)+'</div>'+
          '<div class="sub">Reference '+esc(rangeText(a))+' &middot; latest '+fmtNum(cur.v)+' '+esc(a.unit)+' ('+fmtDate(cur.date)+')</div>'+
          bigChartSVG(a)+'</div>';
@@ -2359,13 +2418,13 @@ function buildTrendPrint(ids){
   cats.forEach(function(c,ci){
     h+= (ci?'<div class="pb"></div>':'') + '<h2>'+esc(c)+'</h2>';
     list.filter(function(a){return a.cat===c;}).forEach(function(a){
-      var all=series(a.id), pts=all.slice(-8), cur=pts[pts.length-1], sv=sevOf(a,cur.v);
+      var all=series(a.id), pts=all.slice(-8), cur=pts[pts.length-1]; a=at(a,cur.date); var sv=sevOf(a,cur.v);
       var graded=isQual(a)||goalText(a)||stagesFor(a);
       h+='<div class="ch"><div class="cap">'+esc(a.name)+(nick(a)?' ('+esc(nick(a))+')':'')+(graded?' <span class="st '+sv.cls+'">'+sv.chip+'</span>':'')+'</div>'+
          '<div class="sub">'+(graded?'Reference '+esc(rangeText(a))+' &middot; ':'')+'latest '+dispVal(a,cur.v)+' '+esc(a.unit)+' ('+fmtDate(cur.date)+')</div>'+
          (isQual(a)||all.length<2?'':bigChartSVG(a))+(all.length>8?'<div class="sub">Most recent 8 of '+all.length+' readings:</div>':'')+
          '<table><tr><th>Date</th>'+pts.map(function(p){return '<th style="text-align:right">'+fmtDate(p.date)+'</th>';}).join('')+'</tr>'+
-         '<tr><td>Result</td>'+pts.map(function(p){return '<td class="n"><span class="st '+(graded?sevOf(a,p.v).cls:'')+'">'+dispVal(a,p.v)+'</span></td>';}).join('')+'</tr></table>'+
+         '<tr><td>Result</td>'+pts.map(function(p){return '<td class="n"><span class="st '+(graded?sevOf(a,p.v,p.date).cls:'')+'">'+dispVal(a,p.v)+'</span></td>';}).join('')+'</tr></table>'+
          '</div>';
     });
   });
@@ -2381,7 +2440,7 @@ function openExportPicker(){
     var cid='c_'+c.replace(/[^A-Za-z]/g,'');
     h+='<label class="cat"><input type="checkbox" data-cat="'+esc(c)+'" id="'+cid+'"> '+esc(c)+'</label>';
     STATE.analytes.filter(function(a){return a.cat===c && series(a.id).length;}).forEach(function(a){
-      var pts=series(a.id), f=flag(a,pts[pts.length-1].v);
+      var pts=series(a.id), f=flag(a,pts[pts.length-1].v,pts[pts.length-1].date);
       h+='<label class="item"><input type="checkbox" data-an="'+a.id+'" data-incat="'+esc(c)+'" data-abn="'+(f!=="ok"?1:0)+'"> '+
          esc(a.name)+'<span class="u">'+pts.length+' result'+(pts.length===1?'':'s')+'</span></label>';
     });
@@ -2438,13 +2497,14 @@ function render(editDate){
   paintHeader();
   if(TAB==="dash") renderDash(root);
   else if(TAB==="records") renderRecords(root);
+  else if(TAB==="report") renderReport(root);
   else if(TAB==="trends") renderTrends(root);
   else if(TAB==="add") renderAdd(root, editDate);
   else if(TAB==="doc") renderDoc(root);
   else if(TAB==="meds") renderMeds(root);
   else renderData(root);
   wireSearch(root);
-  document.querySelectorAll(".tabs button").forEach(function(b){ var on=b.getAttribute("data-tab")===(TAB==="doc"||TAB==="meds"?"dash":TAB); b.classList.toggle("active",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  document.querySelectorAll(".tabs button").forEach(function(b){ var on=b.getAttribute("data-tab")===(TAB==="doc"||TAB==="meds"?"dash":TAB==="report"?"records":TAB); b.classList.toggle("active",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   root.querySelectorAll("[data-open]").forEach(function(r){ r.onclick=function(){ SHEET_BACK=null; openModal(r.getAttribute("data-open")); }; });
   if(TAB==="doc") root.querySelectorAll(".flag[data-open]").forEach(function(r){ r.onclick=function(){
     SHEET_BACK=null; openModal(r.getAttribute("data-open")); }; });
@@ -2524,7 +2584,7 @@ function showTip(svg, cx){
   var sx=(cx-r.left)*k;
   var best=0, bd=Infinity;
   for(var i=0;i<pts.length;i++){ var dx=Math.abs(pts[i][0]-sx); if(dx<bd){ bd=dx; best=i; } }
-  var p=pts[best], sev=sevOf(a,p[3]);
+  var p=pts[best], sev=sevOf(a,p[3],p[2]);
 
   var h='<div class="d">'+fmtDate(p[2])+'</div>'+
         '<div class="v">'+fmtNum(p[3])+(a.unit?'<small>'+esc(a.unit)+'</small>':'')+'</div>'+
@@ -2581,7 +2641,7 @@ window.addEventListener("resize", function(){
   if(TIPSVG) hideTip();
   if(window.innerWidth===LASTW) return;
   LASTW=window.innerWidth; clearTimeout(RSZ);
-  RSZ=setTimeout(function(){ if(TAB==="trends") render(); }, 200);
+  RSZ=setTimeout(function(){ if(TAB==="trends"||TAB==="report") render(); }, 200);
 }, { passive:true });
 
 /* A wheel only reports deltaY. Map it onto whichever chip row is under the
@@ -2599,7 +2659,7 @@ document.querySelectorAll(".tabs button").forEach(function(b){
   b.onclick=function(){ MEDEDIT=null; MEDFORM=false; go(b.getAttribute("data-tab")); };
 });
 document.querySelectorAll("[data-ic]").forEach(function(e){ e.innerHTML=icon(e.getAttribute("data-ic")); });
-document.getElementById("backBtn").onclick=function(){ MEDEDIT=null; MEDFORM=false; go("dash"); };
+document.getElementById("backBtn").onclick=function(){ MEDEDIT=null; MEDFORM=false; go(TAB==="report"?REPFROM:"dash"); };
 paintThemeBtn();
 document.getElementById("themeBtn").onclick=cycleTheme;
 render();
